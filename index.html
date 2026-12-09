@@ -2,321 +2,315 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Dev Agarwal — Java Backend Engineer</title>
-  <meta name="claude:search" content="A full-width interactive portfolio website for a Java backend engineer. Visitors scroll through a giant-type hero over a live WebGPU background, a sideways-scrolling career walkthrough told as a ticket moving through a workflow, stacked project cards with screenshots and architecture diagrams, education and skills, with a floating contact dock and resume link always on screen. Also known as a developer portfolio or personal homepage." />
-  <meta name="description" content="Dev Agarwal — Java backend and full-stack engineer at C-DAC building India's CGHS healthcare portal. Spring Boot, PostgreSQL, applied AI. Projects, resume and contact." />
+  <meta name="claude:search" content="A modern personal portfolio website for a Java backend engineer, with a live WebGPU hero, an about section with stats, a vertical career timeline, project cards that open a details sheet with screenshots and architecture diagrams, education, skills and contact links. A Play my journey button opens a full-screen, story-style walkthrough of the career that advances on its own, like Instagram stories. Also known as a developer portfolio or personal homepage." />
+  <meta name="description" content="Dev Agarwal — Java backend and full-stack engineer at C-DAC building India's CGHS healthcare portal. Projects, journey, resume and contact." />
   <meta property="og:title" content="Dev Agarwal — Java Backend Engineer" />
-  <meta property="og:description" content="Building India's CGHS healthcare portal at C-DAC. Projects, resume and contact." />
+  <meta property="og:description" content="Building India's CGHS healthcare portal at C-DAC. Press play for a 60-second walkthrough of my journey." />
   <meta name="theme-color" content="#0c0c0e" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230c0c0e'/%3E%3Ctext x='50%25' y='62%25' text-anchor='middle' font-family='Arial' font-weight='700' font-size='30' fill='%23f1efe9'%3EDA%3C/text%3E%3C/svg%3E" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geist@5/index.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geist-mono@5/index.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/instrument-serif@5/400-italic.css" />
-  <script type="module" crossorigin src="./assets/index-PCdyQxcP.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BBSJQw9Q.css">
+  <script type="module" crossorigin src="./assets/index-T_7aFe8a.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-53pF-1hz.css">
 </head>
 <body>
-  <div class="cursor" aria-hidden="true"></div>
+  <!-- icon sprite -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-mail" viewBox="0 0 24 24"><path d="M3.5 6.5h17v11h-17z M3.5 7.5l8.5 6 8.5-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+    <symbol id="i-in" viewBox="0 0 24 24"><path d="M4 9h3.5v11H4z M5.75 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4z M10 9h3.3v1.6c.5-.9 1.7-1.9 3.6-1.9 3.4 0 4.1 2.2 4.1 5.2V20h-3.5v-5.4c0-1.3 0-3-1.8-3s-2.2 1.4-2.2 2.9V20H10z" fill="currentColor"/></symbol>
+    <symbol id="i-gh" viewBox="0 0 24 24"><path d="M12 2.5a9.5 9.5 0 0 0-3 18.5c.5.1.7-.2.7-.5v-1.7c-2.7.6-3.3-1.2-3.3-1.2-.4-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.1-.2-4.4-1.1-4.4-4.8 0-1 .4-1.9 1-2.6-.1-.2-.4-1.2.1-2.6 0 0 .8-.3 2.6 1a9 9 0 0 1 4.8 0c1.8-1.3 2.6-1 2.6-1 .5 1.4.2 2.4.1 2.6.6.7 1 1.6 1 2.6 0 3.7-2.3 4.6-4.4 4.8.3.3.7.9.7 1.8v2.7c0 .3.2.6.7.5A9.5 9.5 0 0 0 12 2.5z" fill="currentColor"/></symbol>
+    <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z M14 3v4h4 M9 12h6 M9 16h6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M7 5h3.5v14H7z M13.5 5H17v14h-3.5z" fill="currentColor"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-l" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-r" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
 
-  <!-- ===== Always-on contact dock ===== -->
-  <nav class="dock" aria-label="Contact Dev">
-    <span class="dock-status"><i></i><span>Open to work</span></span>
-    <button class="dock-btn" id="dock-mail" data-email="devagarwal270303@gmail.com" aria-label="Copy email address">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3z M3 7l9 6 9-6" /></svg>
-      <span class="dock-label" id="dock-mail-label">Email</span>
-    </button>
-    <a class="dock-btn" href="https://www.linkedin.com/in/dev-agarwal-901755199/" target="_blank" rel="noopener" aria-label="LinkedIn">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h3.5v11H4z M5.75 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4z M10 9h3.3v1.6c.5-.9 1.7-1.9 3.6-1.9 3.4 0 4.1 2.2 4.1 5.2V20h-3.5v-5.4c0-1.3 0-3-1.8-3s-2.2 1.4-2.2 2.9V20H10z" fill="currentColor" stroke="none"/></svg>
-      <span class="dock-label">LinkedIn</span>
-    </a>
-    <a class="dock-btn" href="https://github.com/dev270303" target="_blank" rel="noopener" aria-label="GitHub">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5a9.5 9.5 0 0 0-3 18.5c.5.1.7-.2.7-.5v-1.7c-2.7.6-3.3-1.2-3.3-1.2-.4-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.1-.2-4.4-1.1-4.4-4.8 0-1 .4-1.9 1-2.6-.1-.2-.4-1.2.1-2.6 0 0 .8-.3 2.6 1a9 9 0 0 1 4.8 0c1.8-1.3 2.6-1 2.6-1 .5 1.4.2 2.4.1 2.6.6.7 1 1.6 1 2.6 0 3.7-2.3 4.6-4.4 4.8.3.3.7.9.7 1.8v2.7c0 .3.2.6.7.5A9.5 9.5 0 0 0 12 2.5z" fill="currentColor" stroke="none"/></svg>
-      <span class="dock-label">GitHub</span>
-    </a>
-    <a class="dock-btn dock-cta" href="https://drive.google.com/file/d/1lDykza72EnBIAbg-X-nSPPETzi4gqIjA/view?usp=sharing" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12 M7 10l5 5 5-5 M5 20h14" /></svg>
-      <span>Resume</span>
-    </a>
-  </nav>
-
-  <!-- ===== Top bar ===== -->
-  <header class="top">
-    <a href="#hero" class="logo">Dev Agarwal</a>
-    <nav class="top-links">
-      <a href="#journey">Journey</a>
-      <a href="#projects">Projects</a>
-      <a href="#education">Education</a>
-      <a href="#contact">Contact</a>
+  <!-- ===== Header ===== -->
+  <header class="hdr" id="hdr">
+    <a href="#top" class="logo"><span class="logo-mark">DA</span><span class="logo-name">Dev Agarwal</span></a>
+    <nav class="hdr-nav" aria-label="Sections">
+      <a href="#about">About</a><a href="#journey">Journey</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#contact">Contact</a>
     </nav>
-    <span class="clock mono" id="clock">Noida --:-- IST</span>
+    <div class="hdr-act">
+      <button class="btn btn-ghost hdr-play" data-play><svg><use href="#i-play"/></svg><span>Play journey</span></button>
+      <a class="btn btn-solid hdr-resume" href="https://drive.google.com/file/d/1lDykza72EnBIAbg-X-nSPPETzi4gqIjA/view?usp=sharing" target="_blank" rel="noopener"><svg><use href="#i-doc"/></svg><span>Resume</span></a>
+      <button class="icon-btn menu-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false"><svg><use href="#i-menu"/></svg></button>
+    </div>
   </header>
 
-  <main>
+  <!-- mobile menu -->
+  <div class="sheet-menu" id="menu" hidden>
+    <nav aria-label="Menu">
+      <a href="#about">About</a><a href="#journey">Journey</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#contact">Contact</a>
+    </nav>
+    <div class="menu-foot">
+      <button class="btn btn-solid" data-play><svg><use href="#i-play"/></svg>Play my journey</button>
+      <a class="btn btn-ghost" href="https://drive.google.com/file/d/1lDykza72EnBIAbg-X-nSPPETzi4gqIjA/view?usp=sharing" target="_blank" rel="noopener"><svg><use href="#i-doc"/></svg>Resume</a>
+    </div>
+  </div>
+
+  <!-- ===== Floating contact dock ===== -->
+  <nav class="dock" aria-label="Contact Dev">
+    <span class="dock-status"><i></i><span>Open to work</span></span>
+    <button class="dock-btn" data-email="devagarwal270303@gmail.com" aria-label="Copy email"><svg><use href="#i-mail"/></svg></button>
+    <a class="dock-btn" href="https://www.linkedin.com/in/dev-agarwal-901755199/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg><use href="#i-in"/></svg></a>
+    <a class="dock-btn" href="https://github.com/dev270303" target="_blank" rel="noopener" aria-label="GitHub"><svg><use href="#i-gh"/></svg></a>
+    <a class="dock-btn" href="https://www.instagram.com/dev.agarwal.03/" target="_blank" rel="noopener" aria-label="Instagram"><svg><use href="#i-ig"/></svg></a>
+    <a class="dock-cta" href="#contact">Contact</a>
+  </nav>
+
+  <main id="top">
     <!-- ===== HERO ===== -->
     <section class="hero" id="hero">
       <canvas id="field" aria-hidden="true"></canvas>
-      <div class="hero-fallback" aria-hidden="true"></div>
-      <div class="hero-inner">
-        <p class="hero-k mono"><span>Java backend engineer</span><span>C-DAC, Noida</span><span>Open to work</span></p>
-        <h1 class="hero-name" aria-label="Dev Agarwal">
-          <span class="line l1" data-split>Dev</span>
-          <span class="line l2" data-split>Agarwal</span>
-        </h1>
-        <div class="hero-foot">
-          <p class="hero-lede">I build the backend of <em>India's CGHS healthcare portal</em> — the procedures, queries and workflows that a national health scheme runs on.</p>
-          <a class="scroll-cue mono" href="#about"><span>Scroll</span><i></i></a>
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="hero-in">
+        <p class="hero-tag"><span class="dot"></span>Open to work · Java backend, full-stack &amp; product roles</p>
+        <h1 class="hero-name"><span class="hn-1">Dev</span> <span class="hn-2">Agarwal</span></h1>
+        <p class="hero-lede">Java backend engineer at <b>C-DAC</b>, building <em>India's CGHS healthcare portal</em> — the system behind a health scheme for 45&nbsp;lakh+ people.</p>
+        <div class="hero-cta">
+          <button class="btn btn-light btn-lg" data-play><span class="play-ring"><svg><use href="#i-play"/></svg></span>Play my journey <span class="muted">· 1 min</span></button>
+          <a class="btn btn-outline btn-lg" href="#projects">View projects</a>
         </div>
+      </div>
+      <div class="hero-meta">
+        <span>Noida, India</span><span id="clock">--:-- IST</span>
       </div>
     </section>
 
-    <!-- ===== MANIFESTO ===== -->
-    <section class="about" id="about">
-      <p class="label mono">(01) About</p>
-      <p class="manifesto" data-scrub>
+    <!-- ===== ABOUT ===== -->
+    <section class="sec about" id="about">
+      <div class="sec-k"><span class="num">01</span>About</div>
+      <p class="statement reveal">
         I like the unglamorous parts of software: the stored procedure every screen depends on, the query that stays fast as data grows,
-        the bug that has quietly shown the wrong number for months. Two years at C-DAC taught me to measure before I guess.
-        A product management program taught me to ask <em>why</em> before I build.
+        the bug that has quietly shown the wrong number for months. <span class="soft">C-DAC taught me to measure before I guess.
+        Product management taught me to ask <em>why</em> before I build.</span>
       </p>
       <div class="stats">
-        <div class="stat"><b data-count="2" data-suffix="+">0</b><span>Years of production work at C-DAC</span></div>
-        <div class="stat"><b data-count="45" data-suffix="L+">0</b><span>Beneficiaries in the CGHS scheme I build for</span></div>
-        <div class="stat"><b data-count="340" data-suffix="+">0</b><span>Wellness Centres in the directory I work on</span></div>
-        <div class="stat"><b data-count="10000" data-suffix="+">0</b><span>Users on the Issue Tracker I built end to end</span></div>
+        <div class="stat reveal"><b data-count="2" data-suffix="+">2+</b><span>years of production work at C-DAC</span></div>
+        <div class="stat reveal"><b data-count="45" data-suffix="L+">45L+</b><span>beneficiaries in the CGHS scheme</span></div>
+        <div class="stat reveal"><b data-count="340" data-suffix="+">340+</b><span>Wellness Centres in the directory I work on</span></div>
+        <div class="stat reveal"><b data-count="10000" data-suffix="+">10,000+</b><span>users on the Issue Tracker I built</span></div>
       </div>
     </section>
 
-    <!-- ===== JOURNEY (pinned horizontal) ===== -->
-    <section class="journey" id="journey">
-      <div class="j-pin">
-        <div class="j-head">
-          <p class="label mono">(02) Journey — ticket #DEV-2020</p>
-          <ol class="j-rail" id="rail">
-            <li class="on"><i></i>Raised</li><li><i></i>Assigned</li><li><i></i>In progress</li>
-            <li><i></i>UAT</li><li><i></i>Testing</li><li><i></i>Production</li>
-          </ol>
+    <!-- ===== JOURNEY ===== -->
+    <section class="sec journey" id="journey">
+      <div class="sec-row">
+        <div>
+          <div class="sec-k"><span class="num">02</span>Journey</div>
+          <h2 class="h2 reveal">From school desk to a national health system.</h2>
         </div>
-        <div class="j-body">
-          <aside class="ticket" id="ticket" data-tone="new">
-            <div class="t-top"><span class="mono">#DEV-2020</span><span class="pill" id="t-status">Raised</span></div>
-            <p class="t-sum" id="t-sum">Become a software engineer</p>
-            <dl class="t-meta">
-              <div><dt>Assignee</dt><dd>Dev Agarwal</dd></div>
-              <div><dt>Desk</dt><dd id="t-desk">SD Public School → UTU</dd></div>
-              <div><dt>Ageing</dt><dd><b id="t-age">0</b> days</dd></div>
-            </dl>
-            <div class="t-bar"><i id="t-fill"></i></div>
-            <ol class="t-log" id="t-log"></ol>
-          </aside>
-          <div class="j-viewport">
-            <div class="j-track" id="track">
-              <article class="panel" data-tone="new" data-status="Raised" data-sum="Become a software engineer" data-desk="SD Public School → UTU" data-day="0" data-log="Raised: school, then B.Tech CSE">
-                <p class="p-k mono">01 · Raised · school → 2024</p>
-                <h3>The ticket gets raised.</h3>
-                <p>Schooling (Class X and XII) at <b>SD Public School</b>, then a B.Tech in Computer Science &amp; Engineering at <b>Uttarakhand Technical University</b> (2020–2024), graduating with <b>75%</b>.</p>
-                <p class="p-note mono">Priority: High · Summary: "Become a software engineer"</p>
-              </article>
-              <article class="panel" data-tone="work" data-status="Assigned" data-sum="Ship real software for real users" data-desk="C-DAC · Software Developer" data-day="1553" data-log="Assigned: C-DAC Software Developer">
-                <p class="p-k mono">02 · Assigned · Nov 2024 – Apr 2026</p>
-                <h3>Assigned to C-DAC.</h3>
-                <p>Software Developer on the <b>CGHS portal</b> — the government health scheme for 45 lakh+ beneficiaries.</p>
-                <ul class="p-facts">
-                  <li><b>10,000+</b>users on the Issue Tracker I built end to end</li>
-                  <li><b>10,000+</b>tickets through my PL/pgSQL workflow procedures</li>
-                  <li><b>~80%</b>of Punjab HMIS master screens updated</li>
-                </ul>
-              </article>
-              <article class="panel" data-tone="work" data-status="Work in progress" data-sum="Make the system faster and safer" data-desk="C-DAC · Project Engineer" data-day="2069" data-log="New role: Project Engineer">
-                <p class="p-k mono">03 · In progress · Apr 2026 – now</p>
-                <h3>A bigger role, still in progress.</h3>
-                <ul class="p-facts">
-                  <li><b>4</b>list procedures re-architected so pagination really cuts DB work</li>
-                  <li><b>8</b>procedures in one package, replacing inline SQL</li>
-                  <li><b>23</b>languages on the portal homepage</li>
-                  <li><b>6</b>desks searchable at once, with overdue flags</li>
-                </ul>
-                <p>Also: a critical ticket-ID overflow fixed with an atomic upsert, and a doctor availability calendar.</p>
-              </article>
-              <article class="panel" data-tone="test" data-status="Deployed on UAT" data-sum="Build outside work, in public" data-desk="GitHub · Render · Pages" data-day="2160" data-log="Side projects deployed (the internet is UAT)">
-                <p class="p-k mono">04 · UAT · side projects</p>
-                <h3>Deployed where anyone can test it.</h3>
-                <p>A <b>Spring Boot analytics platform</b> with JWT and role-based access, and <b>Sweet Duo</b>, a peer-to-peer multiplayer game room. Both live, both open source.</p>
-                <a class="p-link" href="#projects">See the projects →</a>
-              </article>
-              <article class="panel" data-tone="test" data-status="Testing" data-sum="Learn why we build, not just how" data-desk="iHUB DivyaSampark, IIT Roorkee" data-day="2280" data-log="Testing passed: Certificate of Excellence">
-                <p class="p-k mono">05 · Testing · 2026</p>
-                <h3>Tested, and it passed.</h3>
-                <p><b>Product Management with Applied AI</b> from iHUB DivyaSampark, IIT Roorkee — completed with a <b>Certificate of Excellence</b>. Capstone: an AI trip assistant that tackles recommendation bias.</p>
-              </article>
-              <article class="panel" data-tone="prod" data-status="Ready for production" data-sum="Join a team that ships" data-desk="Your team?" data-day="live" data-log="Ready for production">
-                <p class="p-k mono">06 · Production · now</p>
-                <h3>Ready for production.</h3>
-                <p>Looking for <b>Java backend, full-stack or product roles</b> — anywhere in India, on-site, hybrid or remote.</p>
-                <a class="p-link" href="#contact">Close this ticket →</a>
-              </article>
-            </div>
+        <button class="btn btn-solid" data-play><svg><use href="#i-play"/></svg>Watch it play</button>
+      </div>
+      <ol class="tl" id="tl">
+        <li class="tl-i reveal" style="--c:var(--blue)">
+          <span class="tl-dot"></span>
+          <div class="tl-when">School → 2024</div>
+          <div class="tl-card">
+            <span class="pill">Raised</span>
+            <h3>Foundations</h3>
+            <p>Class X and XII at <b>SD Public School</b>, then a B.Tech in Computer Science &amp; Engineering at <b>Uttarakhand Technical University</b> (2020–2024), graduating with 75%.</p>
           </div>
-        </div>
-      </div>
+        </li>
+        <li class="tl-i reveal" style="--c:var(--amber)">
+          <span class="tl-dot"></span>
+          <div class="tl-when">Nov 2024 – Apr 2026</div>
+          <div class="tl-card">
+            <span class="pill">Assigned</span>
+            <h3>Software Developer, C-DAC</h3>
+            <p>Joined the <b>CGHS portal</b> team. Built the Issue Tracker end to end — now used by <b>10,000+ users</b> — wrote PL/pgSQL workflow procedures for 10,000+ tickets, and updated ~80% of Punjab HMIS master screens.</p>
+          </div>
+        </li>
+        <li class="tl-i reveal" style="--c:var(--amber)">
+          <span class="tl-dot"></span>
+          <div class="tl-when">Apr 2026 – now</div>
+          <div class="tl-card">
+            <span class="pill">In progress</span>
+            <h3>Project Engineer, C-DAC</h3>
+            <p>Re-architected <b>4 list procedures</b> so pagination truly cuts database work, moved inline SQL into an <b>8-procedure package</b>, fixed a critical ticket-ID overflow, added <b>23-language</b> support and built a doctor availability calendar.</p>
+          </div>
+        </li>
+        <li class="tl-i reveal" style="--c:var(--violet)">
+          <span class="tl-dot"></span>
+          <div class="tl-when">2026</div>
+          <div class="tl-card">
+            <span class="pill">Shipped</span>
+            <h3>Building in public</h3>
+            <p>A <b>Spring Boot analytics platform</b> with JWT and role-based access, and <b>Sweet Duo</b>, a peer-to-peer game room for friends. Both live and open source.</p>
+          </div>
+        </li>
+        <li class="tl-i reveal" style="--c:var(--violet)">
+          <span class="tl-dot"></span>
+          <div class="tl-when">2026</div>
+          <div class="tl-card">
+            <span class="pill">Certified</span>
+            <h3>Product Management with Applied AI</h3>
+            <p>iHUB DivyaSampark, <b>IIT Roorkee</b> — completed with a <b>Certificate of Excellence</b>. Capstone: an AI trip assistant that tackles recommendation bias.</p>
+          </div>
+        </li>
+        <li class="tl-i reveal" style="--c:var(--green)">
+          <span class="tl-dot"></span>
+          <div class="tl-when">Now</div>
+          <div class="tl-card tl-now">
+            <span class="pill">Ready</span>
+            <h3>Looking for the next team</h3>
+            <p>Java backend, full-stack or product roles — anywhere in India, on-site, hybrid or remote.</p>
+            <a class="link" href="#contact">Get in touch <svg><use href="#i-arrow"/></svg></a>
+          </div>
+        </li>
+      </ol>
     </section>
 
-    <!-- ===== PROJECTS (stacked cards) ===== -->
-    <section class="projects" id="projects">
-      <div class="sec-head">
-        <p class="label mono">(03) Selected work</p>
-        <h2 class="big" data-split-words>Four projects, from a national system to a game night.</h2>
-      </div>
-
-      <div class="stack">
-        <!-- 1 CGHS Issue Tracker -->
-        <article class="card" style="--c:#2f5bff">
-          <div class="c-info">
-            <p class="c-n mono">01 / 04 · At C-DAC</p>
+    <!-- ===== PROJECTS ===== -->
+    <section class="sec projects" id="projects">
+      <div class="sec-k"><span class="num">03</span>Projects</div>
+      <h2 class="h2 reveal">Selected work.</h2>
+      <div class="grid" id="grid">
+        <article class="pc reveal" data-p="0" tabindex="0">
+          <div class="pc-img"><img src="./img/cghs-flow.webp" alt="CGHS Issue Tracker workflow diagram" loading="lazy" /></div>
+          <div class="pc-body">
+            <p class="pc-k">At C-DAC · Ticketing</p>
             <h3>CGHS Issue Tracker</h3>
-            <p class="c-one">End-to-end ticketing for the CGHS healthcare portal: raise → triage → fix → UAT → test → production → close.</p>
-            <dl class="c-spec">
-              <div><dt>Role</dt><dd>Built end to end — desks, workflows, procedures</dd></div>
-              <div><dt>Users</dt><dd>10,000+ across Wellness Centres, IT Cell, CDAC</dd></div>
-              <div><dt>Stack</dt><dd>Java · JSP · PostgreSQL · PL/pgSQL · jQuery · DataTables</dd></div>
-            </dl>
-            <ul class="c-points">
-              <li>Role-based desks for 5 roles, with reject, reopen and bug loops</li>
-              <li>UAT and production deadlines; overdue tickets flagged on every desk</li>
-              <li>Server-side pagination that runs filters first on indexed columns</li>
-              <li>Ageing, search across 6 desks, export, history and knowledge base</li>
-            </ul>
-            <p class="c-links"><span class="c-private mono">Internal government system · no public link</span></p>
+            <p>End-to-end ticketing for India's CGHS portal, from raise to production, used by 10,000+ people.</p>
+            <div class="pc-foot"><span class="tags">Java · PostgreSQL · PL/pgSQL</span><span class="open">Details <svg><use href="#i-arrow"/></svg></span></div>
           </div>
-          <figure class="c-media">
-            <div class="tabs" role="tablist"><button class="on" role="tab" data-view="0">Workflow</button></div>
-            <div class="views"><img src="./img/cghs-flow.webp" alt="Workflow diagram of the CGHS Issue Tracker across raiser, IT Cell, CDAC lead, developer and tester" loading="lazy" /></div>
-          </figure>
         </article>
-
-        <!-- 2 Enterprise Analytics -->
-        <article class="card" style="--c:#0f9f6e">
-          <div class="c-info">
-            <p class="c-n mono">02 / 04 · Backend</p>
+        <article class="pc reveal" data-p="1" tabindex="0">
+          <div class="pc-img"><img src="./img/analytics-shot.webp" alt="Enterprise Analytics dashboard" loading="lazy" /></div>
+          <div class="pc-body">
+            <p class="pc-k">Backend · Live</p>
             <h3>Enterprise Analytics Platform</h3>
-            <p class="c-one">A sales, customer and support analytics dashboard with secure, role-based APIs and real analytical SQL.</p>
-            <dl class="c-spec">
-              <div><dt>Role</dt><dd>Solo — design, backend, SQL, UI, deployment</dd></div>
-              <div><dt>Stack</dt><dd>Spring Boot · Spring Security · JWT · PostgreSQL · Flyway · JDBC/JPA</dd></div>
-              <div><dt>Hosting</dt><dd>Render, with a health-check endpoint</dd></div>
-            </dl>
-            <ul class="c-points">
-              <li>JWT login with Admin, Manager and Analyst roles</li>
-              <li>Versioned .sql files: moving averages, trailing-12-month revenue, backlog trends</li>
-              <li>Cached analytics with an admin cache-clear, Flyway migrations</li>
-              <li>A "Show SQL" view behind every chart</li>
-            </ul>
-            <p class="c-links"><a href="https://enterprise-analytics.onrender.com/" target="_blank" rel="noopener">Live demo ↗</a><a href="https://github.com/dev270303/enterprise-analytics-platform" target="_blank" rel="noopener">Code ↗</a></p>
+            <p>Sales, customer and support analytics with JWT, role-based access and real analytical SQL.</p>
+            <div class="pc-foot"><span class="tags">Spring Boot · JWT · PostgreSQL</span><span class="open">Details <svg><use href="#i-arrow"/></svg></span></div>
           </div>
-          <figure class="c-media">
-            <div class="tabs" role="tablist"><button class="on" role="tab" data-view="0">Screenshot</button><button role="tab" data-view="1">Architecture</button></div>
-            <div class="views">
-              <img src="./img/analytics-shot.webp" alt="Enterprise Analytics dashboard with revenue KPIs and monthly revenue chart" loading="lazy" />
-              <img src="./img/analytics-arch.webp" alt="Architecture diagram: dashboard UI, auth and security, catalog, analytics API and PostgreSQL" loading="lazy" class="tall" hidden />
-            </div>
-          </figure>
         </article>
-
-        <!-- 3 Sweet Duo -->
-        <article class="card" style="--c:#e2552b">
-          <div class="c-info">
-            <p class="c-n mono">03 / 04 · Realtime</p>
+        <article class="pc reveal" data-p="2" tabindex="0">
+          <div class="pc-img"><img src="./img/duo-shot.webp" alt="Sweet Duo game room lobby" loading="lazy" /></div>
+          <div class="pc-body">
+            <p class="pc-k">Realtime · Live</p>
             <h3>Sweet Duo</h3>
-            <p class="c-one">A browser game room: 6 classics played live with friends, each on their own phone. No app, no sign-up, no backend.</p>
-            <dl class="c-spec">
-              <div><dt>Games</dt><dd>Tic-Tac-Toe · Bingo · Dots &amp; Boxes · Ludo · Snakes &amp; Ladders · Uno</dd></div>
-              <div><dt>Stack</dt><dd>JavaScript · WebRTC · PeerJS · HTML · CSS</dd></div>
-              <div><dt>Hosting</dt><dd>GitHub Pages</dd></div>
-            </dl>
-            <ul class="c-points">
-              <li>Peer-to-peer rooms over WebRTC — one player hosts, others join</li>
-              <li>A shared game kit for turns, rooms, sound and storage across all 6 games</li>
-              <li>Chat, reactions and player profiles; reconnecting peers</li>
-            </ul>
-            <p class="c-links"><a href="https://dev270303.github.io/sweet-duo/" target="_blank" rel="noopener">Play ↗</a><a href="https://github.com/dev270303/sweet-duo" target="_blank" rel="noopener">Code ↗</a></p>
+            <p>Six classic games played live with friends over WebRTC. No app, no sign-up, no backend.</p>
+            <div class="pc-foot"><span class="tags">JavaScript · WebRTC · PeerJS</span><span class="open">Details <svg><use href="#i-arrow"/></svg></span></div>
           </div>
-          <figure class="c-media">
-            <div class="tabs" role="tablist"><button class="on" role="tab" data-view="0">Screenshot</button><button role="tab" data-view="1">Architecture</button></div>
-            <div class="views">
-              <img src="./img/duo-shot.webp" alt="Game Room lobby showing Tic Tac Toe, Bingo and Dots and Boxes cards" loading="lazy" />
-              <img src="./img/duo-arch.webp" alt="Architecture diagram: game pages, shared game kit, social layer and PeerJS networking" loading="lazy" hidden />
-            </div>
-          </figure>
         </article>
-
-        <!-- 4 AI Trip Assistant -->
-        <article class="card" style="--c:#c2410c">
-          <div class="c-info">
-            <p class="c-n mono">04 / 04 · Applied AI · Capstone</p>
+        <article class="pc reveal" data-p="3" tabindex="0">
+          <div class="pc-img"><img src="./img/trip-shot.webp" alt="AI Trip Assistant app" loading="lazy" /></div>
+          <div class="pc-body">
+            <p class="pc-k">Applied AI · Capstone</p>
             <h3>AI Trip Assistant</h3>
-            <p class="c-one">A product case study and live AI prototype that tackles recommendation bias: hotel search kept showing the same expensive chains, whatever the budget.</p>
-            <dl class="c-spec">
-              <div><dt>Program</dt><dd>Product Management with Applied AI — iHUB DivyaSampark, IIT Roorkee</dd></div>
-              <div><dt>Tools</dt><dd>Google AI Studio · Groq LLM API · Make.com · Airtable</dd></div>
-              <div><dt>Method</dt><dd>Personas · RICE · PRD · evals · responsible-AI · GTM</dd></div>
-            </dl>
-            <ul class="c-points">
-              <li>Budget-fit re-ranking toggle chosen from 4 RICE-scored ideas</li>
-              <li>Live app with sign-in, saved trips and family-paced itineraries</li>
-              <li>LLM explanations with human review — which caught a wrong budget figure</li>
-              <li>Evals on 8 test cases × 5 rubric criteria × 5 assertions</li>
-            </ul>
-            <p class="c-links"><a href="https://mmt-assistant.ai.studio/" target="_blank" rel="noopener">Live app ↗</a><a href="https://docs.google.com/document/d/1jA9KQ7TkdPhs0LYkck_fygWniCLwgJQUE6cWt0tHV_s/edit?usp=sharing" target="_blank" rel="noopener">Case study ↗</a></p>
+            <p>A product case study and live AI prototype that fixes recommendation bias in hotel search.</p>
+            <div class="pc-foot"><span class="tags">LLM APIs · PRD · Evals</span><span class="open">Details <svg><use href="#i-arrow"/></svg></span></div>
           </div>
-          <figure class="c-media">
-            <div class="tabs" role="tablist"><button class="on" role="tab" data-view="0">Screenshot</button></div>
-            <div class="views"><img src="./img/trip-shot.webp" alt="Trip Assistant family trip form with the independent and budget listings toggle" loading="lazy" /></div>
-          </figure>
         </article>
       </div>
     </section>
 
     <!-- ===== EDUCATION ===== -->
-    <section class="edu" id="education">
-      <div class="sec-head">
-        <p class="label mono">(04) Education &amp; certification</p>
-        <h2 class="big" data-split-words>Where the fundamentals came from.</h2>
+    <section class="sec edu" id="education">
+      <div class="sec-k"><span class="num">04</span>Education</div>
+      <h2 class="h2 reveal">Education &amp; certification.</h2>
+      <div class="edu-grid">
+        <div class="ed reveal ed-feature">
+          <span class="ed-y">2026</span>
+          <h3>Product Management with Applied AI</h3>
+          <p>iHUB DivyaSampark, IIT Roorkee</p>
+          <span class="ed-badge">Certificate of Excellence</span>
+        </div>
+        <div class="ed reveal">
+          <span class="ed-y">2020 – 2024</span>
+          <h3>B.Tech, Computer Science &amp; Engineering</h3>
+          <p>Uttarakhand Technical University</p>
+          <span class="ed-badge plain">75%</span>
+        </div>
+        <div class="ed reveal">
+          <span class="ed-y">Class X &amp; XII</span>
+          <h3>Schooling</h3>
+          <p>SD Public School</p>
+        </div>
       </div>
-      <ol class="rows">
-        <li class="row"><span class="r-y mono">2026</span><span class="r-t">Product Management with Applied AI</span><span class="r-p">iHUB DivyaSampark, IIT Roorkee</span><span class="r-s">Certificate of Excellence</span></li>
-        <li class="row"><span class="r-y mono">2020–24</span><span class="r-t">B.Tech, Computer Science &amp; Engineering</span><span class="r-p">Uttarakhand Technical University</span><span class="r-s">75%</span></li>
-        <li class="row"><span class="r-y mono">Class XII</span><span class="r-t">Senior Secondary</span><span class="r-p">SD Public School</span><span class="r-s"></span></li>
-        <li class="row"><span class="r-y mono">Class X</span><span class="r-t">Secondary</span><span class="r-p">SD Public School</span><span class="r-s"></span></li>
-      </ol>
     </section>
 
-    <!-- ===== SKILLS marquee ===== -->
-    <section class="skills" aria-label="Skills">
-      <p class="label mono">(05) Toolbox</p>
-      <div class="marquee" data-dir="1"><div class="m-track">
-        <span>Java</span><span>Spring Boot</span><span>PostgreSQL</span><span>PL/pgSQL</span><span>Spring Security</span><span>JWT</span><span>REST APIs</span><span>JDBC</span><span>Struts</span><span>Servlets</span><span>Flyway</span><span>Query optimisation</span>
-      </div></div>
-      <div class="marquee" data-dir="-1"><div class="m-track">
-        <span>JavaScript</span><span>jQuery</span><span>Bootstrap 5</span><span>WebRTC</span><span>DataTables</span><span>Git</span><span>GitLab</span><span>Postman</span><span>PRDs</span><span>RICE</span><span>LLM APIs</span><span>AI evals</span>
-      </div></div>
+    <!-- ===== SKILLS ===== -->
+    <section class="sec skills" id="skills">
+      <div class="sec-k"><span class="num">05</span>Skills</div>
+      <div class="sk-grid">
+        <div class="sk reveal"><h4>Languages</h4><p><span>Java</span><span>SQL</span><span>PL/pgSQL</span><span>JavaScript</span></p></div>
+        <div class="sk reveal"><h4>Backend</h4><p><span>Spring Boot</span><span>Spring Security</span><span>JWT</span><span>REST APIs</span><span>Servlets</span><span>Struts</span><span>JDBC</span></p></div>
+        <div class="sk reveal"><h4>Data</h4><p><span>PostgreSQL</span><span>Stored procedures</span><span>Query optimisation</span><span>Flyway</span></p></div>
+        <div class="sk reveal"><h4>Frontend</h4><p><span>HTML</span><span>CSS</span><span>Bootstrap 5</span><span>jQuery</span><span>DataTables</span><span>WebRTC</span></p></div>
+        <div class="sk reveal"><h4>Tools</h4><p><span>Git</span><span>GitLab</span><span>GitHub</span><span>Postman</span><span>Tomcat</span><span>Render</span></p></div>
+        <div class="sk reveal"><h4>Product &amp; AI</h4><p><span>PRDs</span><span>RICE</span><span>User research</span><span>LLM APIs</span><span>AI evals</span></p></div>
+      </div>
     </section>
 
     <!-- ===== CONTACT ===== -->
     <section class="contact" id="contact">
-      <p class="label mono">(06) Contact</p>
-      <h2 class="cta" data-split>Let's talk.</h2>
-      <div class="contact-grid">
-        <button class="mail" id="mail-big" data-email="devagarwal270303@gmail.com">
-          <span class="mono">Email — click to copy</span>
+      <div class="sec-k light"><span class="num">06</span>Contact</div>
+      <h2 class="cta">Let's build something <em>that holds up.</em></h2>
+      <div class="ct-grid">
+        <button class="ct ct-mail" data-email="devagarwal270303@gmail.com">
+          <span class="ct-k"><svg><use href="#i-mail"/></svg>Email · tap to copy</span>
           <b>devagarwal270303@gmail.com</b>
         </button>
-        <a class="c-tile" href="https://drive.google.com/file/d/1lDykza72EnBIAbg-X-nSPPETzi4gqIjA/view?usp=sharing" target="_blank" rel="noopener"><span class="mono">Resume</span><b>View PDF ↗</b></a>
-        <a class="c-tile" href="https://www.linkedin.com/in/dev-agarwal-901755199/" target="_blank" rel="noopener"><span class="mono">LinkedIn</span><b>dev-agarwal ↗</b></a>
-        <a class="c-tile" href="https://github.com/dev270303" target="_blank" rel="noopener"><span class="mono">GitHub</span><b>dev270303 ↗</b></a>
+        <a class="ct" href="https://drive.google.com/file/d/1lDykza72EnBIAbg-X-nSPPETzi4gqIjA/view?usp=sharing" target="_blank" rel="noopener"><span class="ct-k"><svg><use href="#i-doc"/></svg>Resume</span><b>View PDF</b></a>
+        <a class="ct" href="https://www.linkedin.com/in/dev-agarwal-901755199/" target="_blank" rel="noopener"><span class="ct-k"><svg><use href="#i-in"/></svg>LinkedIn</span><b>Dev Agarwal</b></a>
+        <a class="ct" href="https://github.com/dev270303" target="_blank" rel="noopener"><span class="ct-k"><svg><use href="#i-gh"/></svg>GitHub</span><b>dev270303</b></a>
+        <a class="ct" href="https://www.instagram.com/dev.agarwal.03/" target="_blank" rel="noopener"><span class="ct-k"><svg><use href="#i-ig"/></svg>Instagram</span><b>@dev.agarwal.03</b></a>
       </div>
-      <footer class="foot mono"><span>© 2026 Dev Agarwal · Noida, India</span><span id="gpu-note">Hero rendered live with WebGPU</span></footer>
+      <footer class="foot"><span>© 2026 Dev Agarwal · Noida, India</span><span id="gpu-note">Hero rendered live with WebGPU</span></footer>
     </section>
   </main>
 
-  <div class="toast mono" id="toast" role="status" aria-live="polite"></div>
+  <!-- ===== Project details sheet ===== -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal-scrim" data-close></div>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="m-title">
+      <button class="icon-btn modal-x" data-close aria-label="Close"><svg><use href="#i-x"/></svg></button>
+      <div class="m-media">
+        <div class="m-tabs" id="m-tabs"></div>
+        <div class="m-view" id="m-view"></div>
+      </div>
+      <div class="m-info">
+        <p class="pc-k" id="m-k"></p>
+        <h3 id="m-title"></h3>
+        <p class="m-one" id="m-one"></p>
+        <dl class="m-spec" id="m-spec"></dl>
+        <ul class="m-pts" id="m-pts"></ul>
+        <div class="m-links" id="m-links"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Journey player (stories) ===== -->
+  <div class="player" id="player" hidden>
+    <div class="pl-bg" id="pl-bg"></div>
+    <div class="pl-top">
+      <div class="pl-bars" id="pl-bars"></div>
+      <div class="pl-row">
+        <span class="pl-who"><span class="logo-mark sm">DA</span>Dev's journey</span>
+        <span class="pl-btns">
+          <button class="icon-btn" id="pl-pause" aria-label="Pause"><svg><use href="#i-pause"/></svg></button>
+          <button class="icon-btn" data-pclose aria-label="Close journey"><svg><use href="#i-x"/></svg></button>
+        </span>
+      </div>
+    </div>
+    <div class="pl-stage" id="pl-stage" aria-live="polite"></div>
+    <button class="pl-nav prev" id="pl-prev" aria-label="Previous"><svg><use href="#i-l"/></svg></button>
+    <button class="pl-nav next" id="pl-next" aria-label="Next"><svg><use href="#i-r"/></svg></button>
+    <div class="pl-tap left" data-tap="-1"></div>
+    <div class="pl-tap right" data-tap="1"></div>
+    <p class="pl-hint" id="pl-hint">Tap the sides to skip · hold to pause</p>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
