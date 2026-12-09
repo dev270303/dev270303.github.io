@@ -6,15 +6,12 @@
   <title>Dev Agarwal — Java Backend Engineer</title>
   <meta name="description" content="Dev Agarwal — Java backend and full-stack engineer at C-DAC building India's CGHS healthcare portal. Projects, journey, resume and contact." />
   <link rel="canonical" href="https://dev270303.github.io/" />
-  <!-- Link previews (WhatsApp, LinkedIn, Facebook, X, Slack, Telegram) -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Dev Agarwal" />
   <meta property="og:url" content="https://dev270303.github.io/" />
   <meta property="og:title" content="Dev Agarwal — Java Backend Engineer" />
-  <meta property="og:description" content="Building India's CGHS healthcare portal at C-DAC. Projects, journey, resume — and a 1-minute walkthrough you can press play on." />
+  <meta property="og:description" content="Building India's CGHS healthcare portal at C-DAC. Projects, journey and resume." />
   <meta property="og:image" content="https://dev270303.github.io/og.jpg" />
-  <meta property="og:image:secure_url" content="https://dev270303.github.io/og.jpg" />
-  <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Dev Agarwal — Java backend engineer at C-DAC" />
@@ -23,279 +20,246 @@
   <meta name="twitter:title" content="Dev Agarwal — Java Backend Engineer" />
   <meta name="twitter:description" content="Building India's CGHS healthcare portal at C-DAC. Projects, journey and resume." />
   <meta name="twitter:image" content="https://dev270303.github.io/og.jpg" />
+  <meta name="theme-color" content="#ECE9E1" />
   <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
-  <meta name="theme-color" content="#0c0c0e" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230c0c0e'/%3E%3Ctext x='50%25' y='62%25' text-anchor='middle' font-family='Arial' font-weight='700' font-size='30' fill='%23f1efe9'%3EDA%3C/text%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geist@5/index.css" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geist-mono@5/index.css" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/instrument-serif@5/400-italic.css" />
-  <script type="module" crossorigin src="./assets/index-BT1w-8S0.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-C2lZfdxZ.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500&display=swap" />
+  <link rel="stylesheet" href="./css/site.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    /* motion preference: the visitor's own switch wins over the system setting */
+    try {
+      var q = location.search.match(/[?&]motion=(on|off)/);
+      if (q) localStorage.setItem('motion', q[1]);
+      var m = localStorage.getItem('motion');
+      if (m === 'on') document.documentElement.classList.add('force-motion');
+      if (m === 'off') document.documentElement.classList.add('no-motion');
+    } catch (e) {}
+    /* if the scripts never arrive, show the page as-is */
+    setTimeout(function () { if (!window.__ready) document.documentElement.classList.remove('js'); }, 3500);
+  </script>
 </head>
 <body>
-  <!-- icon sprite -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <symbol id="i-mail" viewBox="0 0 24 24"><path d="M3.5 6.5h17v11h-17z M3.5 7.5l8.5 6 8.5-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
-    <symbol id="i-in" viewBox="0 0 24 24"><path d="M4 9h3.5v11H4z M5.75 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4z M10 9h3.3v1.6c.5-.9 1.7-1.9 3.6-1.9 3.4 0 4.1 2.2 4.1 5.2V20h-3.5v-5.4c0-1.3 0-3-1.8-3s-2.2 1.4-2.2 2.9V20H10z" fill="currentColor"/></symbol>
-    <symbol id="i-gh" viewBox="0 0 24 24"><path d="M12 2.5a9.5 9.5 0 0 0-3 18.5c.5.1.7-.2.7-.5v-1.7c-2.7.6-3.3-1.2-3.3-1.2-.4-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.1-.2-4.4-1.1-4.4-4.8 0-1 .4-1.9 1-2.6-.1-.2-.4-1.2.1-2.6 0 0 .8-.3 2.6 1a9 9 0 0 1 4.8 0c1.8-1.3 2.6-1 2.6-1 .5 1.4.2 2.4.1 2.6.6.7 1 1.6 1 2.6 0 3.7-2.3 4.6-4.4 4.8.3.3.7.9.7 1.8v2.7c0 .3.2.6.7.5A9.5 9.5 0 0 0 12 2.5z" fill="currentColor"/></symbol>
-    <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></symbol>
-    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z M14 3v4h4 M9 12h6 M9 16h6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
-    <symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 3v12 M7 10l5 5 5-5 M5 20h14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></symbol>
-    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M7 5h3.5v14H7z M13.5 5H17v14h-3.5z" fill="currentColor"/></symbol>
-    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
-    <symbol id="i-l" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-r" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
-    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  </svg>
+  <a class="skip" href="#main">Skip to content</a>
 
-  <!-- ===== Header ===== -->
-  <header class="hdr" id="hdr">
-    <a href="#top" class="logo"><span class="logo-mark">DA</span><span class="logo-name">Dev Agarwal</span></a>
-    <nav class="hdr-nav" aria-label="Sections">
-      <a href="#about">About</a><a href="#journey">Journey</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#contact">Contact</a>
+  <!-- ============ Top bar ============ -->
+  <header class="bar" id="bar">
+    <a href="#top" class="bar-id" aria-label="Dev Agarwal, back to top"><b>DA</b><span>Dev Agarwal</span></a>
+    <nav class="bar-nav" aria-label="Sections">
+      <a href="#about" data-nav="about"><i>01</i>About</a>
+      <a href="#journey" data-nav="journey"><i>02</i>Journey</a>
+      <a href="#work" data-nav="work"><i>03</i>Work</a>
+      <a href="#index" data-nav="index"><i>04</i>Index</a>
+      <a href="#contact" data-nav="contact"><i>05</i>Contact</a>
     </nav>
-    <div class="hdr-act">
-      <button class="btn btn-ghost hdr-play" data-play><svg><use href="#i-play"/></svg><span>Play journey</span></button>
-      <a class="btn btn-solid hdr-resume" href="https://drive.google.com/file/d/1lDykza72EnBIAbg-X-nSPPETzi4gqIjA/view?usp=sharing" target="_blank" rel="noopener"><svg><use href="#i-doc"/></svg><span>Resume</span></a>
-      <button class="icon-btn menu-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false"><svg><use href="#i-menu"/></svg></button>
-    </div>
+    <a class="bar-cta" href="https://drive.google.com/file/d/1lDykza72EnBIAbg-X-nSPPETzi4gqIjA/view?usp=sharing" target="_blank" rel="noopener">Resume <span aria-hidden="true">↗</span></a>
   </header>
 
-  <!-- mobile menu -->
-  <div class="sheet-menu" id="menu" hidden>
-    <nav aria-label="Menu">
-      <a href="#about">About</a><a href="#journey">Journey</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#contact">Contact</a>
-    </nav>
-    <div class="menu-foot">
-      <button class="btn btn-solid" data-play><svg><use href="#i-play"/></svg>Play my journey</button>
-      <a class="btn btn-ghost" href="https://drive.google.com/file/d/1lDykza72EnBIAbg-X-nSPPETzi4gqIjA/view?usp=sharing" target="_blank" rel="noopener"><svg><use href="#i-doc"/></svg>Resume</a>
-    </div>
+  <!-- ============ Status line (desktop) ============ -->
+  <div class="status" aria-hidden="true">
+    <span class="st-live"><i></i>open to work</span>
+    <span class="st-sec" id="st-sec">§00 query</span>
+    <span class="st-page" id="st-page">LIMIT 0 OFFSET 0</span>
+    <span class="st-clock" id="st-clock">--:-- IST</span>
   </div>
+  <button class="motion-sw mono" id="motion-sw" aria-pressed="true">motion: on</button>
 
-  <!-- ===== Floating contact dock ===== -->
-  <nav class="dock" aria-label="Contact Dev">
-    <span class="dock-status"><i></i><span>Open to work</span></span>
-    <button class="dock-btn" data-email="devagarwal270303@gmail.com" aria-label="Copy email address"><svg><use href="#i-mail"/></svg><span class="dock-label">Email</span></button>
-    <a class="dock-btn" href="https://www.linkedin.com/in/dev-agarwal-901755199/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg><use href="#i-in"/></svg><span class="dock-label">LinkedIn</span></a>
-    <a class="dock-btn" href="https://github.com/dev270303" target="_blank" rel="noopener" aria-label="GitHub"><svg><use href="#i-gh"/></svg><span class="dock-label">GitHub</span></a>
-    <a class="dock-btn" href="https://www.instagram.com/dev.agarwal.03/" target="_blank" rel="noopener" aria-label="Instagram"><svg><use href="#i-ig"/></svg><span class="dock-label">Instagram</span></a>
-    <a class="dock-btn dock-cta" href="https://drive.google.com/file/d/1lDykza72EnBIAbg-X-nSPPETzi4gqIjA/view?usp=sharing" target="_blank" rel="noopener"><svg><use href="#i-dl"/></svg><span>Resume</span></a>
-  </nav>
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="top">
+      <div class="hero-q mono" aria-hidden="true">
+        <span class="prompt">cghs=#</span> <span id="q-text" data-text="SELECT * FROM engineers WHERE handle = 'dev270303';">SELECT * FROM engineers WHERE handle = 'dev270303';</span><span class="caret"></span>
+      </div>
 
-  <main id="top">
-    <!-- ===== HERO ===== -->
-    <section class="hero" id="hero">
-      <canvas id="field" aria-hidden="true"></canvas>
-      <div class="hero-bg" aria-hidden="true"></div>
-      <div class="hero-in">
-        <p class="hero-tag"><span class="dot"></span>Open to work · Java backend, full-stack &amp; product roles</p>
-        <h1 class="hero-name"><span class="hn-1">Dev</span> <span class="hn-2">Agarwal</span></h1>
-        <p class="hero-lede">Java backend engineer at <b>C-DAC</b>, building <em>India's CGHS healthcare portal</em> — the system behind a health scheme for 45&nbsp;lakh+ people.</p>
-        <div class="hero-cta">
-          <button class="btn btn-light btn-lg" data-play><span class="play-ring"><svg><use href="#i-play"/></svg></span>Play my journey <span class="muted">· 1 min</span></button>
-          <a class="btn btn-outline btn-lg" href="#projects">View projects</a>
+      <div class="hero-main">
+      <h1 class="nm" id="nm" aria-label="Dev Agarwal">
+        <span class="nm-line" data-line="1"><span class="nm-word">DEV</span></span>
+        <span class="nm-line" data-line="2"><span class="nm-word">AGARWAL</span></span>
+      </h1>
+
+      <div class="hero-aside">
+        <p class="lede">Java backend engineer at C-DAC, building <span class="hl">India's CGHS healthcare portal</span>, the system behind a health scheme for 45&nbsp;lakh+ people.</p>
+        <div class="hero-links">
+          <a class="btn btn-ink" href="#work">See the work <span aria-hidden="true">↓</span></a>
+          <button class="btn btn-line" data-copy>Copy email</button>
         </div>
       </div>
-      <div class="hero-meta">
-        <span>Noida, India</span><span id="clock">--:-- IST</span>
+      </div>
+
+      <div class="rs" role="table" aria-label="Profile">
+        <div class="rs-row rs-head" role="row">
+          <span role="columnheader">role</span><span role="columnheader">org</span><span role="columnheader">location</span><span role="columnheader">status</span><span role="columnheader">local_time</span>
+        </div>
+        <div class="rs-row" role="row">
+          <span role="cell" data-k="role">Java backend engineer</span><span role="cell" data-k="org">C-DAC · CGHS portal</span><span role="cell" data-k="location">Noida, IN</span><span role="cell" data-k="status"><i class="dot"></i>open to work</span><span role="cell" data-k="local_time" id="clock">--:-- IST</span>
+        </div>
+        <p class="rs-foot mono">(1 row) &nbsp;Time: <span id="q-ms">0.42</span> ms</p>
       </div>
     </section>
 
-    <!-- ===== ABOUT ===== -->
-    <section class="sec about" id="about">
-      <div class="sec-k"><span class="num">01</span>About</div>
-      <p class="statement reveal">
-        I like the unglamorous parts of software: the stored procedure every screen depends on, the query that stays fast as data grows,
-        the bug that has quietly shown the wrong number for months. <span class="soft">C-DAC taught me to measure before I guess.
-        Product management taught me to ask <em>why</em> before I build.</span>
+    <!-- ============ 01 ABOUT ============ -->
+    <section class="sec" id="about" data-sec="01 about">
+      <header class="sh"><span class="sh-n">§01</span><span class="sh-t">About</span><span class="sh-rule"></span><span class="sh-c">01 / 05</span></header>
+      <p class="read" id="read">
+        I like the unglamorous parts of software: the stored procedure every screen depends on, the query that stays fast as data grows, the bug that has quietly shown the wrong number for months. C-DAC taught me to measure before I guess. Product management taught me to ask why before I build.
       </p>
-      <div class="stats">
-        <div class="stat reveal"><b data-count="2" data-suffix="+">2+</b><span>years of production work at C-DAC</span></div>
-        <div class="stat reveal"><b data-count="45" data-suffix="L+">45L+</b><span>beneficiaries in the CGHS scheme</span></div>
-        <div class="stat reveal"><b data-count="340" data-suffix="+">340+</b><span>Wellness Centres in the directory I work on</span></div>
-        <div class="stat reveal"><b data-count="10000" data-suffix="+">10,000+</b><span>users on the Issue Tracker I built</span></div>
+      <div class="stats" role="list">
+        <div class="stat" role="listitem"><b class="odo" data-v="2+">2+</b><span>years of production work at C-DAC</span></div>
+        <div class="stat" role="listitem"><b class="odo" data-v="45L+">45L+</b><span>beneficiaries in the CGHS scheme</span></div>
+        <div class="stat" role="listitem"><b class="odo" data-v="340+">340+</b><span>Wellness Centres in the directory I work on</span></div>
+        <div class="stat" role="listitem"><b class="odo" data-v="10,000+">10,000+</b><span>users on the Issue Tracker I built</span></div>
       </div>
     </section>
 
-    <!-- ===== JOURNEY ===== -->
-    <section class="sec journey" id="journey">
-      <div class="sec-row">
-        <div>
-          <div class="sec-k"><span class="num">02</span>Journey</div>
-          <h2 class="h2 reveal">From school desk to a national health system.</h2>
+    <!-- ============ 02 JOURNEY ============ -->
+    <section class="sec jr" id="journey" data-sec="02 journey">
+      <div class="jr-stage" id="jr-stage">
+        <header class="sh"><span class="sh-n">§02</span><span class="sh-t">Journey</span><span class="sh-rule"></span><span class="sh-c">02 / 05</span></header>
+        <div class="jr-top">
+          <h2 class="h2 flex"><span class="sel-line">One ticket, raised in 2020.</span> <span class="sel-line">Still open.</span></h2>
+          <p class="jr-meta mono">ticket <b>#DA-0001</b> · priority <b>high</b> · assignee <b>dev</b></p>
         </div>
-        <button class="btn btn-solid" data-play><svg><use href="#i-play"/></svg>Watch it play</button>
-      </div>
-      <ol class="tl" id="tl">
-        <li class="tl-i reveal" style="--c:var(--blue)">
-          <span class="tl-dot"></span>
-          <div class="tl-when">School → 2024</div>
-          <div class="tl-card">
-            <span class="pill">Raised</span>
-            <h3>Foundations</h3>
-            <p>Class X and XII at <b>SD Public School</b>, then a B.Tech in Computer Science &amp; Engineering at <b>Uttarakhand Technical University</b> (2020–2024), graduating with 75%.</p>
-          </div>
-        </li>
-        <li class="tl-i reveal" style="--c:var(--amber)">
-          <span class="tl-dot"></span>
-          <div class="tl-when">Nov 2024 – Apr 2026</div>
-          <div class="tl-card">
-            <span class="pill">Assigned</span>
-            <h3>Software Developer, C-DAC</h3>
-            <p>Joined the <b>CGHS portal</b> team. Built the Issue Tracker end to end — now used by <b>10,000+ users</b> — wrote PL/pgSQL workflow procedures for 10,000+ tickets, and updated ~80% of Punjab HMIS master screens.</p>
-          </div>
-        </li>
-        <li class="tl-i reveal" style="--c:var(--amber)">
-          <span class="tl-dot"></span>
-          <div class="tl-when">Apr 2026 – now</div>
-          <div class="tl-card">
-            <span class="pill">In progress</span>
-            <h3>Project Engineer, C-DAC</h3>
-            <p>Re-architected <b>4 list procedures</b> so pagination truly cuts database work, moved inline SQL into an <b>8-procedure package</b>, fixed a critical ticket-ID overflow, added <b>23-language</b> support and built a doctor availability calendar.</p>
-          </div>
-        </li>
-        <li class="tl-i reveal" style="--c:var(--violet)">
-          <span class="tl-dot"></span>
-          <div class="tl-when">2026</div>
-          <div class="tl-card">
-            <span class="pill">Shipped</span>
-            <h3>Building in public</h3>
-            <p>A <b>Spring Boot analytics platform</b> with JWT and role-based access, and <b>Sweet Duo</b>, a peer-to-peer game room for friends. Both live and open source.</p>
-          </div>
-        </li>
-        <li class="tl-i reveal" style="--c:var(--violet)">
-          <span class="tl-dot"></span>
-          <div class="tl-when">2026</div>
-          <div class="tl-card">
-            <span class="pill">Certified</span>
-            <h3>Product Management with Applied AI</h3>
-            <p>iHUB DivyaSampark, <b>IIT Roorkee</b> — completed with a <b>Certificate of Excellence</b>. Capstone: an AI trip assistant that tackles recommendation bias.</p>
-            <a class="link" href="https://drive.google.com/file/d/1wmG7puOSCis3WYYdMoatu_PB_ZMCSQkz/view?usp=sharing" target="_blank" rel="noopener">View certificate <svg><use href="#i-arrow"/></svg></a>
-          </div>
-        </li>
-        <li class="tl-i reveal" style="--c:var(--green)">
-          <span class="tl-dot"></span>
-          <div class="tl-when">Now</div>
-          <div class="tl-card tl-now">
-            <span class="pill">Ready</span>
-            <h3>Looking for the next team</h3>
-            <p>Java backend, full-stack or product roles — anywhere in India, on-site, hybrid or remote.</p>
-            <a class="link" href="#contact">Get in touch <svg><use href="#i-arrow"/></svg></a>
-          </div>
-        </li>
-      </ol>
-    </section>
 
-    <!-- ===== PROJECTS ===== -->
-    <section class="sec projects" id="projects">
-      <div class="sec-row">
-        <div>
-          <div class="sec-k"><span class="num">03</span>Projects</div>
-          <h2 class="h2 reveal">Selected work.</h2>
+        <div class="jr-track" id="jr-track" aria-hidden="true">
+          <div class="jr-rail"><i id="jr-fill"></i></div>
+          <span class="jr-token" id="jr-token"></span>
         </div>
-        <p class="sec-note reveal">Four projects — one national system at work, three built on my own time.</p>
-      </div>
-      <div class="show reveal" id="show">
-        <ol class="show-list" id="show-list" role="tablist" aria-label="Projects"></ol>
-        <div class="show-stage" id="show-stage"></div>
-      </div>
-    </section>
 
-    <!-- ===== EDUCATION ===== -->
-    <section class="sec edu" id="education">
-      <div class="sec-k"><span class="num">04</span>Education</div>
-      <h2 class="h2 reveal">Education &amp; certification.</h2>
-      <div class="edu-grid">
-        <div class="ed reveal ed-feature">
-          <span class="ed-y">2026</span>
-          <h3>Product Management with Applied AI</h3>
-          <p>iHUB DivyaSampark, IIT Roorkee</p>
-          <div class="ed-row"><span class="ed-badge">Certificate of Excellence</span><a class="ed-link" href="https://drive.google.com/file/d/1wmG7puOSCis3WYYdMoatu_PB_ZMCSQkz/view?usp=sharing" target="_blank" rel="noopener">View certificate <svg><use href="#i-arrow"/></svg></a></div>
-        </div>
-        <div class="ed reveal">
-          <span class="ed-y">2020 – 2024</span>
-          <h3>B.Tech, Computer Science &amp; Engineering</h3>
-          <p>Uttarakhand Technical University</p>
-          <span class="ed-badge plain">75%</span>
+        <div class="jr-body">
+          <ol class="jr-cards" id="jr-cards">
+            <li class="jr-card" data-status="Raised" data-when="2020">
+              <span class="stamp">Raised</span>
+              <p class="jr-when mono">School → 2024</p>
+              <h3>Foundations</h3>
+              <p>Class X and XII at <b>SD Public School</b>, then a B.Tech in Computer Science &amp; Engineering at <b>Uttarakhand Technical University</b> (2020–2024), graduating with 75%.</p>
+            </li>
+            <li class="jr-card" data-status="Assigned" data-when="2024-11">
+              <span class="stamp">Assigned</span>
+              <p class="jr-when mono">Nov 2024 – Apr 2026 · C-DAC Noida</p>
+              <h3>Software Developer</h3>
+              <p>Joined the <b>CGHS portal</b> team. Built the Issue Tracker end to end, now used by <b>10,000+ users</b>. Wrote PL/pgSQL workflow procedures for 10,000+ tickets and updated about 80% of Punjab HMIS master screens.</p>
+            </li>
+            <li class="jr-card" data-status="In progress" data-when="2026-04">
+              <span class="stamp">In progress</span>
+              <p class="jr-when mono">Apr 2026 – now · C-DAC Noida</p>
+              <h3>Project Engineer</h3>
+              <p>Re-architected <b>4 list procedures</b> so pagination truly cuts database work, moved inline SQL into an <b>8-procedure package</b>, fixed a critical ticket-ID overflow, added <b>23-language</b> support and built a doctor availability calendar.</p>
+            </li>
+            <li class="jr-card" data-status="Shipped" data-when="2026">
+              <span class="stamp">Shipped</span>
+              <p class="jr-when mono">2026 · outside work</p>
+              <h3>Building in public</h3>
+              <p>A <b>Spring Boot analytics platform</b> with JWT and role-based access, and <b>Sweet Duo</b>, a peer-to-peer game room for friends. Both live and open source.</p>
+            </li>
+            <li class="jr-card" data-status="Certified" data-when="2026">
+              <span class="stamp">Certified</span>
+              <p class="jr-when mono">2026 · iHUB DivyaSampark, IIT Roorkee</p>
+              <h3>Product Management with Applied AI</h3>
+              <p>Completed with a <b>Certificate of Excellence</b>. Capstone: an AI trip assistant that tackles recommendation bias.</p>
+              <a class="ln" href="https://drive.google.com/file/d/1wmG7puOSCis3WYYdMoatu_PB_ZMCSQkz/view?usp=sharing" target="_blank" rel="noopener">View certificate ↗</a>
+            </li>
+            <li class="jr-card" data-status="Ready" data-when="now">
+              <span class="stamp stamp-go">Ready</span>
+              <p class="jr-when mono">Now</p>
+              <h3>Looking for the next team</h3>
+              <p>Java backend, full-stack or product roles. Anywhere in India: on-site, hybrid or remote.</p>
+              <a class="ln" href="#contact">Get in touch ↓</a>
+            </li>
+          </ol>
+          <div class="jr-log" aria-hidden="true">
+            <p class="mono jr-log-h">activity_log</p>
+            <ul id="jr-log"></ul>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ===== SKILLS ===== -->
-    <section class="sec skills" id="skills">
-      <div class="sec-row">
-        <div>
-          <div class="sec-k"><span class="num">05</span>Skills</div>
-          <h2 class="h2 reveal">Index.</h2>
-        </div>
-        <p class="sec-note reveal">Like the back of a book: every skill points to where I actually used it. Tap a reference to open that project.</p>
+    <!-- ============ 03 WORK ============ -->
+    <section class="sec" id="work" data-sec="03 work">
+      <header class="sh"><span class="sh-n">§03</span><span class="sh-t">Work</span><span class="sh-rule"></span><span class="sh-c">03 / 05</span></header>
+      <div class="work-top">
+        <h2 class="h2 flex"><span class="sel-line">Selected work.</span></h2>
+        <p class="note">Four projects: one national system at work, three built on my own time. Open a row for the full record.</p>
       </div>
-      <div class="ix-filter reveal" id="ix-filter" role="tablist" aria-label="Filter skills"></div>
-      <div class="ix reveal" id="ix"></div>
+      <div class="tbl" role="list" id="work-list">
+        <div class="tbl-head mono" aria-hidden="true"><span>#</span><span>project</span><span>type</span><span>status</span></div>
+      </div>
+      <figure class="peek" id="peek" aria-hidden="true"><div class="peek-in" id="peek-in"></div></figure>
     </section>
 
-    <!-- ===== CONTACT ===== -->
-    <section class="contact" id="contact">
-      <div class="sec-k light"><span class="num">06</span>Contact</div>
-      <h2 class="cta">Let's build something <em>that holds up.</em></h2>
-      <div class="ct-grid">
-        <button class="ct ct-mail" data-email="devagarwal270303@gmail.com">
-          <span class="ct-k"><svg><use href="#i-mail"/></svg>Email · tap to copy</span>
-          <b>devagarwal270303@gmail.com</b>
+    <!-- ============ 04 INDEX ============ -->
+    <section class="sec" id="index" data-sec="04 index">
+      <header class="sh"><span class="sh-n">§04</span><span class="sh-t">Index</span><span class="sh-rule"></span><span class="sh-c">04 / 05</span></header>
+      <div class="work-top">
+        <h2 class="h2 flex"><span class="sel-line">Skills, with page numbers.</span></h2>
+        <p class="note">Like the back of a book: every skill points to where I actually used it. Tap a reference to open that project.</p>
+      </div>
+      <div class="ix-filter mono" id="ix-filter" role="group" aria-label="Filter skills"></div>
+      <div class="ix" id="ix"></div>
+
+      <div class="edu">
+        <p class="mono edu-h">education</p>
+        <div class="edu-row">
+          <span class="mono">2026</span>
+          <div><h3>Product Management with Applied AI</h3><p>iHUB DivyaSampark, IIT Roorkee · Certificate of Excellence</p></div>
+          <a class="ln" href="https://drive.google.com/file/d/1wmG7puOSCis3WYYdMoatu_PB_ZMCSQkz/view?usp=sharing" target="_blank" rel="noopener">Certificate ↗</a>
+        </div>
+        <div class="edu-row">
+          <span class="mono">2020–24</span>
+          <div><h3>B.Tech, Computer Science &amp; Engineering</h3><p>Uttarakhand Technical University · 75%</p></div>
+          <span></span>
+        </div>
+        <div class="edu-row">
+          <span class="mono">School</span>
+          <div><h3>Class X &amp; XII</h3><p>SD Public School</p></div>
+          <span></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 05 CONTACT ============ -->
+    <section class="contact" id="contact" data-sec="05 contact">
+      <header class="sh"><span class="sh-n">§05</span><span class="sh-t">Contact</span><span class="sh-rule"></span><span class="sh-c">05 / 05</span></header>
+      <p class="mono commit-q" aria-hidden="true">cghs=# BEGIN; INSERT INTO team (engineer) VALUES ('dev');</p>
+      <h2 class="cta flex"><span class="sel-line">Let's build something</span> <span class="sel-line">that holds up.</span></h2>
+      <div class="ct">
+        <button class="ct-row ct-mail" data-copy>
+          <span class="mono">email</span><b>devagarwal270303@gmail.com</b><span class="mono ct-act">copy</span>
         </button>
-        <a class="ct" href="https://drive.google.com/file/d/1lDykza72EnBIAbg-X-nSPPETzi4gqIjA/view?usp=sharing" target="_blank" rel="noopener"><span class="ct-k"><svg><use href="#i-doc"/></svg>Resume</span><b>View PDF</b></a>
-        <a class="ct" href="https://www.linkedin.com/in/dev-agarwal-901755199/" target="_blank" rel="noopener"><span class="ct-k"><svg><use href="#i-in"/></svg>LinkedIn</span><b>Dev Agarwal</b></a>
-        <a class="ct" href="https://github.com/dev270303" target="_blank" rel="noopener"><span class="ct-k"><svg><use href="#i-gh"/></svg>GitHub</span><b>dev270303</b></a>
-        <a class="ct" href="https://www.instagram.com/dev.agarwal.03/" target="_blank" rel="noopener"><span class="ct-k"><svg><use href="#i-ig"/></svg>Instagram</span><b>@dev.agarwal.03</b></a>
+        <a class="ct-row" href="https://www.linkedin.com/in/dev-agarwal-901755199/" target="_blank" rel="noopener"><span class="mono">linkedin</span><b>Dev Agarwal</b><span class="ct-act" aria-hidden="true">↗</span></a>
+        <a class="ct-row" href="https://github.com/dev270303" target="_blank" rel="noopener"><span class="mono">github</span><b>dev270303</b><span class="ct-act" aria-hidden="true">↗</span></a>
+        <a class="ct-row" href="https://www.instagram.com/dev.agarwal.03/" target="_blank" rel="noopener"><span class="mono">instagram</span><b>@dev.agarwal.03</b><span class="ct-act" aria-hidden="true">↗</span></a>
+        <a class="ct-row" href="https://drive.google.com/file/d/1lDykza72EnBIAbg-X-nSPPETzi4gqIjA/view?usp=sharing" target="_blank" rel="noopener"><span class="mono">resume</span><b>View PDF</b><span class="ct-act" aria-hidden="true">↗</span></a>
       </div>
-      <footer class="foot"><span>© 2026 Dev Agarwal · Noida, India</span><span id="gpu-note">Hero rendered live with WebGPU</span></footer>
+      <footer class="foot mono">
+        <span>© 2026 Dev Agarwal · Noida, India</span>
+        <span>Set in Archivo &amp; Plex Mono. Built by hand.</span>
+        <a href="#top">COMMIT; ↑ top</a>
+      </footer>
     </section>
   </main>
 
-  <!-- ===== Project details sheet ===== -->
-  <div class="modal" id="modal" hidden>
-    <div class="modal-scrim" data-close></div>
-    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="m-title">
-      <button class="icon-btn modal-x" data-close aria-label="Close"><svg><use href="#i-x"/></svg></button>
-      <div class="m-media">
-        <div class="m-tabs" id="m-tabs"></div>
-        <div class="m-view" id="m-view"></div>
-      </div>
-      <div class="m-info">
-        <p class="pc-k" id="m-k"></p>
-        <h3 id="m-title"></h3>
-        <p class="m-one" id="m-one"></p>
-        <dl class="m-spec" id="m-spec"></dl>
-        <ul class="m-pts" id="m-pts"></ul>
-        <div class="m-links" id="m-links"></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ===== Journey player (stories) ===== -->
-  <div class="player" id="player" hidden>
-    <div class="pl-bg" id="pl-bg"></div>
-    <div class="pl-top">
-      <div class="pl-bars" id="pl-bars"></div>
-      <div class="pl-row">
-        <span class="pl-who"><span class="logo-mark sm">DA</span>Dev's journey</span>
-        <span class="pl-btns">
-          <button class="icon-btn" id="pl-pause" aria-label="Pause"><svg><use href="#i-pause"/></svg></button>
-          <button class="icon-btn" data-pclose aria-label="Close journey"><svg><use href="#i-x"/></svg></button>
+  <!-- ============ Record view (project details) ============ -->
+  <dialog class="rec" id="rec" aria-labelledby="rec-title">
+    <div class="rec-panel" id="rec-panel">
+      <div class="rec-bar mono">
+        <span id="rec-pos">LIMIT 1 OFFSET 0</span>
+        <span class="rec-nav">
+          <button id="rec-prev" aria-label="Previous project">← prev</button>
+          <button id="rec-next" aria-label="Next project">next →</button>
+          <button id="rec-x" aria-label="Close">esc ✕</button>
         </span>
       </div>
+      <div class="rec-body" id="rec-body"></div>
     </div>
-    <div class="pl-stage" id="pl-stage" aria-live="polite"></div>
-    <button class="pl-nav prev" id="pl-prev" aria-label="Previous"><svg><use href="#i-l"/></svg></button>
-    <button class="pl-nav next" id="pl-next" aria-label="Next"><svg><use href="#i-r"/></svg></button>
-    <div class="pl-tap left" data-tap="-1"></div>
-    <div class="pl-tap right" data-tap="1"></div>
-    <p class="pl-hint" id="pl-hint">Tap the sides to skip · hold to pause</p>
-  </div>
+  </dialog>
 
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="toast mono" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+  <script src="./js/site.js"></script>
 </body>
 </html>
