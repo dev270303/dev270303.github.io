@@ -194,22 +194,25 @@
   let cur = 0, lastFocus = null, closing = false;
 
   function recHTML(p) {
+    // project links sit in the media bar, right after the view tabs
     const links = p.links.length
-      ? p.links.map(([l, u], i) => `<a class="btn ${i ? 'btn-line' : 'btn-ink'}" href="${esc(u)}" target="_blank" rel="noopener">${esc(l)} <span aria-hidden="true">↗</span></a>`).join('')
-      : `<span class="mono rec-private">${esc(p.private)}</span>`;
+      ? p.links.map(([l, u], i) => `<a class="rec-go${i ? '' : ' rec-go-main'}" href="${esc(u)}" target="_blank" rel="noopener">${esc(l)} <span aria-hidden="true">↗</span></a>`).join('')
+      : `<span class="rec-private">${esc(p.private)}</span>`;
     return `
       <p class="mono rec-k">${esc(p.k)}</p>
       <h3 class="rec-t" id="rec-title">${esc(p.title)}</h3>
       <p class="rec-one">${esc(p.one)}</p>
       <div class="rec-media">
-        <div class="rec-tabs mono" role="tablist">${p.views.map(([v], i) => `<button role="tab" aria-selected="${i === 0}" data-v="${i}">${esc(v)}</button>`).join('')}<span class="rec-url">${esc(p.url)}</span></div>
+        <div class="rec-tabs mono">
+          <div class="rec-views" role="tablist">${p.views.map(([v], i) => `<button role="tab" aria-selected="${i === 0}" data-v="${i}">${esc(v)}</button>`).join('')}</div>
+          <div class="rec-acts">${links}</div>
+        </div>
         <div class="rec-view"><img src="${esc(p.views[0][1])}" alt="${esc(p.title + ' — ' + p.views[0][0])}" /></div>
       </div>
       <div class="rec-metrics">${p.metrics.map(([v, l]) => `<div><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('')}</div>
       <dl class="rec-spec">${p.spec.map(([k, v]) => `<div><dt>${esc(k.toLowerCase())}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
       <ol class="rec-pts">${p.pts.map((t) => `<li>${esc(t)}</li>`).join('')}</ol>
-      <div class="rec-tags mono">${p.tags.map((t) => `<span>${esc(t)}</span>`).join('')}</div>
-      <div class="rec-links">${links}</div>`;
+      <div class="rec-tags mono">${p.tags.map((t) => `<span>${esc(t)}</span>`).join('')}</div>`;
   }
   function paint(i) {
     cur = (i + PROJECTS.length) % PROJECTS.length;

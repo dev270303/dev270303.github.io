@@ -323,10 +323,17 @@ h1, h2, h3, p { margin: 0; }
 .rec-t { font-size: clamp(38px, 5.4vw, 66px); font-weight: 800; line-height: .94; letter-spacing: -.02em; font-variation-settings: "wdth" 76; margin: 10px 0 14px; }
 .rec-one { font-size: 18px; color: var(--ink-2); max-width: 36em; }
 .rec-media { margin-top: 28px; border: 1px solid var(--ink); }
-.rec-tabs { display: flex; border-bottom: 1px solid var(--ink); }
+.rec-tabs { display: flex; flex-wrap: wrap; border-bottom: 1px solid var(--ink); }
+.rec-views, .rec-acts { display: flex; }
 .rec-tabs button { padding: 7px 12px; border-right: 1px solid var(--rule); }
 .rec-tabs button[aria-selected="true"] { background: var(--ink); color: var(--paper); }
-.rec-tabs .rec-url { margin-left: auto; padding: 7px 12px; color: var(--ink-3); }
+/* project links: right after the view tabs */
+.rec-acts { flex-wrap: wrap; border-left: 1px solid var(--ink); }
+.rec-go { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; text-decoration: none; border-right: 1px solid var(--rule); transition: background .2s, color .2s; }
+.rec-go:hover, .rec-go:focus-visible { background: var(--sel); color: #fff; }
+.rec-go-main { background: var(--sel); color: #fff; }
+.rec-go-main:hover, .rec-go-main:focus-visible { background: var(--ink); }
+.rec-acts .rec-private { padding: 7px 12px; }
 .rec-view { background: var(--paper-2); max-height: 60vh; overflow: auto; }
 .rec-view img { width: 100%; }
 .rec-metrics { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 28px; border-top: 1px solid var(--rule-strong); }
@@ -343,7 +350,6 @@ h1, h2, h3, p { margin: 0; }
 .rec-pts li::before { content: counter(p, decimal-leading-zero); font: 400 12px/1.9 var(--mono); color: var(--ink-3); }
 .rec-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 24px; }
 .rec-tags span { border: 1px solid var(--rule-strong); padding: 3px 8px; }
-.rec-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
 .rec-private { color: var(--ink-3); }
 
 /* ---------- toast ---------- */
@@ -410,6 +416,9 @@ h1, h2, h3, p { margin: 0; }
   .ct-row { grid-template-columns: 1fr auto; }
   .ct-row > .mono:first-child { grid-column: 1 / -1; }
   .rec-metrics { grid-template-columns: 1fr 1fr 1fr; }
+  .rec-acts { flex: 1 0 100%; flex-wrap: nowrap; border-left: 0; border-top: 1px solid var(--ink); }
+  .rec-go { flex: 1; justify-content: center; padding: 8px 6px; white-space: nowrap; }
+  .rec-go:last-child { border-right: 0; }
   .rec-spec div { grid-template-columns: 1fr; gap: 2px; }
   .sh { grid-template-columns: auto auto 1fr; }
   .sh-c { display: none; }
