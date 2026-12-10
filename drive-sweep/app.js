@@ -391,7 +391,7 @@
   $('demoBtn').addEventListener('click', () => {
     state.demo = true; state.user = ''; show('scanning');
     const { files, quota } = sample(); state.quota = quota;
-    let i = 0; const step = () => { i = Math.min(files.length, i + 47); $('scanCount').textContent = i.toLocaleString() + ' files'; i < files.length ? setTimeout(step, 16) : load(files); };
+    const t0 = performance.now(); const step = () => { const i = Math.min(files.length, Math.round(files.length * (performance.now() - t0) / 900)); $('scanCount').textContent = i.toLocaleString() + ' files'; i < files.length ? setTimeout(step, 30) : load(files); };
     step();
   });
 
