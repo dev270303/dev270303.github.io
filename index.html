@@ -4,13 +4,13 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Dev Agarwal — Java Backend Engineer</title>
-  <meta name="description" content="Dev Agarwal — Java backend and full-stack engineer at C-DAC building India's CGHS healthcare portal. Projects, journey, resume and contact." />
+  <meta name="description" content="Dev Agarwal — Java backend and full-stack engineer at C-DAC building India's CGHS healthcare portal. Four case files, each traced from the problem to the fix." />
   <link rel="canonical" href="https://dev270303.github.io/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Dev Agarwal" />
   <meta property="og:url" content="https://dev270303.github.io/" />
   <meta property="og:title" content="Dev Agarwal — Java Backend Engineer" />
-  <meta property="og:description" content="Building India's CGHS healthcare portal at C-DAC. Projects, journey and resume." />
+  <meta property="og:description" content="Building India's CGHS healthcare portal at C-DAC. Four case files, each traced from the problem to the fix." />
   <meta property="og:image" content="https://dev270303.github.io/og.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -18,248 +18,264 @@
   <meta property="og:locale" content="en_IN" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Dev Agarwal — Java Backend Engineer" />
-  <meta name="twitter:description" content="Building India's CGHS healthcare portal at C-DAC. Projects, journey and resume." />
+  <meta name="twitter:description" content="Building India's CGHS healthcare portal at C-DAC. Four case files, each traced from the problem to the fix." />
   <meta name="twitter:image" content="https://dev270303.github.io/og.jpg" />
-  <meta name="theme-color" content="#ECE9E1" />
+  <meta name="theme-color" content="#0A0C10" />
   <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="stylesheet" href="./css/site.css" />
+  <!-- fonts never block the first paint: the page shows in system fonts, then swaps -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500&display=swap" />
-  <link rel="stylesheet" href="./css/site.css" />
-  <script>
-    document.documentElement.classList.add('js');
-    /* motion preference: the visitor's own switch wins over the system setting */
-    try {
-      var q = location.search.match(/[?&]motion=(on|off)/);
-      if (q) localStorage.setItem('motion', q[1]);
-      var m = localStorage.getItem('motion');
-      if (m === 'on') document.documentElement.classList.add('force-motion');
-      if (m === 'off') document.documentElement.classList.add('no-motion');
-    } catch (e) {}
-    /* if the scripts never arrive, show the page as-is */
-    setTimeout(function () { if (!window.__ready) document.documentElement.classList.remove('js'); }, 3500);
-  </script>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500&display=swap" /></noscript>
+  <script src="./js/site.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
-  <!-- ============ Top bar ============ -->
   <header class="bar" id="bar">
     <a href="#top" class="bar-id" aria-label="Dev Agarwal, back to top"><b>DA</b><span>Dev Agarwal</span></a>
     <nav class="bar-nav" aria-label="Sections">
-      <a href="#about" data-nav="about"><i>01</i>About</a>
-      <a href="#journey" data-nav="journey"><i>02</i>Journey</a>
-      <a href="#work" data-nav="work"><i>03</i>Work</a>
-      <a href="#index" data-nav="index"><i>04</i>Index</a>
-      <a href="#contact" data-nav="contact"><i>05</i>Contact</a>
+      <a href="#cases" data-nav="cases">Case files</a>
+      <a href="#log" data-nav="log">Journey</a>
+      <a href="#index" data-nav="index">Skills</a>
+      <a href="#contact" data-nav="contact">Contact</a>
     </nav>
-    <a class="bar-cta" href="https://drive.google.com/file/d/1lDykza72EnBIAbg-X-nSPPETzi4gqIjA/view?usp=sharing" target="_blank" rel="noopener">Resume <span aria-hidden="true">↗</span></a>
+    <div class="bar-end">
+      <button class="kbd mono" id="cmd-open" aria-label="Open the command menu" hidden><span>Ctrl</span><span>K</span></button>
+      <a class="bar-cta" href="https://drive.google.com/file/d/1lDykza72EnBIAbg-X-nSPPETzi4gqIjA/view?usp=sharing" target="_blank" rel="noopener">Resume <span aria-hidden="true">↗</span></a>
+    </div>
   </header>
 
-  <!-- ============ Status line (desktop) ============ -->
-  <div class="status" aria-hidden="true">
-    <span class="st-live"><i></i>open to work</span>
-    <span class="st-sec" id="st-sec">§00 query</span>
-    <span class="st-page" id="st-page">LIMIT 0 OFFSET 0</span>
-    <span class="st-clock" id="st-clock">--:-- IST</span>
-  </div>
-  <button class="motion-sw mono" id="motion-sw" aria-pressed="true">motion: on</button>
-
   <main id="main">
-    <!-- ============ HERO ============ -->
+    <!-- ================= HERO: the query ================= -->
     <section class="hero" id="top">
-      <div class="hero-q mono" aria-hidden="true">
-        <span class="prompt">cghs=#</span> <span id="q-text" data-text="SELECT * FROM engineers WHERE handle = 'dev270303';">SELECT * FROM engineers WHERE handle = 'dev270303';</span><span class="caret"></span>
-      </div>
-
-      <div class="hero-main">
-      <h1 class="nm" id="nm" aria-label="Dev Agarwal">
-        <span class="nm-line" data-line="1"><span class="nm-word">DEV</span></span>
-        <span class="nm-line" data-line="2"><span class="nm-word">AGARWAL</span></span>
-      </h1>
-
-      <div class="hero-aside">
-        <p class="lede">Java backend engineer at C-DAC, building <span class="hl">India's CGHS healthcare portal</span>, the system behind a health scheme for 45&nbsp;lakh+ people.</p>
-        <div class="hero-links">
-          <a class="btn btn-ink" href="#work">See the work <span aria-hidden="true">↓</span></a>
-          <button class="btn btn-line" data-copy>Copy email</button>
-        </div>
-      </div>
-      </div>
-
-      <div class="rs" role="table" aria-label="Profile">
-        <div class="rs-row rs-head" role="row">
-          <span role="columnheader">role</span><span role="columnheader">org</span><span role="columnheader">location</span><span role="columnheader">status</span><span role="columnheader">local_time</span>
-        </div>
-        <div class="rs-row" role="row">
-          <span role="cell" data-k="role">Java backend engineer</span><span role="cell" data-k="org">C-DAC · CGHS portal</span><span role="cell" data-k="location">Noida, IN</span><span role="cell" data-k="status"><i class="dot"></i>open to work</span><span role="cell" data-k="local_time" id="clock">--:-- IST</span>
-        </div>
-        <p class="rs-foot mono">(1 row) &nbsp;Time: <span id="q-ms">0.42</span> ms</p>
-      </div>
-    </section>
-
-    <!-- ============ 01 ABOUT ============ -->
-    <section class="sec" id="about" data-sec="01 about">
-      <header class="sh"><span class="sh-n">§01</span><span class="sh-t">About</span><span class="sh-rule"></span><span class="sh-c">01 / 05</span></header>
-      <p class="read" id="read">
-        I like the unglamorous parts of software: the stored procedure every screen depends on, the query that stays fast as data grows, the bug that has quietly shown the wrong number for months. C-DAC taught me to measure before I guess. Product management taught me to ask why before I build.
-      </p>
-      <div class="stats" role="list">
-        <div class="stat" role="listitem"><b class="odo" data-v="2+">2+</b><span>years of production work at C-DAC</span></div>
-        <div class="stat" role="listitem"><b class="odo" data-v="45L+">45L+</b><span>beneficiaries in the CGHS scheme</span></div>
-        <div class="stat" role="listitem"><b class="odo" data-v="340+">340+</b><span>Wellness Centres in the directory I work on</span></div>
-        <div class="stat" role="listitem"><b class="odo" data-v="10,000+">10,000+</b><span>users on the Issue Tracker I built</span></div>
-      </div>
-    </section>
-
-    <!-- ============ 02 JOURNEY ============ -->
-    <section class="sec jr" id="journey" data-sec="02 journey">
-      <div class="jr-stage" id="jr-stage">
-        <header class="sh"><span class="sh-n">§02</span><span class="sh-t">Journey</span><span class="sh-rule"></span><span class="sh-c">02 / 05</span></header>
-        <div class="jr-top">
-          <h2 class="h2 flex"><span class="sel-line">One ticket, raised in 2020.</span> <span class="sel-line">Still open.</span></h2>
-          <p class="jr-meta mono">ticket <b>#DA-0001</b> · priority <b>high</b> · assignee <b>dev</b></p>
-        </div>
-
-        <div class="jr-track" id="jr-track" aria-hidden="true">
-          <div class="jr-rail"><i id="jr-fill"></i></div>
-          <span class="jr-token" id="jr-token"></span>
-        </div>
-
-        <div class="jr-body">
-          <ol class="jr-cards" id="jr-cards">
-            <li class="jr-card" data-status="Raised" data-when="2020">
-              <span class="stamp">Raised</span>
-              <p class="jr-when mono">School → 2024</p>
-              <h3>Foundations</h3>
-              <p>Class X and XII at <b>SD Public School</b>, then a B.Tech in Computer Science &amp; Engineering at <b>Uttarakhand Technical University</b> (2020–2024), graduating with 75%.</p>
-            </li>
-            <li class="jr-card" data-status="Assigned" data-when="2024-11">
-              <span class="stamp">Assigned</span>
-              <p class="jr-when mono">Nov 2024 – Apr 2026 · C-DAC Noida</p>
-              <h3>Software Developer</h3>
-              <p>Joined the <b>CGHS portal</b> team. Built the Issue Tracker end to end, now used by <b>10,000+ users</b>. Wrote PL/pgSQL workflow procedures for 10,000+ tickets and updated about 80% of Punjab HMIS master screens.</p>
-            </li>
-            <li class="jr-card" data-status="In progress" data-when="2026-04">
-              <span class="stamp">In progress</span>
-              <p class="jr-when mono">Apr 2026 – now · C-DAC Noida</p>
-              <h3>Project Engineer</h3>
-              <p>Re-architected <b>4 list procedures</b> so pagination truly cuts database work, moved inline SQL into an <b>8-procedure package</b>, fixed a critical ticket-ID overflow, added <b>23-language</b> support and built a doctor availability calendar.</p>
-            </li>
-            <li class="jr-card" data-status="Shipped" data-when="2026">
-              <span class="stamp">Shipped</span>
-              <p class="jr-when mono">2026 · outside work</p>
-              <h3>Building in public</h3>
-              <p>A <b>Spring Boot analytics platform</b> with JWT and role-based access, and <b>Sweet Duo</b>, a peer-to-peer game room for friends. Both live and open source.</p>
-            </li>
-            <li class="jr-card" data-status="Certified" data-when="2026">
-              <span class="stamp">Certified</span>
-              <p class="jr-when mono">2026 · iHUB DivyaSampark, IIT Roorkee</p>
-              <h3>Product Management with Applied AI</h3>
-              <p>Completed with a <b>Certificate of Excellence</b>. Capstone: an AI trip assistant that tackles recommendation bias.</p>
-              <a class="ln" href="https://drive.google.com/file/d/1wmG7puOSCis3WYYdMoatu_PB_ZMCSQkz/view?usp=sharing" target="_blank" rel="noopener">View certificate ↗</a>
-            </li>
-            <li class="jr-card" data-status="Ready" data-when="now">
-              <span class="stamp stamp-go">Ready</span>
-              <p class="jr-when mono">Now</p>
-              <h3>Looking for the next team</h3>
-              <p>Java backend, full-stack or product roles. Anywhere in India: on-site, hybrid or remote.</p>
-              <a class="ln" href="#contact">Get in touch ↓</a>
-            </li>
-          </ol>
-          <div class="jr-log" aria-hidden="true">
-            <p class="mono jr-log-h">activity_log</p>
-            <ul id="jr-log"></ul>
+      <canvas class="hero-gpu" id="gpu" aria-hidden="true"></canvas>
+      <div class="hero-in">
+        <p class="q mono" aria-hidden="true"><span class="q-p">cghs=#</span> EXPLAIN ANALYZE SELECT * FROM engineers WHERE name = <span class="q-s">'Dev Agarwal'</span>;</p>
+        <h1 class="nm"><span>Dev</span> <span>Agarwal</span></h1>
+        <div class="hero-row">
+          <p class="lede">Java backend engineer at C-DAC, building <b>India's CGHS healthcare portal</b>: the system behind a health scheme for 45&nbsp;lakh+ people. I make slow queries fast and flaky systems hold.</p>
+          <div class="hero-cta">
+            <a class="btn btn-hi" href="#cases">Read the case files <span aria-hidden="true">↓</span></a>
+            <button class="btn btn-ln" data-copy>Copy email</button>
           </div>
         </div>
+
+        <figure class="plan" aria-label="Query plan">
+          <pre class="mono"><span class="pl-n">Index Scan</span> using <span class="pl-i">backend_engineers_idx</span> on engineers  <span class="pl-d">(rows=1)</span>
+  Index Cond: (name = 'Dev Agarwal')
+  Filter: open_to_work AND city = 'Noida'
+<span class="pl-d">Planning Time:</span> <b id="t-plan">—</b>
+<span class="pl-d">Execution Time:</span> <b id="t-exec">—</b></pre>
+          <figcaption class="mono">Those timings are real: time to first byte and first paint of this page in <i>your</i> browser, measured just now.</figcaption>
+        </figure>
+        <p class="hint mono" id="hint" hidden>Move your pointer over the rows: it's a WHERE clause.</p>
       </div>
     </section>
 
-    <!-- ============ 03 WORK ============ -->
-    <section class="sec" id="work" data-sec="03 work">
-      <header class="sh"><span class="sh-n">§03</span><span class="sh-t">Work</span><span class="sh-rule"></span><span class="sh-c">03 / 05</span></header>
-      <div class="work-top">
-        <h2 class="h2 flex"><span class="sel-line">Selected work.</span></h2>
-        <p class="note">Four projects: one national system at work, three built on my own time. Open a row for the full record.</p>
-      </div>
-      <div class="tbl" role="list" id="work-list">
-        <div class="tbl-head mono" aria-hidden="true"><span>#</span><span>project</span><span>type</span><span>status</span></div>
-      </div>
-      <figure class="peek" id="peek" aria-hidden="true"><div class="peek-in" id="peek-in"></div></figure>
+    <!-- ================= NUMBERS ================= -->
+    <section class="nums" aria-label="In numbers">
+      <div class="num"><b>2+</b><span>years of production work at C-DAC</span></div>
+      <div class="num"><b>45L+</b><span>beneficiaries in the CGHS scheme</span></div>
+      <div class="num"><b>340+</b><span>Wellness Centres in the directory I work on</span></div>
+      <div class="num"><b>10,000+</b><span>users on the Issue Tracker I built</span></div>
     </section>
 
-    <!-- ============ 04 INDEX ============ -->
-    <section class="sec" id="index" data-sec="04 index">
-      <header class="sh"><span class="sh-n">§04</span><span class="sh-t">Index</span><span class="sh-rule"></span><span class="sh-c">04 / 05</span></header>
-      <div class="work-top">
-        <h2 class="h2 flex"><span class="sel-line">Skills, with page numbers.</span></h2>
-        <p class="note">Like the back of a book: every skill points to where I actually used it. Tap a reference to open that project.</p>
-      </div>
-      <div class="ix-filter mono" id="ix-filter" role="group" aria-label="Filter skills"></div>
-      <div class="ix" id="ix"></div>
+    <!-- ================= CASE FILES ================= -->
+    <section class="sec" id="cases" data-sec>
+      <header class="sh">
+        <p class="mono sh-k">§01 · case files</p>
+        <h2 class="h2">Four problems, traced from the symptom to the fix.</h2>
+        <p class="sh-note">Each file starts where the trouble showed up, follows it step by step to the cause, and only then shows what changed. Red marks the defect, teal the corrected path.</p>
+      </header>
 
-      <div class="edu">
-        <p class="mono edu-h">education</p>
-        <div class="edu-row">
-          <span class="mono">2026</span>
-          <div><h3>Product Management with Applied AI</h3><p>iHUB DivyaSampark, IIT Roorkee · Certificate of Excellence</p></div>
-          <a class="ln" href="https://drive.google.com/file/d/1wmG7puOSCis3WYYdMoatu_PB_ZMCSQkz/view?usp=sharing" target="_blank" rel="noopener">Certificate ↗</a>
+      <nav class="case-tabs mono" aria-label="Case files">
+        <a href="#case-tracker"><i>01</i> Issue Tracker</a>
+        <a href="#case-duo"><i>02</i> Sweet Duo</a>
+        <a href="#case-analytics"><i>03</i> Analytics</a>
+        <a href="#case-trip"><i>04</i> Trip Assistant</a>
+      </nav>
+
+      <!-- 01 -->
+      <article class="case" id="case-tracker">
+        <header class="case-h">
+          <p class="mono case-k"><i>01</i> At C-DAC · internal · Java, PL/pgSQL</p>
+          <h3>CGHS Issue Tracker</h3>
+          <p class="case-one">End-to-end ticketing for the CGHS portal, used by 10,000+ people across Wellness Centres, the IT Cell and C-DAC: raise → triage → fix → UAT → production → close.</p>
+        </header>
+        <div class="case-b">
+          <div class="case-txt">
+            <h4><span class="tag tag-red">The problem</span></h4>
+            <p>The list screens showed tickets ten at a time, so paging <em>looked</em> cheap. But inside the database, the list procedures still filtered, joined and formatted every matching ticket, then threw all but ten away. The more tickets the scheme raised, the slower every desk got.</p>
+            <h4><span class="tag tag-teal">The solution</span></h4>
+            <p>I re-architected the <b>4 list procedures</b> to filter and page on indexed columns first, and only then join the details for the ten rows on screen. I moved the inline SQL into an <b>8-procedure package</b>, and fixed a critical ticket-ID overflow with an atomic counter-table upsert.</p>
+            <pre class="code mono" aria-label="Simplified sketch of the new procedure shape"><span class="c">-- simplified sketch, not the production code</span>
+<span class="k">WITH</span> page <span class="k">AS</span> (
+  <span class="k">SELECT</span> ticket_id <span class="k">FROM</span> tickets
+  <span class="k">WHERE</span> desk = p_desk <span class="k">AND</span> status = p_status  <span class="c">-- indexed</span>
+  <span class="k">ORDER BY</span> raised_on <span class="k">DESC</span>
+  <span class="k">LIMIT</span> p_limit <span class="k">OFFSET</span> p_offset
+)
+<span class="k">SELECT</span> t.*, h.* <span class="k">FROM</span> page
+<span class="k">JOIN</span> tickets t <span class="k">USING</span> (ticket_id)
+<span class="k">JOIN</span> ticket_history h <span class="k">USING</span> (ticket_id);  <span class="c">-- 10 rows, not all</span></pre>
+            <h4><span class="tag">Result &amp; limits</span></h4>
+            <p>Pagination now really cuts the database's work instead of only the page's. The tracker also gained role-based desks for 5 roles, overdue flags, ageing, export and full history. It's an internal government system, so there's no public link and its production figures stay internal.</p>
+          </div>
+          <figure class="dia" data-dia="tracker"><figcaption>Where the work happens, before and after: the same list request for one page of ten tickets.</figcaption></figure>
         </div>
-        <div class="edu-row">
-          <span class="mono">2020–24</span>
-          <div><h3>B.Tech, Computer Science &amp; Engineering</h3><p>Uttarakhand Technical University · 75%</p></div>
-          <span></span>
+      </article>
+
+      <!-- 02 -->
+      <article class="case" id="case-duo">
+        <header class="case-h">
+          <p class="mono case-k"><i>02</i> Realtime · live · WebRTC, PeerJS</p>
+          <h3>Sweet Duo</h3>
+          <p class="case-one">A browser game room: six classics played live with friends, each on their own phone. Peer-to-peer over WebRTC, so no app, no sign-up and no server.</p>
+        </header>
+        <div class="case-b">
+          <div class="case-txt">
+            <h4><span class="tag tag-red">The problem</span></h4>
+            <p>Players got thrown out of games on their own. On a phone, a short network blip makes PeerJS reconnect to its signalling server, and it then fires its <code>open</code> event a second time. The game treated that as a fresh start and sent a second join. The host already had that player seated, answered "room full", and the guest was dropped mid-game.</p>
+            <h4><span class="tag tag-teal">The solution</span></h4>
+            <p>A small link layer between the games and WebRTC. Joining happens once. A returning player redials with a token, so the host gives them back the same seat. Every move is numbered and acknowledged, so moves sent while the line was down are replayed, and a heartbeat catches channels that go silent without closing.</p>
+            <pre class="code mono" aria-label="The one-line root-cause fix"><span class="c">// before: runs again after every signalling reconnect</span>
+peer.<span class="k">on</span>(<span class="s">'open'</span>, join);
+<span class="c">// after: join exactly once; the link layer handles the rest</span>
+peer.<span class="k">once</span>(<span class="s">'open'</span>, join);</pre>
+            <h4><span class="tag">Result &amp; limits</span></h4>
+            <p>Tested in two browser tabs on the real PeerJS cloud: all five multiplayer games survived a killed data channel and a killed signalling connection, and moves made while disconnected arrived after reconnecting. Pressing Leave still ends the game at once.</p>
+            <p class="links"><a href="https://dev270303.github.io/sweet-duo/" target="_blank" rel="noopener">Play ↗</a><a href="https://github.com/dev270303/sweet-duo" target="_blank" rel="noopener">Code ↗</a></p>
+          </div>
+          <figure class="dia" data-dia="duo"><figcaption>The same Wi-Fi blip, before and after the fix.</figcaption></figure>
         </div>
-        <div class="edu-row">
-          <span class="mono">School</span>
-          <div><h3>Class X &amp; XII</h3><p>SD Public School</p></div>
-          <span></span>
+      </article>
+
+      <!-- 03 -->
+      <article class="case" id="case-analytics">
+        <header class="case-h">
+          <p class="mono case-k"><i>03</i> Backend · live · Spring Boot</p>
+          <h3>Enterprise Analytics Platform</h3>
+          <p class="case-one">Sales, customer and support dashboards on secure, role-based APIs, with real analytical SQL behind every chart.</p>
+        </header>
+        <div class="case-b">
+          <div class="case-txt">
+            <h4><span class="tag tag-red">Previous limitation</span></h4>
+            <p>A dashboard number is only as good as the query behind it, and usually nobody can see that query. A manager looking at trailing-12-month revenue has to take it on trust or ask a developer.</p>
+            <h4><span class="tag tag-teal">New behaviour</span></h4>
+            <p>Every chart has a <b>Show SQL</b> view that opens the exact query it ran. The queries live in versioned files (moving averages, trailing-12-month revenue, backlog trends) and the schema in Flyway migrations. JWT login gives Admin, Manager and Analyst roles different access, and results are cached with an admin cache-clear.</p>
+            <h4><span class="tag">Result &amp; limits</span></h4>
+            <p>Built solo: design, backend, SQL, UI and deployment, on Render with a health-check endpoint. The free host sleeps when idle, so the first load can take a moment.</p>
+            <p class="links"><a href="https://enterprise-analytics.onrender.com/" target="_blank" rel="noopener">Live demo ↗</a><a href="https://github.com/dev270303/enterprise-analytics-platform" target="_blank" rel="noopener">Code ↗</a></p>
+          </div>
+          <figure class="dia" data-dia="analytics"><figcaption>What a reader can check about a chart's number, before and after Show SQL.</figcaption></figure>
         </div>
+      </article>
+
+      <!-- 04 -->
+      <article class="case" id="case-trip">
+        <header class="case-h">
+          <p class="mono case-k"><i>04</i> Applied AI · capstone · IIT Roorkee iHUB</p>
+          <h3>AI Trip Assistant</h3>
+          <p class="case-one">A product case study and live AI prototype that tackles recommendation bias in hotel search.</p>
+        </header>
+        <div class="case-b">
+          <div class="case-txt">
+            <h4><span class="tag tag-red">The problem</span></h4>
+            <p>Hotel search kept putting the same expensive chains on top, whatever budget the family had set. The filter was there, but the ranking ignored it, so the first screen was mostly hotels they couldn't book.</p>
+            <h4><span class="tag tag-teal">The solution</span></h4>
+            <p>I scored 4 ideas with RICE and picked a <b>budget-fit re-ranking</b> toggle. The live app adds sign-in, saved trips and family-paced itineraries. An LLM explains each pick, and a human reviews those explanations: the review caught a wrong budget figure.</p>
+            <h4><span class="tag">Result &amp; limits</span></h4>
+            <p>Evaluated on 8 test cases × 5 rubric criteria × 5 assertions. It's a prototype built for the capstone, which earned a Certificate of Excellence, not a production booking system.</p>
+            <p class="links"><a href="https://mmt-assistant.ai.studio/" target="_blank" rel="noopener">Live app ↗</a><a href="https://docs.google.com/document/d/1jA9KQ7TkdPhs0LYkck_fygWniCLwgJQUE6cWt0tHV_s/edit?usp=sharing" target="_blank" rel="noopener">Case study ↗</a></p>
+          </div>
+          <figure class="dia" data-dia="trip"><figcaption>The first screen of results for a family with a set budget, before and after re-ranking.</figcaption></figure>
+        </div>
+      </article>
+    </section>
+
+    <!-- ================= JOURNEY: git log ================= -->
+    <section class="sec log" id="log" data-sec>
+      <header class="sh">
+        <p class="mono sh-k">§02 · journey</p>
+        <h2 class="h2">git log --oneline career</h2>
+      </header>
+      <ol class="gl">
+        <li class="gl-c gl-head">
+          <p class="mono gl-m"><span class="ref">HEAD → main</span> now</p>
+          <h3>Looking for the next team</h3>
+          <p>Java backend, full-stack or product roles. Anywhere in India: on-site, hybrid or remote.</p>
+          <a class="ln" href="#contact">Get in touch ↓</a>
+        </li>
+        <li class="gl-c">
+          <p class="mono gl-m"><span class="ref ref-t">tag: certified</span> 2026 · iHUB DivyaSampark, IIT Roorkee</p>
+          <h3>Product Management with Applied AI</h3>
+          <p>Completed with a <b>Certificate of Excellence</b>. Capstone: the AI Trip Assistant above.</p>
+          <a class="ln" href="https://drive.google.com/file/d/1wmG7puOSCis3WYYdMoatu_PB_ZMCSQkz/view?usp=sharing" target="_blank" rel="noopener">View certificate ↗</a>
+        </li>
+        <li class="gl-c">
+          <p class="mono gl-m">2026 · outside work</p>
+          <h3>Building in public</h3>
+          <p>A Spring Boot analytics platform with JWT and role-based access, and Sweet Duo, a peer-to-peer game room. Both live and open source.</p>
+        </li>
+        <li class="gl-c">
+          <p class="mono gl-m">Apr 2026 – now · C-DAC Noida</p>
+          <h3>Project Engineer</h3>
+          <p>Re-architected <b>4 list procedures</b> so pagination truly cuts database work, moved inline SQL into an <b>8-procedure package</b>, fixed a critical ticket-ID overflow, added <b>23-language</b> support and built a doctor availability calendar.</p>
+        </li>
+        <li class="gl-c">
+          <p class="mono gl-m">Nov 2024 – Apr 2026 · C-DAC Noida</p>
+          <h3>Software Developer</h3>
+          <p>Joined the <b>CGHS portal</b> team. Built the Issue Tracker end to end, now used by <b>10,000+ users</b>. Wrote PL/pgSQL workflow procedures for 10,000+ tickets and updated about 80% of Punjab HMIS master screens.</p>
+        </li>
+        <li class="gl-c gl-root">
+          <p class="mono gl-m"><span class="ref ref-t">init</span> 2020 – 2024</p>
+          <h3>B.Tech, Computer Science &amp; Engineering</h3>
+          <p>Uttarakhand Technical University, graduating with 75%. Class X and XII at SD Public School.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ================= SKILLS ================= -->
+    <section class="sec" id="index" data-sec>
+      <header class="sh">
+        <p class="mono sh-k">§03 · skills</p>
+        <h2 class="h2">Skills, with page numbers.</h2>
+        <p class="sh-note">Like the index of a book: every skill points to where I actually used it.</p>
+      </header>
+      <div class="ix" id="ix">
+        <div class="ix-g"><p class="mono">backend</p><ul><li>Java <a href="#log">C-DAC</a><a href="#case-tracker">01</a><a href="#case-analytics">03</a></li><li>Spring Boot <a href="#case-analytics">03</a></li><li>Spring Security &amp; JWT <a href="#case-analytics">03</a></li><li>REST APIs <a href="#case-analytics">03</a></li><li>Servlets &amp; JSP <a href="#log">C-DAC</a><a href="#case-tracker">01</a></li><li>JDBC <a href="#log">C-DAC</a><a href="#case-analytics">03</a></li><li>Struts <a href="#log">C-DAC</a></li></ul></div>
+        <div class="ix-g"><p class="mono">data</p><ul><li>PostgreSQL <a href="#log">C-DAC</a><a href="#case-tracker">01</a><a href="#case-analytics">03</a></li><li>PL/pgSQL <a href="#case-tracker">01</a></li><li>Query optimisation <a href="#case-tracker">01</a></li><li>Analytical SQL <a href="#case-analytics">03</a></li><li>Flyway <a href="#case-analytics">03</a></li></ul></div>
+        <div class="ix-g"><p class="mono">frontend &amp; realtime</p><ul><li>JavaScript <a href="#log">C-DAC</a><a href="#case-duo">02</a></li><li>WebRTC &amp; PeerJS <a href="#case-duo">02</a></li><li>jQuery &amp; DataTables <a href="#case-tracker">01</a></li><li>Bootstrap 5 <a href="#log">C-DAC</a></li></ul></div>
+        <div class="ix-g"><p class="mono">product &amp; AI</p><ul><li>LLM APIs <a href="#case-trip">04</a></li><li>Prompt engineering <a href="#case-trip">04</a></li><li>AI evals <a href="#case-trip">04</a></li><li>PRDs &amp; RICE <a href="#case-trip">04</a></li><li>User research <a href="#case-trip">04</a></li></ul></div>
+        <div class="ix-g"><p class="mono">tools</p><ul><li>Git, GitLab &amp; GitHub <a href="#log">C-DAC</a><a href="#case-duo">02</a></li><li>Postman <a href="#log">C-DAC</a></li><li>Render <a href="#case-analytics">03</a></li></ul></div>
       </div>
     </section>
 
-    <!-- ============ 05 CONTACT ============ -->
-    <section class="contact" id="contact" data-sec="05 contact">
-      <header class="sh"><span class="sh-n">§05</span><span class="sh-t">Contact</span><span class="sh-rule"></span><span class="sh-c">05 / 05</span></header>
-      <p class="mono commit-q" aria-hidden="true">cghs=# BEGIN; INSERT INTO team (engineer) VALUES ('dev');</p>
-      <h2 class="cta flex"><span class="sel-line">Let's build something</span> <span class="sel-line">that holds up.</span></h2>
+    <!-- ================= CONTACT ================= -->
+    <section class="contact" id="contact" data-sec>
+      <p class="mono q"><span class="q-p">cghs=#</span> BEGIN; INSERT INTO team (engineer) VALUES (<span class="q-s">'dev'</span>);</p>
+      <h2 class="cta">Let's build something that holds&nbsp;up.</h2>
       <div class="ct">
-        <button class="ct-row ct-mail" data-copy>
-          <span class="mono">email</span><b>devagarwal270303@gmail.com</b><span class="mono ct-act">copy</span>
-        </button>
-        <a class="ct-row" href="https://www.linkedin.com/in/dev-agarwal-901755199/" target="_blank" rel="noopener"><span class="mono">linkedin</span><b>Dev Agarwal</b><span class="ct-act" aria-hidden="true">↗</span></a>
-        <a class="ct-row" href="https://github.com/dev270303" target="_blank" rel="noopener"><span class="mono">github</span><b>dev270303</b><span class="ct-act" aria-hidden="true">↗</span></a>
-        <a class="ct-row" href="https://www.instagram.com/dev.agarwal.03/" target="_blank" rel="noopener"><span class="mono">instagram</span><b>@dev.agarwal.03</b><span class="ct-act" aria-hidden="true">↗</span></a>
-        <a class="ct-row" href="https://drive.google.com/file/d/1lDykza72EnBIAbg-X-nSPPETzi4gqIjA/view?usp=sharing" target="_blank" rel="noopener"><span class="mono">resume</span><b>View PDF</b><span class="ct-act" aria-hidden="true">↗</span></a>
+        <button class="ct-row" data-copy><span class="mono">email</span><b>devagarwal270303@gmail.com</b><span class="mono ct-a">copy</span></button>
+        <a class="ct-row" href="https://www.linkedin.com/in/dev-agarwal-901755199/" target="_blank" rel="noopener"><span class="mono">linkedin</span><b>Dev Agarwal</b><span class="ct-a" aria-hidden="true">↗</span></a>
+        <a class="ct-row" href="https://github.com/dev270303" target="_blank" rel="noopener"><span class="mono">github</span><b>dev270303</b><span class="ct-a" aria-hidden="true">↗</span></a>
+        <a class="ct-row" href="https://drive.google.com/file/d/1lDykza72EnBIAbg-X-nSPPETzi4gqIjA/view?usp=sharing" target="_blank" rel="noopener"><span class="mono">resume</span><b>View PDF</b><span class="ct-a" aria-hidden="true">↗</span></a>
       </div>
       <footer class="foot mono">
-        <span>© 2026 Dev Agarwal · Noida, India</span>
-        <span>Set in Archivo &amp; Plex Mono. Built by hand.</span>
+        <span>© 2026 Dev Agarwal · Noida, India · <span id="clock">IST</span></span>
+        <span>Hero rendered on your GPU with WebGPU (vgpu). Built by hand.</span>
         <a href="#top">COMMIT; ↑ top</a>
       </footer>
     </section>
   </main>
 
-  <!-- ============ Record view (project details) ============ -->
-  <dialog class="rec" id="rec" aria-labelledby="rec-title">
-    <div class="rec-panel" id="rec-panel">
-      <div class="rec-bar mono">
-        <span id="rec-pos">LIMIT 1 OFFSET 0</span>
-        <span class="rec-nav">
-          <button id="rec-prev" aria-label="Previous project">← prev</button>
-          <button id="rec-next" aria-label="Next project">next →</button>
-          <button id="rec-x" aria-label="Close">esc ✕</button>
-        </span>
-      </div>
-      <div class="rec-body" id="rec-body"></div>
-    </div>
+  <dialog class="cmd" id="cmd" aria-label="Command menu">
+    <input class="mono" id="cmd-q" placeholder="Jump to… (try: sql, resume, email)" autocomplete="off" aria-label="Search commands" />
+    <ul id="cmd-list" role="listbox"></ul>
   </dialog>
-
   <div class="toast mono" id="toast" role="status" aria-live="polite"></div>
-
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
-  <script src="./js/site.js"></script>
 </body>
 </html>
