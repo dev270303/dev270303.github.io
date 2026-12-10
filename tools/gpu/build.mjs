@@ -1,4 +1,4 @@
-// Builds js/gpu.js: the vgpu hero, with its shader prepared here at build time so the
+// Builds js/gpu.js: the vgpu particle engine, with its shader prepared here at build time so the
 // browser never downloads the WGSL parser.
 //   cd tools/gpu && npm install && npm run build
 import { readFileSync } from 'node:fs';
@@ -16,7 +16,7 @@ const wgslPlugin = {
 };
 
 const r = await build({
-  entryPoints: ['hero.js'],
+  entryPoints: ['swarm.js'],
   outfile: '../../js/gpu.js',
   bundle: true,
   format: 'esm',
