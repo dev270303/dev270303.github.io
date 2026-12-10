@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4f1ea">
+<title>Drive Sweep — find what's filling your Google Drive</title>
+<meta name="description" content="Scan your Google Drive in your browser and sweep out duplicates, huge files, forgotten downloads and screenshot piles. Everything goes to the trash, never deleted, and nothing leaves your browser.">
+<meta property="og:title" content="Drive Sweep">
+<meta property="og:description" content="Find the duplicates, huge files and forgotten junk filling your Google Drive. Runs in your browser.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='26' fill='%23163a2e'/%3E%3Cpath d='M30 70 L62 28' stroke='%23f4f1ea' stroke-width='9' stroke-linecap='round'/%3E%3Cpath d='M22 66 l20 14 l-10 8 q-14 -6 -18 -16 z' fill='%23f2b84b'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+</head>
+<body>
+<header class="bar">
+  <a class="logo" href="./"><span class="broom" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M9 23 L22 6" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/><path d="M5.5 21.5l7 5-3.6 3.2c-4.4-1.8-5.9-5-6-6.4z" fill="var(--sun)"/></svg></span>Drive Sweep</a>
+  <nav class="bar-r">
+    <a href="#how" class="lnk">How it works</a>
+    <a href="#script" class="lnk">No-setup version</a>
+    <button class="lnk hidden" id="signOut">Disconnect</button>
+  </nav>
+</header>
+
+<!-- ================= START ================= -->
+<main id="start" class="screen">
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="kicker">For a Google Drive that says “storage full”</p>
+      <h1>Your Drive is full of things you'll <em>never</em> open again.</h1>
+      <p class="lede">Drive Sweep reads your file list, finds the duplicates, the giant videos, the 2019 downloads and the screenshot piles, and lets you sweep them into the trash in a few taps. It all runs in this tab. Nothing is uploaded anywhere.</p>
+      <div class="cta">
+        <button class="btn primary" id="connectBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M8 2h8l6 10h-8z"/><path fill="#0F9D58" d="M2 12l4-7 6 10-4 7z" opacity=".95"/><path fill="#F4B400" d="M8 22l4-7h10l-4 7z"/></svg>Connect Google Drive</button>
+        <button class="btn" id="demoBtn">Try it with sample files</button>
+      </div>
+      <p class="fine" id="connectNote">Files only ever go to the trash, where Google keeps them for 30 days. Drive Sweep never deletes anything for good.</p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="pile" id="pile"></div>
+      <svg class="hero-broom" viewBox="0 0 120 120"><path d="M38 92 L92 18" stroke="#2b2520" stroke-width="7" stroke-linecap="round"/><path d="M20 84 l30 22 -14 13 c-17 -6 -23 -20 -24 -26z" fill="#f2b84b" stroke="#2b2520" stroke-width="3" stroke-linejoin="round"/><path d="M26 92l14 10M30 86l14 10" stroke="#2b2520" stroke-width="2.4" stroke-linecap="round"/></svg>
+    </div>
+  </section>
+
+  <section class="setup hidden" id="setup">
+    <h2>One-time setup to connect your Drive</h2>
+    <p>Google needs every app that reads Drive to have its own key. It takes about three minutes, once. (Don't want to? The <a href="#script">no-setup version</a> works straight away.)</p>
+    <ol>
+      <li>Open the <a href="https://console.cloud.google.com/projectcreate" target="_blank" rel="noopener">Google Cloud console</a> and create a project called <b>Drive Sweep</b>.</li>
+      <li>Turn on the <a href="https://console.cloud.google.com/apis/library/drive.googleapis.com" target="_blank" rel="noopener">Google Drive API</a> for it.</li>
+      <li>On the <a href="https://console.cloud.google.com/apis/credentials/consent" target="_blank" rel="noopener">OAuth consent screen</a>, pick <b>External</b>, fill in the app name and your email, and add yourself under <b>Test users</b>.</li>
+      <li>Under <a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener">Credentials</a>, create an <b>OAuth client ID</b> → <b>Web application</b>. Under <b>Authorised JavaScript origins</b> add <code id="originHint">https://dev270303.github.io</code>.</li>
+      <li>Copy the client ID (it ends in <code>.apps.googleusercontent.com</code>) and paste it here:</li>
+    </ol>
+    <form class="cid" id="cidForm">
+      <input id="cidInput" placeholder="1234567890-abc….apps.googleusercontent.com" autocomplete="off" spellcheck="false" aria-label="OAuth client ID">
+      <button class="btn primary" type="submit">Save and connect</button>
+    </form>
+    <p class="fine">The client ID is not a secret. It's saved in this browser only. When Google says the app “hasn't been verified”, that's because it's your own private app: choose <b>Continue</b>.</p>
+  </section>
+
+  <section class="how" id="how">
+    <h2>How it works</h2>
+    <div class="steps">
+      <div class="step"><span class="n">1</span><h3>Read the list</h3><p>Drive Sweep asks Google for your file list: names, sizes, dates and fingerprints. It never downloads a file's contents.</p></div>
+      <div class="step"><span class="n">2</span><h3>Spot the junk</h3><p>Identical fingerprints are duplicates. Big files you haven't opened in years, installers, “Copy of…”, empty docs and screenshot piles are grouped into sweeps.</p></div>
+      <div class="step"><span class="n">3</span><h3>Sweep, safely</h3><p>Pick what to drop. It moves to the trash, so you have 30 days to change your mind, and there's an undo button right here.</p></div>
+    </div>
+  </section>
+
+  <section class="script" id="script">
+    <div>
+      <h2>The no-setup version</h2>
+      <p>Prefer not to create a Google Cloud key? This small script runs inside your own Google account with Google Apps Script. It writes a report spreadsheet of everything worth sweeping, with a tick box next to each file. Tick what you want gone and run <b>trashTicked</b>.</p>
+      <ol>
+        <li>Open <a href="https://script.google.com/home/projects/create" target="_blank" rel="noopener">script.google.com</a> (a new project opens).</li>
+        <li>Delete what's there, paste the script, and press <b>Save</b>.</li>
+        <li>Choose <b>scanDrive</b> in the toolbar and press <b>Run</b>. Allow access when Google asks.</li>
+        <li>Open the <b>Drive Sweep report</b> spreadsheet in your Drive, tick rows, then run <b>trashTicked</b>.</li>
+      </ol>
+      <div class="cta"><button class="btn primary" id="copyScript">Copy the script</button><a class="btn" href="sweep.gs" download>Download sweep.gs</a></div>
+    </div>
+    <pre class="code" id="scriptBox" tabindex="0" aria-label="Apps Script source">Loading…</pre>
+  </section>
+
+  <footer class="foot">Drive Sweep is open source and runs entirely in your browser. Made by <a href="../">Dev Agarwal</a>.</footer>
+</main>
+
+<!-- ================= SCANNING ================= -->
+<main id="scanning" class="screen hidden">
+  <div class="scan">
+    <div class="sweeper" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    <h2 id="scanTitle">Reading your Drive…</h2>
+    <p id="scanCount" class="big">0 files</p>
+    <p class="fine" id="scanNote">Only names, sizes and dates. Never the files themselves.</p>
+  </div>
+</main>
+
+<!-- ================= RESULTS ================= -->
+<main id="results" class="screen hidden">
+  <section class="summary">
+    <div class="ring-wrap">
+      <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
+        <circle cx="60" cy="60" r="50" class="track"/>
+        <circle cx="60" cy="60" r="50" class="used" id="ringUsed"/>
+        <circle cx="60" cy="60" r="50" class="free" id="ringSweep"/>
+      </svg>
+      <div class="ring-c"><b id="usedTxt">–</b><span id="quotaTxt">of –</span></div>
+    </div>
+    <div class="sum-copy">
+      <p class="kicker" id="whoTxt">Your Drive</p>
+      <h2><span id="canFree">0 GB</span> you could get back</h2>
+      <p class="lede" id="sumLine">Across <b id="nFiles">0</b> files, we found <b id="nSweep">0</b> worth a second look.</p>
+      <div class="types" id="types"></div>
+      <p class="fine" id="demoNote"></p>
+    </div>
+  </section>
+
+  <section class="sweeps" id="sweeps" aria-label="Sweeps"></section>
+
+  <section class="detail hidden" id="detail" aria-live="polite">
+    <div class="detail-h">
+      <button class="icon" id="backBtn" aria-label="Back to all sweeps"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div><h2 id="dTitle">Sweep</h2><p id="dWhy" class="fine"></p></div>
+    </div>
+    <div class="dtools">
+      <label class="chk"><input type="checkbox" id="allChk"> Select all</label>
+      <select id="sortSel" aria-label="Sort by"><option value="size">Biggest first</option><option value="old">Oldest first</option><option value="name">Name</option></select>
+      <input id="filterIn" placeholder="Filter by name" aria-label="Filter by name">
+    </div>
+    <ul class="files" id="files"></ul>
+    <button class="btn more hidden" id="moreBtn">Show more</button>
+  </section>
+
+  <footer class="foot">Everything you sweep goes to your Drive trash for 30 days. <a href="https://drive.google.com/drive/trash" target="_blank" rel="noopener">Empty the trash in Drive</a> when you're sure, to get the space back.</footer>
+</main>
+
+<!-- selection tray -->
+<div class="tray hidden" id="tray">
+  <div><b id="trayN">0 files</b> · <span id="traySize">0 MB</span></div>
+  <button class="btn ghost" id="clearSel">Clear</button>
+  <button class="btn sweep" id="sweepBtn">Sweep to trash</button>
+</div>
+
+<!-- confirm -->
+<div class="scrim hidden" id="confirm" role="dialog" aria-modal="true" aria-labelledby="cTitle">
+  <div class="modal">
+    <h2 id="cTitle">Move 0 files to the trash?</h2>
+    <p id="cBody">They stay in your Drive trash for 30 days, so you can restore them any time before then.</p>
+    <ul class="peek" id="cPeek"></ul>
+    <div class="cta"><button class="btn" id="cNo">Cancel</button><button class="btn sweep" id="cYes">Move to trash</button></div>
+  </div>
+</div>
+
+<div class="toast hidden" id="toast" role="status"><span id="toastTxt"></span><button id="undoBtn" class="lnk">Undo</button></div>
+</body>
+</html>

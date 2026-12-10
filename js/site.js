@@ -27,6 +27,7 @@
     ['scale', 'How big is it?', 'big scale impact users lakh people numbers many cghs health'],
     ['bug', 'Hardest bug?', 'bug hard hardest problem debug slow fast pagination tracker ticket performance optimise optimize postgres plpgsql'],
     ['duo', 'Built for fun', 'game games fun webrtc p2p peer realtime sweet duo side project javascript'],
+    ['lab', 'Side projects', 'projects project side lab drive google clean cleaner storage beam file transfer share qr phone laptop query theatre sql visual universe galaxy webgpu gpu stars build built tools apps'],
     ['sql', 'Show me SQL', 'sql chart charts analytics spring boot jwt data dashboard api rest security'],
     ['product', 'Product sense?', 'ai llm product pm trip ml evals rice prd prompt'],
     ['path', 'His journey', 'journey education college degree experience career history btech study'],
@@ -34,7 +35,7 @@
   ];
   const cards = Object.fromEntries($$('.card').map((c) => [c.dataset.scene, c]));
   const chipsEl = $('#chips');
-  chipsEl.innerHTML = QS.map(([s, label], i) => `<button class="chip" data-go="${s}"><i>0${i + 1}</i>${label}</button>`).join('');
+  chipsEl.innerHTML = QS.map(([s, label], i) => `<button class="chip" data-go="${s}"><i>${String(i + 1).padStart(2, "0")}</i>${label}</button>`).join('');
   const chips = $$('.chip', chipsEl);
 
   /* ---------------- engine state shared with the particle engine ---------------- */
@@ -112,6 +113,23 @@
       },
     ],
     duo: [(b) => phones(b, false), (b) => phones(b, true)],
+    lab: [(b) => { // four new projects: a broom, a beam, a query plan, a galaxy
+      const s = Math.min(b.w / 2, b.h / 2) * 0.86, gx = b.x + (b.w - s * 2) / 2, gy = b.y + (b.h - s * 2) / 2, lw = Math.max(5, s * 0.06);
+      const cell = (i, j) => ({ x: gx + i * s + s * 0.12, y: gy + j * s + s * 0.12, w: s * 0.76, h: s * 0.76 });
+      ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      let c = cell(0, 0); ctx.strokeStyle = C.amber; ctx.lineWidth = lw * 1.4; // broom
+      ctx.beginPath(); ctx.moveTo(c.x + c.w * 0.85, c.y + c.h * 0.08); ctx.lineTo(c.x + c.w * 0.42, c.y + c.h * 0.6); ctx.stroke();
+      ctx.fillStyle = C.amber; ctx.beginPath(); ctx.moveTo(c.x + c.w * 0.26, c.y + c.h * 0.48); ctx.lineTo(c.x + c.w * 0.56, c.y + c.h * 0.74); ctx.lineTo(c.x + c.w * 0.34, c.y + c.h * 0.96); ctx.lineTo(c.x + c.w * 0.04, c.y + c.h * 0.74); ctx.closePath(); ctx.fill();
+      c = cell(1, 0); ctx.fillStyle = C.teal; ctx.strokeStyle = C.teal; ctx.lineWidth = lw; // beam
+      [[0.16, 0.82], [0.84, 0.18]].forEach(([fx, fy]) => { ctx.beginPath(); ctx.arc(c.x + c.w * fx, c.y + c.h * fy, c.w * 0.14, 0, 7); ctx.fill(); });
+      ctx.setLineDash([lw * 1.2, lw * 1.1]); ctx.beginPath(); ctx.moveTo(c.x + c.w * 0.3, c.y + c.h * 0.68); ctx.lineTo(c.x + c.w * 0.7, c.y + c.h * 0.32); ctx.stroke(); ctx.setLineDash([]);
+      c = cell(0, 1); ctx.fillStyle = C.blue; // query plan bars
+      [1, 0.7, 0.45, 0.25].forEach((f, k) => { rr(c.x, c.y + k * c.h * 0.26, c.w * f, c.h * 0.16, c.h * 0.06); ctx.fill(); });
+      c = cell(1, 1); ctx.strokeStyle = C.red; ctx.lineWidth = lw; // galaxy
+      ctx.beginPath(); ctx.ellipse(c.x + c.w / 2, c.y + c.h / 2, c.w * 0.48, c.h * 0.2, -0.45, 0, 7); ctx.stroke();
+      ctx.fillStyle = C.red; ctx.beginPath(); ctx.arc(c.x + c.w / 2, c.y + c.h / 2, c.w * 0.14, 0, 7); ctx.fill();
+      ctx.lineCap = 'butt';
+    }],
     sql: [(b) => {
       const g = sub(b, 0.08, 0.84, 0.04, 0.92), n = 9, bw = g.w / n;
       const hs = [0.32, 0.41, 0.37, 0.52, 0.48, 0.63, 0.6, 0.76, 0.9];

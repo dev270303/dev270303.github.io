@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07060f">
+<title>Beam — send files between your devices</title>
+<meta name="description" content="Scan a code and send photos, videos and files straight from one device to another. No app, no account, no upload: files go device to device.">
+<meta property="og:title" content="Beam">
+<meta property="og:description" content="Phone to laptop in one scan. No app, no account, no upload.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='28' fill='%2307060f'/%3E%3Ccircle cx='28' cy='72' r='12' fill='%23ffb86b'/%3E%3Ccircle cx='72' cy='28' r='12' fill='%2379e3ff'/%3E%3Cpath d='M34 66 66 34' stroke='%23fff' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script defer src="lib/peerjs.min.js"></script>
+<script defer src="lib/qrcode.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<header class="bar">
+  <a class="logo" href="./"><span class="mark" aria-hidden="true"><i></i><b></b></span>Beam</a>
+  <span class="me" id="meChip" title="This device">
+    <span class="dot"></span><span id="meName">This device</span>
+  </span>
+</header>
+
+<!-- ============ PAIR ============ -->
+<main id="pair" class="view">
+  <section class="pitch">
+    <h1>Phone to laptop<br><span>in one scan.</span></h1>
+    <p>Beam sends photos, videos and files straight from one device to the other. No app to install, no account, no upload, no size cap from a server. Files travel device to device, encrypted on the way.</p>
+    <ul class="ticks">
+      <li>Open this page on the other device by scanning the code</li>
+      <li>Drop files on either screen</li>
+      <li>They arrive on the other one, ready to save</li>
+    </ul>
+  </section>
+
+  <section class="pass" aria-labelledby="passH">
+    <div class="pass-in">
+      <p class="eyebrow" id="passH">Scan with your other device</p>
+      <div class="qr" id="qr" role="img" aria-label="QR code for this room"><div class="qr-wait"></div></div>
+      <p class="code-l">or open <b id="shortUrl">…</b> and type</p>
+      <p class="words" id="words">· · ·</p>
+      <div class="row">
+        <button class="btn" id="copyLink">Copy link</button>
+        <button class="btn" id="shareLink">Share…</button>
+      </div>
+      <p class="state" id="pairState"><span class="pulse"></span>Waiting for your other device</p>
+    </div>
+    <form class="join" id="joinForm">
+      <label for="joinIn">Got a code on another screen?</label>
+      <div class="row"><input id="joinIn" placeholder="tiger-mango-42" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn solid" type="submit">Join</button></div>
+    </form>
+  </section>
+</main>
+
+<!-- ============ LINKED ============ -->
+<main id="linked" class="view hidden">
+  <section class="stage" id="stage">
+    <div class="orb mine" id="orbMe"><span class="glyph" id="glyphMe"></span><b id="nameMe">This device</b><small>you</small></div>
+    <div class="link-state" id="linkState">Connected</div>
+    <div class="orb theirs" id="orbThem"><span class="glyph" id="glyphThem"></span><b id="nameThem">Other device</b><small id="themSub">connected</small></div>
+  </section>
+
+  <section class="send">
+    <label class="drop" id="drop">
+      <input type="file" id="fileIn" multiple hidden>
+      <span class="drop-ico" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 33V11m0 0-9 9m9-9 9 9" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 31v6a3 3 0 0 0 3 3h24a3 3 0 0 0 3-3v-6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg></span>
+      <b>Drop files here, or tap to pick</b>
+      <span>Photos, videos, PDFs, anything. Several at once is fine.</span>
+    </label>
+    <form class="note" id="noteForm">
+      <input id="noteIn" placeholder="Send a link or a note…" autocomplete="off" aria-label="Text to send">
+      <button class="btn solid" type="submit">Send</button>
+    </form>
+  </section>
+
+  <section class="feed" aria-live="polite">
+    <div class="feed-h"><h2>On the way &amp; arrived</h2><button class="lnk hidden" id="saveAll">Save everything</button></div>
+    <ul id="feed"><li class="empty">Nothing yet. Things you send and receive show up here.</li></ul>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>Beam uses WebRTC: devices find each other through a public signalling server, then talk directly. Files are never stored anywhere but the two devices. Some strict office or mobile networks block direct links; if pairing stalls, put both devices on the same Wi-Fi. Made by <a href="../">Dev Agarwal</a>.</p>
+</footer>
+
+<div class="toast hidden" id="toast" role="status"></div>
+<div class="dropveil hidden" id="veil"><div>Let go to beam <b id="veilN">files</b></div></div>
+</body>
+</html>

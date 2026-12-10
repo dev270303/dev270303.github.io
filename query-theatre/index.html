@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#14110f">
+<title>Query Theatre — watch your SQL run, one clause at a time</title>
+<meta name="description" content="Type a SQL query and watch the rows move through FROM, JOIN, WHERE, GROUP BY, HAVING, SELECT, ORDER BY and LIMIT, in the order a database really runs them.">
+<meta property="og:title" content="Query Theatre">
+<meta property="og:description" content="You write SQL top to bottom. The database doesn't run it that way. Watch it happen.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%2314110f'/%3E%3Crect x='20' y='26' width='60' height='10' rx='5' fill='%23ffcf5a'/%3E%3Crect x='20' y='45' width='42' height='10' rx='5' fill='%23ff7a59'/%3E%3Crect x='20' y='64' width='24' height='10' rx='5' fill='%2360d6b4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script defer src="engine.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<div class="curtain l" aria-hidden="true"></div><div class="curtain r" aria-hidden="true"></div>
+<header class="top">
+  <a class="logo" href="./"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>Query Theatre</a>
+  <p class="tag">You write SQL top to bottom. <b>The database doesn't run it that way.</b></p>
+</header>
+
+<main class="app">
+  <section class="script-pane">
+    <div class="presets" id="presets" role="list" aria-label="Example queries"></div>
+    <div class="editor">
+      <pre class="hl" id="hl" aria-hidden="true"></pre>
+      <textarea id="sql" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="SQL query"></textarea>
+    </div>
+    <div class="run-row">
+      <button class="btn go" id="runBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg>Run the show</button>
+      <span class="hint">or press <kbd>Ctrl</kbd> + <kbd>Enter</kbd></span>
+    </div>
+    <div class="err hidden" id="err" role="alert"></div>
+    <details class="tables" id="tablesBox">
+      <summary>The tables you can query</summary>
+      <div id="tables"></div>
+    </details>
+  </section>
+
+  <section class="stage-pane">
+    <ol class="order" id="order" aria-label="Steps, in the order the database runs them"></ol>
+    <div class="stage">
+      <div class="st-head">
+        <p class="st-n mono" id="stN">Act 1</p>
+        <h2 class="st-title mono" id="stTitle">Press “Run the show”</h2>
+        <p class="st-say" id="stSay">Pick an example or write your own query. Then watch the rows move through each clause.</p>
+      </div>
+      <div class="grid-wrap"><div class="grid" id="grid"></div></div>
+      <div class="st-foot"><span id="stCount" class="mono"></span></div>
+    </div>
+    <div class="controls">
+      <button class="ctl" id="prevBtn" aria-label="Previous step"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="ctl big" id="playBtn" aria-label="Play"><svg viewBox="0 0 24 24" id="playIco"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button>
+      <button class="ctl" id="nextBtn" aria-label="Next step"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <label class="speed">Speed <input type="range" id="speed" min="0.5" max="2.5" step="0.25" value="1" aria-label="Playback speed"></label>
+    </div>
+  </section>
+</main>
+<footer class="foot">A tiny SQL engine written for this page records every step it takes, so you can see what a real database does behind the scenes. Made by <a href="../">Dev Agarwal</a>, a backend engineer who spends his days inside PostgreSQL.</footer>
+</body>
+</html>

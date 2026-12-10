@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#000000">
+<title>Pocket Universe — hold a quarter-million stars in your hand</title>
+<meta name="description" content="A galaxy sandbox running a quarter of a million stars on your graphics card. Press and hold anywhere to bend gravity: pull, push or swirl the stars.">
+<meta property="og:title" content="Pocket Universe">
+<meta property="og:description" content="262,144 stars on your GPU. Press and hold to bend gravity.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='28' fill='%23000'/%3E%3Ccircle cx='50' cy='50' r='9' fill='%23ffd28a'/%3E%3Cpath d='M50 50m-30 0a30 14 -25 1 0 60 0a30 14 -25 1 0-60 0' fill='none' stroke='%236f7bff' stroke-width='5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<canvas id="sky" aria-label="A galaxy of moving stars"></canvas>
+<canvas id="sky2d" hidden aria-hidden="true"></canvas>
+<div id="stage" aria-hidden="true"></div>
+<div id="wells" aria-hidden="true"></div>
+
+<header class="title">
+  <h1>Pocket <em>Universe</em></h1>
+  <p id="sceneName">Spiral galaxy</p>
+</header>
+<a class="home" href="../" title="Made by Dev Agarwal">by Dev ↗</a>
+
+<p class="hint" id="hint"><span class="ring" aria-hidden="true"></span>Press and hold anywhere.<br><small>The longer you hold, the stronger the gravity.</small></p>
+
+<nav class="dock" aria-label="Controls">
+  <div class="grp" role="group" aria-label="What your touch does">
+    <button data-mode="pull" aria-pressed="true" title="Pull (1)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="currentColor"/><path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M10.5 5l1.5 1.5L13.5 5M10.5 19l1.5-1.5 1.5 1.5M5 10.5l1.5 1.5L5 13.5M19 10.5L17.5 12l1.5 1.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Pull</button>
+    <button data-mode="push" aria-pressed="false" title="Push (2)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 6.5v-4M12 17.5v4M6.5 12h-4M17.5 12h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M10.5 4L12 2.5 13.5 4M10.5 20l1.5 1.5 1.5-1.5M4 10.5L2.5 12 4 13.5M20 10.5l1.5 1.5-1.5 1.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Push</button>
+    <button data-mode="swirl" aria-pressed="false" title="Swirl (3)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12m-2 0a2 2 0 1 0 4 0a4 4 0 1 0-8 0a6 6 0 1 0 12 0a8 8 0 1 0-16 0" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>Swirl</button>
+  </div>
+  <div class="grp" role="group" aria-label="Options">
+    <button id="pinBtn" aria-pressed="false" title="Leave a star where you let go (P)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>Leave a star</button>
+    <button id="slowBtn" aria-pressed="false" title="Slow motion (Space)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M12 9v4l2.5 2M9.5 2.5h5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>Slow-mo</button>
+    <button id="clearBtn" title="Remove all stars and wells (C)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 7V4.5h4V7M7 7l1 13h8l1-13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Clear</button>
+    <button id="palBtn" title="Change colours"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.6-1 1.2-1.9-.6-1.2.2-2.6 1.6-2.6H17a4 4 0 0 0 4-4c0-5-4-9.5-9-9.5z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="7.5" cy="11" r="1.3" fill="currentColor"/><circle cx="10.5" cy="7" r="1.3" fill="currentColor"/><circle cx="15" cy="7.5" r="1.3" fill="currentColor"/></svg>Colours</button>
+  </div>
+  <div class="grp scenes" role="group" aria-label="Start from">
+    <button data-scene="galaxy" aria-pressed="true">Galaxy</button>
+    <button data-scene="twins" aria-pressed="false">Collision</button>
+    <button data-scene="bang" aria-pressed="false">Big bang</button>
+    <button data-scene="rings" aria-pressed="false">Rings</button>
+    <button data-scene="dust" aria-pressed="false">Dust</button>
+  </div>
+</nav>
+<p class="stats"><span id="engine">Waking the stars…</span> · <span id="fps">– fps</span></p>
+<p class="gpu-note" id="gpuNote" hidden>Your browser doesn't have WebGPU yet, so this is the lighter Canvas version. Open it in a recent Chrome or Edge for the full quarter-million stars.</p>
+</body>
+</html>

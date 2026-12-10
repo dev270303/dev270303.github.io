@@ -1,0 +1,13 @@
+{
+  "name": "pocket-universe",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "devDependencies": {
+    "@vgpu/wgsl": "^0.6.0",
+    "esbuild": "^0.28.2",
+    "vgpu": "^0.6.0"
+  }
+}
