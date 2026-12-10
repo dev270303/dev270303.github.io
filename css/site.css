@@ -30,7 +30,6 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--bar-h) + 16px); scroll-behavior: smooth; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body {
   margin: 0; background: var(--paper); color: var(--ink);
   font: 400 17px/1.55 var(--sans);
@@ -238,7 +237,31 @@ code { font-family: var(--mono); font-size: .86em; background: var(--paper-2); p
 .toast { position: fixed; left: 50%; bottom: 22px; z-index: 300; transform: translate(-50%, 20px); opacity: 0; pointer-events: none; background: var(--ink); color: var(--paper); padding: 10px 16px; border-radius: 99px; transition: opacity .25s, transform .25s var(--ease); }
 .toast.on { opacity: 1; transform: translate(-50%, 0); }
 
-@media (prefers-reduced-motion: reduce) {
-  .rv, .dia .st { transition: none; opacity: 1 !important; transform: none !important; }
-  .btn:hover { transform: none; }
+/* ---------- contact dock (always visible): left edge on desktop, bottom bar on phones ---------- */
+.dock {
+  position: fixed; left: 0; top: 50%; transform: translateY(-50%); z-index: 52;
+  display: flex; flex-direction: column; overflow: visible;
+  background: color-mix(in srgb, var(--night) 88%, transparent); color: var(--night-ink);
+  border: 1px solid rgba(233, 230, 220, .16); border-left: 0; border-radius: 0 12px 12px 0;
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+}
+.dock-a { position: relative; display: grid; place-items: center; width: 44px; height: 44px; color: inherit; text-decoration: none; transition: background .2s, color .2s; }
+.dock-a + .dock-a { border-top: 1px solid rgba(233, 230, 220, .1); }
+.dock-a svg { width: 18px; height: 18px; }
+.dock-a:hover, .dock-a:focus-visible { background: var(--teal-hi); color: var(--night); }
+.dock-a:first-child { border-top-right-radius: 11px; } .dock-a:last-child { border-bottom-right-radius: 11px; }
+.dock-tip {
+  position: absolute; left: calc(100% + 8px); top: 50%; transform: translate(-6px, -50%);
+  background: var(--ink); color: var(--paper); padding: 4px 8px; border-radius: 6px; font-size: 11.5px; white-space: nowrap;
+  opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .2s, transform .2s, visibility 0s .2s;
+}
+.dock-a:hover .dock-tip, .dock-a:focus-visible .dock-tip { opacity: 1; visibility: visible; transform: translate(0, -50%); transition: opacity .2s, transform .2s; }
+@media (min-width: 901px) { :root { --pad: clamp(64px, 4.6vw, 72px); } }
+@media (max-width: 900px) {
+  body { padding-bottom: calc(52px + env(safe-area-inset-bottom)); }
+  .toast { bottom: calc(68px + env(safe-area-inset-bottom)); }
+  .dock { top: auto; bottom: 0; right: 0; transform: none; flex-direction: row; border: 0; border-top: 1px solid rgba(233, 230, 220, .16); border-radius: 0; padding-bottom: env(safe-area-inset-bottom); }
+  .dock-a { flex: 1; width: auto; height: 52px; border-radius: 0 !important; }
+  .dock-a + .dock-a { border-top: 0; border-left: 1px solid rgba(233, 230, 220, .1); }
+  .dock-tip { display: none; }
 }

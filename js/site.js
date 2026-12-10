@@ -7,7 +7,7 @@
   'use strict';
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduce = false; // motion is always on, whatever the system setting
   const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
   const EMAIL = 'devagarwal270303@gmail.com';
   const RESUME = 'https://drive.google.com/file/d/1lDykza72EnBIAbg-X-nSPPETzi4gqIjA/view?usp=sharing';

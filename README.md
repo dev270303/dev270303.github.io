@@ -11,7 +11,7 @@ Hand-written HTML, CSS and JavaScript, no libraries on the page. The only built 
 
 | File | What's in it |
 |---|---|
-| `index.html` | All page text: hero, case files, journey, skills, contact |
+| `index.html` | All page text: hero, case files, journey, skills, contact, and the contact dock |
 | `css/site.css` | Layout and type; colours live in `:root` at the top |
 | `js/site.js` | Diagrams (`DIA`), command menu (`CMDS`, opens with Ctrl+K or /), load timings, the WebGPU loader |
 | `js/gpu.js` | Built from `tools/gpu`; don't edit by hand |
@@ -22,8 +22,8 @@ Hand-written HTML, CSS and JavaScript, no libraries on the page. The only built 
 Nothing blocks the first paint except `css/site.css`: the script is deferred, fonts load
 without blocking, and nothing is hidden waiting for JavaScript. The WebGPU hero (about
 50 KB gzipped) is fetched only after the page has loaded and the browser is idle, and only
-if the browser has WebGPU. Without it, the hero keeps its CSS background. Visitors with
-"reduce motion" get a still frame.
+if the browser has WebGPU. Without it, the hero keeps its CSS background. Motion is
+always on, whatever the visitor's system setting (to change that, edit `reduce` in `js/site.js`).
 
 ## Common edits
 
