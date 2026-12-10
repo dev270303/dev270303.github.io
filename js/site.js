@@ -14,16 +14,8 @@
   const root = document.documentElement;
   const hasGSAP = !!(window.gsap && window.ScrollTrigger);
   if (!hasGSAP) root.classList.remove('js');
-  // the visitor's own switch (saved) wins; otherwise follow the system setting
-  const pref = root.classList.contains('force-motion') ? 'on' : root.classList.contains('no-motion') ? 'off' : null;
-  const reduce = pref ? pref === 'off' : matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const sw = document.getElementById('motion-sw');
-  sw.textContent = 'motion: ' + (reduce ? 'off' : 'on');
-  sw.setAttribute('aria-pressed', String(!reduce));
-  sw.addEventListener('click', () => {
-    try { localStorage.setItem('motion', reduce ? 'on' : 'off'); } catch (e) { /* private mode */ }
-    location.reload();
-  });
+  // motion is always on, regardless of the system's reduced-motion setting
+  const reduce = false;
   const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
   const motion = hasGSAP && !reduce;
   if (hasGSAP) gsap.registerPlugin(ScrollTrigger);
