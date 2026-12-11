@@ -27,6 +27,7 @@
     ['scale', 'How big is it?', 'big scale impact users lakh people numbers many cghs health'],
     ['bug', 'Hardest bug?', 'bug hard hardest problem debug slow fast pagination tracker ticket performance optimise optimize postgres plpgsql'],
     ['duo', 'Built for fun', 'game games fun webrtc p2p peer realtime sweet duo side project javascript'],
+    ['life', 'Real-life apps', 'app apps android apk mobile phone useful real life daily problem lock door proof renew renewal expiry passport insurance reminder scam fraud sms whatsapp otp speech speak voice stroke patient hindi bol'],
     ['lab', 'Side projects', 'projects project side lab drive google clean cleaner storage beam file transfer share qr phone laptop query theatre sql visual universe galaxy webgpu gpu stars build built tools apps'],
     ['sql', 'Show me SQL', 'sql chart charts analytics spring boot jwt data dashboard api rest security'],
     ['product', 'Product sense?', 'ai llm product pm trip ml evals rice prd prompt'],
@@ -113,6 +114,28 @@
       },
     ],
     duo: [(b) => phones(b, false), (b) => phones(b, true)],
+    life: [(b) => { // real-life apps: a shield, a countdown ring, a speech bubble, a lock
+      const s = Math.min(b.w / 2, b.h / 2) * 0.86, gx = b.x + (b.w - s * 2) / 2, gy = b.y + (b.h - s * 2) / 2, lw = Math.max(5, s * 0.07);
+      const cell = (i, j) => ({ x: gx + i * s + s * 0.14, y: gy + j * s + s * 0.14, w: s * 0.72, h: s * 0.72 });
+      ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      let c = cell(0, 0); ctx.fillStyle = C.teal; // shield with a tick (Proof)
+      ctx.beginPath(); ctx.moveTo(c.x + c.w / 2, c.y); ctx.lineTo(c.x + c.w * 0.92, c.y + c.h * 0.16); ctx.lineTo(c.x + c.w * 0.86, c.y + c.h * 0.62);
+      ctx.quadraticCurveTo(c.x + c.w * 0.72, c.y + c.h * 0.9, c.x + c.w / 2, c.y + c.h); ctx.quadraticCurveTo(c.x + c.w * 0.28, c.y + c.h * 0.9, c.x + c.w * 0.14, c.y + c.h * 0.62);
+      ctx.lineTo(c.x + c.w * 0.08, c.y + c.h * 0.16); ctx.closePath(); ctx.fill();
+      ctx.globalCompositeOperation = 'destination-out'; ctx.lineWidth = lw; ctx.beginPath(); ctx.moveTo(c.x + c.w * 0.3, c.y + c.h * 0.5); ctx.lineTo(c.x + c.w * 0.46, c.y + c.h * 0.66); ctx.lineTo(c.x + c.w * 0.72, c.y + c.h * 0.36); ctx.stroke(); ctx.globalCompositeOperation = 'source-over';
+      c = cell(1, 0); ctx.strokeStyle = C.amber; ctx.lineWidth = lw * 1.2; // countdown ring (Renewly)
+      ctx.beginPath(); ctx.arc(c.x + c.w / 2, c.y + c.h / 2, c.w * 0.42, -Math.PI / 2, Math.PI * 1.05); ctx.stroke();
+      ctx.fillStyle = C.amber; ctx.beginPath(); ctx.arc(c.x + c.w / 2, c.y + c.h / 2, c.w * 0.1, 0, 7); ctx.fill();
+      c = cell(0, 1); ctx.fillStyle = C.blue; // speech bubble (Bol)
+      rr(c.x, c.y + c.h * 0.08, c.w, c.h * 0.66, c.h * 0.18); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(c.x + c.w * 0.22, c.y + c.h * 0.7); ctx.lineTo(c.x + c.w * 0.18, c.y + c.h * 0.98); ctx.lineTo(c.x + c.w * 0.46, c.y + c.h * 0.72); ctx.fill();
+      c = cell(1, 1); ctx.fillStyle = C.red; // warning triangle (Scam Shield)
+      ctx.beginPath(); ctx.moveTo(c.x + c.w / 2, c.y + c.h * 0.04); ctx.lineTo(c.x + c.w, c.y + c.h * 0.94); ctx.lineTo(c.x, c.y + c.h * 0.94); ctx.closePath(); ctx.fill();
+      ctx.globalCompositeOperation = 'destination-out'; ctx.lineWidth = lw; // the "!"
+      ctx.beginPath(); ctx.moveTo(c.x + c.w / 2, c.y + c.h * 0.36); ctx.lineTo(c.x + c.w / 2, c.y + c.h * 0.62); ctx.stroke();
+      ctx.beginPath(); ctx.arc(c.x + c.w / 2, c.y + c.h * 0.78, lw * 0.6, 0, 7); ctx.fill(); ctx.globalCompositeOperation = 'source-over';
+      ctx.lineCap = 'butt';
+    }],
     lab: [(b) => { // four new projects: a broom, a beam, a query plan, a galaxy
       const s = Math.min(b.w / 2, b.h / 2) * 0.86, gx = b.x + (b.w - s * 2) / 2, gy = b.y + (b.h - s * 2) / 2, lw = Math.max(5, s * 0.06);
       const cell = (i, j) => ({ x: gx + i * s + s * 0.12, y: gy + j * s + s * 0.12, w: s * 0.76, h: s * 0.76 });

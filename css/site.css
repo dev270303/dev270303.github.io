@@ -189,3 +189,4 @@ body::before {
   .card p, .card ul, .card ol { font-size: 15px; }
 }
 .facts.lab li + li { margin-top: 8px; } .facts.lab b { display: block; } .facts.lab a { color: var(--teal); text-decoration: none; } .facts.lab a:hover { text-decoration: underline; }
+.facts.lab a.apk { display: inline-block; font: 600 .72rem/1 var(--mono, ui-monospace, monospace); padding: 3px 7px; margin-left: 4px; border: 1px solid currentColor; border-radius: 6px; color: var(--muted, inherit); }
