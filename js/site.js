@@ -26,6 +26,7 @@
     ['work', 'What does he do?', 'what do job role java backend cdac c-dac work stack tech'],
     ['scale', 'How big is it?', 'big scale impact users lakh people numbers many cghs health'],
     ['bug', 'Hardest bug?', 'bug hard hardest problem debug slow fast pagination tracker ticket performance optimise optimize postgres plpgsql'],
+    ['arena', '3D stadium', 'orbit arena stadium 3d three threejs webgl seat seats tickets ticketing booking booked double race concurrency transaction locking deadlock docker oracle caddy linux turnstile'],
     ['duo', 'Built for fun', 'game games fun webrtc p2p peer realtime sweet duo side project javascript'],
     ['life', 'Real-life apps', 'app apps android apk mobile phone useful real life daily problem lock door proof renew renewal expiry passport insurance reminder scam fraud sms whatsapp otp speech speak voice stroke patient hindi bol'],
     ['lab', 'Side projects', 'projects project side lab drive google clean cleaner storage beam file transfer share qr phone laptop query theatre sql visual universe galaxy webgpu gpu stars build built tools apps'],
@@ -113,6 +114,7 @@
         for (let i = 1; i <= 10; i++) { rr(x0, y0 + i * rowH, s * (i % 3 === 0 ? 0.82 : i % 2 ? 1 : 0.92), rowH * 0.5, rowH * 0.2); ctx.fill(); }
       },
     ],
+    arena: [(b) => stadium(b, false), (b) => stadium(b, true)],
     duo: [(b) => phones(b, false), (b) => phones(b, true)],
     life: [(b) => { // real-life apps: a shield, a countdown ring, a speech bubble, a lock
       const s = Math.min(b.w / 2, b.h / 2) * 0.86, gx = b.x + (b.w - s * 2) / 2, gy = b.y + (b.h - s * 2) / 2, lw = Math.max(5, s * 0.07);
@@ -181,6 +183,34 @@
     hire: [(b) => text(["LET'S", 'TALK'], sub(b, 0.06, 0.88), { colors: [C.ink, C.teal] })],
     unknown: [(b) => text(['0 ROWS'], sub(b, 0.2, 0.6), { color: C.red })],
   };
+  // the stadium from above: two tiers of 24 sections. One section is fought over (red), then safely held (teal).
+  function stadium(b, fixed) {
+    const w = Math.min(b.w * 0.98, b.h * 1.45), h = Math.min(b.h * 0.96, w * 0.78), cx = b.x + b.w / 2, cy = b.y + b.h / 2;
+    const at = (k, a) => { // a point on a rounded-rectangle ring, k = 1 at the outer edge
+      const c = Math.cos(a), s = Math.sin(a), p = (v) => Math.sign(v) * Math.abs(v) ** 0.62;
+      return [cx + p(c) * k * w / 2, cy + p(s) * k * h / 2];
+    };
+    const sec = Math.PI * 2 / 24, mine = 19;
+    const tier = (from, to, rows) => {
+      const step = (to - from) / rows;
+      ctx.lineWidth = Math.max(2, step * h / 2 * 0.6);
+      for (let i = 0; i < 24; i++) {
+        ctx.strokeStyle = i === mine ? (fixed ? C.teal : C.red) : C.ink;
+        for (let r = 0; r < rows; r++) {
+          ctx.beginPath();
+          for (let q = 0; q <= 8; q++) ctx.lineTo(...at(from + (r + 0.5) * step, (i + 0.1 + 0.8 * q / 8) * sec));
+          ctx.stroke();
+        }
+      }
+    };
+    tier(0.8, 1, 3); tier(0.53, 0.76, 4);
+    const pw = w * 0.4, ph = h * 0.36, x = cx - pw / 2, y = cy - ph / 2; // the pitch
+    ctx.strokeStyle = C.blue; ctx.lineWidth = Math.max(3, h * 0.012);
+    ctx.strokeRect(x, y, pw, ph);
+    ctx.beginPath(); ctx.moveTo(cx, y); ctx.lineTo(cx, y + ph); ctx.stroke();
+    ctx.beginPath(); ctx.arc(cx, cy, ph * 0.2, 0, 7); ctx.stroke();
+    [x, x + pw * 0.86].forEach((gx) => ctx.strokeRect(gx, cy - ph * 0.28, pw * 0.14, ph * 0.56));
+  }
   function phones(b, fixed) {
     const ph = Math.min(b.h * 0.8, b.w * 0.5), pw = ph * 0.52, y = b.y + (b.h - ph) / 2;
     const xl = b.x + b.w * 0.06, xr = b.x + b.w * 0.94 - pw, lw = Math.max(5, pw * 0.07);
@@ -308,6 +338,9 @@
     tourT = setTimeout(() => { show(next, { fromTour: true }); scheduleTour(); }, ms);
   }
   function stopTour() { touring = false; clearTimeout(tourT); chips.forEach((c) => c.classList.remove('next')); }
+
+  // reading or opening something inside a card stops the tour, so it isn't pulled away
+  ['pointerdown', 'click', 'wheel'].forEach((t) => $('.cards').addEventListener(t, stopTour, { passive: true }));
 
   chipsEl.addEventListener('click', (e) => { const c = e.target.closest('[data-go]'); if (c) show(c.dataset.go); });
 

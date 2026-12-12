@@ -91,8 +91,43 @@
         <p class="note">Watch the rows: first every row is worked on (red), then only the page's ten (teal). It's an internal government system, so there's no public link.</p>
       </article>
 
+      <article class="card" data-scene="arena">
+        <p class="k mono">case 02 · Orbit Arena, 3D stadium ticketing · live</p>
+        <h2>16,656 seats. <span>Never the same one sold twice.</span></h2>
+        <p>Pick your seat in a realistic 3D stadium, see the view from it, and book it.</p>
+        <div class="shots">
+          <a class="shot main" href="./img/orbit-arena-overview.webp" target="_blank" rel="noopener noreferrer"><img src="./img/orbit-arena-overview.webp" width="1280" height="760" loading="lazy" decoding="async" alt="Orbit Arena at night from above: a floodlit 3D football stadium with a green pitch and two tiers of seats" /></a>
+          <a class="shot" href="./img/orbit-arena-section.webp" target="_blank" rel="noopener noreferrer"><img src="./img/orbit-arena-section.webp" width="1280" height="760" loading="lazy" decoding="async" alt="Section 107 up close, with free seats glowing teal and fans sitting in the taken ones" /></a>
+          <a class="shot" href="./img/orbit-arena-view-from-seat.webp" target="_blank" rel="noopener noreferrer"><img src="./img/orbit-arena-view-from-seat.webp" width="1280" height="760" loading="lazy" decoding="async" alt="The view of the pitch from a chosen seat in section 107, with two tickets ready to buy" /></a>
+        </div>
+        <p><span class="tag red">Risk</span> Two buyers click the same seat at the same moment.</p>
+        <p><span class="tag teal">Fix</span> The database locks the seat row, so they are handled one after the other. The first gets an <b>8-minute hold</b>; the second is told the seat was just taken.</p>
+        <p>A Three.js stadium on a Spring Boot and PostgreSQL booking API, self-hosted on Oracle Cloud with Docker Compose and Caddy.</p>
+        <p class="links"><a href="https://orbitarena-dev.duckdns.org" target="_blank" rel="noopener noreferrer">Live demo ↗</a><a href="https://github.com/dev270303/orbit-arena-tickets" target="_blank" rel="noopener noreferrer">Code ↗</a></p>
+        <details class="more">
+          <summary>How double-booking is prevented</summary>
+          <ol>
+            <li><b>Hold.</b> One transaction locks the chosen seat rows with <code>SELECT … FOR UPDATE</code>, checks they are free, and marks them HELD with a secret token and an 8-minute expiry. If any seat is gone, none are held.</li>
+            <li><b>Race.</b> Rows are always locked in the same order, so two buyers can't deadlock each other.</li>
+            <li><b>Book.</b> A second transaction locks the held seats, checks the hold is still valid, creates the booking and marks the seats SOLD, all or nothing.</li>
+          </ol>
+        </details>
+        <details class="more">
+          <summary>Highlights</summary>
+          <ul>
+            <li><b>3D stadium.</b> 16,656 instanced seats, an animated crowd in the sold ones, a floodlit roof, LED boards and a view-from-your-seat camera</li>
+            <li><b>Security.</b> Strict Content-Security-Policy, self-hosted libraries, per-IP rate limits, hold caps, Cloudflare Turnstile, strict input validation, and an API container that runs non-root and read-only</li>
+            <li><b>Deployment.</b> Caddy, Spring Boot and PostgreSQL on a free-tier VM with automatic HTTPS and nightly backups, at zero hosting cost</li>
+          </ul>
+        </details>
+        <ul class="tech mono" aria-label="Built with">
+          <li>Java 21</li><li>Spring Boot 3</li><li>PostgreSQL</li><li>Spring JDBC</li><li>Three.js</li><li>WebGL</li><li>JavaScript</li><li>Docker Compose</li><li>Caddy</li><li>Oracle Cloud</li><li>Cloudflare Turnstile</li><li>Linux</li>
+        </ul>
+        <p class="note">A demo: the match is made up and payment runs in test mode.</p>
+      </article>
+
       <article class="card" data-scene="duo">
-        <p class="k mono">case 02 · Sweet Duo · live</p>
+        <p class="k mono">case 03 · Sweet Duo · live</p>
         <h2>A Wi-Fi blip <span>kicked players out of games.</span></h2>
         <p>Sweet Duo is a peer-to-peer game room: six classics played live, each on your own phone, with no server.</p>
         <p><span class="tag red">Before</span> After a short network drop, PeerJS fired <code>open</code> a second time; the game joined again, the host answered "room full", and the guest was dropped.</p>
@@ -125,7 +160,7 @@
       </article>
 
       <article class="card" data-scene="sql">
-        <p class="k mono">case 03 · Analytics Platform · live</p>
+        <p class="k mono">case 04 · Analytics Platform · live</p>
         <h2>Every chart <span>shows its SQL.</span></h2>
         <p>A sales, customer and support analytics platform in Spring Boot. A dashboard number is only as good as its query, so every chart has a <b>Show SQL</b> view with the exact versioned query behind it: moving averages, trailing-12-month revenue, backlog trends.</p>
         <p>JWT login with Admin, Manager and Analyst roles, Flyway migrations, cached analytics with an admin cache-clear. Built solo, deployed on Render.</p>
@@ -133,7 +168,7 @@
       </article>
 
       <article class="card" data-scene="product">
-        <p class="k mono">case 04 · AI Trip Assistant · IIT Roorkee iHUB</p>
+        <p class="k mono">case 05 · AI Trip Assistant · IIT Roorkee iHUB</p>
         <h2>Hotels kept ignoring <span>the family's budget.</span></h2>
         <p><span class="tag red">Before</span> Search kept putting the same expensive chains on top, whatever the budget.</p>
         <p><span class="tag teal">After</span> I scored 4 ideas with RICE and shipped a <b>budget-fit re-ranking</b> toggle in a live AI prototype. An LLM explains each pick and a human reviews it, which caught a wrong budget figure. Evaluated on 8 test cases × 5 criteria × 5 assertions.</p>
