@@ -1,61 +1,36 @@
 # dev270303.github.io
 
-My personal portfolio website. The whole page is one screen made of thousands of glowing
-rows of data. A visitor asks a question (a chip, or anything typed into the ask box) and
-the rows fly together to form the answer: my name, the 45L+ people the scheme serves, the
-bug fix as a before/after, a chart with its SQL, and so on. A card beside it tells the
-story in words. The cursor or a finger pushes rows aside, and a tap sends a ripple. Left
-alone, the page tours through every answer by itself.
+My portfolio: https://dev270303.github.io
 
-Hand-written HTML, CSS and JavaScript, no libraries on the page. The only built file is
-`js/gpu.js`, the WebGPU particle engine.
+I'm drawn in 90,000 dots of light. As you scroll, the same dots turn into everything I've built, then back into me. My projects are along the way, best first.
 
 ## Files
 
-| File | What's in it |
-|---|---|
-| `index.html` | All the words: one `<article class="card" data-scene="…">` per answer, the header, the contact dock |
-| `css/site.css` | Layout and type; colours live in `:root` at the top |
-| `js/site.js` | Questions (`QS`), the shape each answer draws (`SCENES`), the tour, the ask box, and a 2D-canvas engine for browsers without WebGPU |
-| `js/gpu.js` | Built from `tools/gpu`; don't edit by hand |
-| `tools/gpu/` | The WebGPU engine: `sim.wgsl` (physics), `dots.wgsl` (drawing), `swarm.js` (vgpu setup), `build.mjs`, `render-check.mjs` |
+| Path | What it is |
+| --- | --- |
+| `index.html` | All the words and links. Edit text here. |
+| `css/site.css` | Layout, type, and a plain colour per section for when the dots can't run |
+| `img/me-1.webp`, `img/me-2.webp` | My two photos, cut out. The left half is the photo and the right half is its depth. |
+| `tools/dots/src/story.js` | What the dots become, in what order, and how each change moves |
+| `tools/dots/src/shapes.js` | The shapes: me, the cap, the crowd, the tickets, the stadium and the rest |
+| `tools/dots/src/engine.js` | Draws the dots (plain WebGL2) |
+| `tools/dots/src/site.js` | Connects scrolling, the pointer and the buttons to the dots |
+| `js/site.js` | Built file. Don't edit it by hand. |
 
-## How an answer is formed
+The other folders (`query-theatre`, `drive-sweep`, `beam`, `pocket-universe`) are projects of their own.
 
-Each scene in `SCENES` draws its shape once, with ordinary canvas calls, onto a hidden
-canvas. Its pixels become targets, each coloured row picks the nearest palette colour,
-and rows are paired with targets left to right so they sweep across instead of
-criss-crossing. Rows without a target drift in the background. A scene with two drawing
-functions shows the first (the problem, in red) and switches to the second (the fix, in
-teal) after about two seconds.
+## Change something
 
-## Speed
+Text, links and CSS need no build. After changing anything in `tools/dots/src`:
 
-Nothing blocks the first paint except `css/site.css`: the script is deferred and fonts
-load without blocking. The engine picks its size from the screen: 9,000 to 26,000 rows on
-WebGPU (about 55 KB gzipped, loaded only if the browser has WebGPU), or 1,600 to 3,600 on
-a 2D canvas. Both run at 60 fps on a laptop. Animation pauses while the tab is hidden.
-
-## Common edits
-
-- **Change an answer's words:** edit its `<article class="card">` in `index.html`.
-- **Change an answer's shape:** edit its function in `SCENES` in `js/site.js`. Use the colours in `C`; any other colour is matched to the nearest of them.
-- **Add a question:** add a card in `index.html`, a line in `QS` (scene, chip label, words that lead to it), and a drawing in `SCENES`.
-- **Test the fallback:** open the page with `?engine=canvas`.
-
-## Change the WebGPU engine
-
-```
-cd tools/gpu
+```sh
+cd tools/dots
 npm install
-node render-check.mjs .   # runs the engine headless and writes PNGs, to check the shaders compile and look right
-npm run build             # writes js/gpu.js
+npm run build
 ```
 
-## Preview locally
+To see it locally, serve the repository folder, for example with `npx serve`, and open the address it prints. Opening `index.html` as a file won't load the dots.
 
-```
-python -m http.server 8000
-```
+## When the dots can't run
 
-Then open http://localhost:8000.
+Without WebGL2 or JavaScript, every section keeps its own colour and all the content. Add `?flat` to the address to see that version. With "reduce motion" turned on, the dots change shape without flying. Phones get 45,000 dots, and slower devices get a lower resolution automatically.

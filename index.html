@@ -3,220 +3,255 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Dev Agarwal — Java Backend Engineer</title>
-  <meta name="description" content="Dev Agarwal — Java backend engineer at C-DAC building India's CGHS healthcare portal. Ask a question and thousands of rows of data assemble into the answer." />
+  <title>Dev Agarwal, Java backend engineer</title>
+  <meta name="description" content="Dev Agarwal is a Java backend engineer at C-DAC, Noida. See the work and 13 projects, drawn in dots of light." />
   <link rel="canonical" href="https://dev270303.github.io/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Dev Agarwal" />
   <meta property="og:url" content="https://dev270303.github.io/" />
-  <meta property="og:title" content="Dev Agarwal — Java Backend Engineer" />
-  <meta property="og:description" content="Ask a question. Thousands of rows of data assemble into the answer." />
+  <meta property="og:title" content="Dev Agarwal, Java backend engineer" />
+  <meta property="og:description" content="Dev Agarwal is a Java backend engineer at C-DAC, Noida. See the work and 13 projects, drawn in dots of light." />
   <meta property="og:image" content="https://dev270303.github.io/og.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Dev Agarwal — Java backend engineer at C-DAC" />
+  <meta property="og:image:alt" content="Dev Agarwal drawn in dots of light" />
   <meta property="og:locale" content="en_IN" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Dev Agarwal — Java Backend Engineer" />
-  <meta name="twitter:description" content="Ask a question. Thousands of rows of data assemble into the answer." />
-  <meta name="twitter:image" content="https://dev270303.github.io/og.jpg" />
-  <meta name="theme-color" content="#0A0C10" />
+  <meta name="theme-color" content="#080a16" />
   <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="preload" href="./fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="./css/site.css" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500&display=swap" /></noscript>
   <script>document.documentElement.classList.add('js');</script>
-  <script src="./js/site.js" defer></script>
+  <script type="module" src="./js/site.js"></script>
 </head>
 <body>
-  <canvas class="stage" id="stage" aria-hidden="true"></canvas>
+  <a class="skip" href="#main">Skip to content</a>
+  <canvas id="dots" aria-hidden="true"></canvas>
 
-  <header class="bar">
-    <a class="id" href="./" aria-label="Dev Agarwal, start over"><b>DA</b><span>Dev Agarwal<i>Java backend engineer · C-DAC</i></span></a>
-    <span class="live mono" id="live" aria-hidden="true"></span>
-    <a class="cv" href="https://drive.google.com/file/d/1lDykza72EnBIAbg-X-nSPPETzi4gqIjA/view?usp=sharing" target="_blank" rel="noopener">Resume <span aria-hidden="true">↗</span></a>
+  <header class="top">
+    <a class="name" href="#top">Dev Agarwal</a>
+    <nav aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#arena">Projects</a>
+      <a href="#contact">Contact</a>
+      <a href="https://drive.google.com/file/d/1lDykza72EnBIAbg-X-nSPPETzi4gqIjA/view?usp=sharing" target="_blank" rel="noopener noreferrer">Resume</a>
+    </nav>
   </header>
 
-  <!-- ============ Contact dock (always visible) ============ -->
-  <nav class="dock" aria-label="Contact and profiles">
-    <button class="dock-a" data-copy aria-label="Copy email address"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m3 6 9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span class="dock-tip mono">copy email</span></button>
-    <a class="dock-a" href="https://www.linkedin.com/in/dev-agarwal-901755199/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.1c0-1.22-.02-2.79-1.7-2.79-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg><span class="dock-tip mono">linkedin</span></a>
-    <a class="dock-a" href="https://github.com/dev270303" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.56 9.56 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg><span class="dock-tip mono">github</span></a>
-    <a class="dock-a" href="https://www.instagram.com/dev.agarwal.03/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3.9" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></svg><span class="dock-tip mono">instagram</span></a>
-    <a class="dock-a" href="https://drive.google.com/file/d/1lDykza72EnBIAbg-X-nSPPETzi4gqIjA/view?usp=sharing" target="_blank" rel="noopener" aria-label="Resume (PDF)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z M14 3v4h4 M9 12h6 M9 16h6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span class="dock-tip mono">resume</span></a>
-  </nav>
-
-  <main class="ui" id="main">
-    <!-- One answer shows at a time. Without JavaScript they all show, in order. -->
-    <section class="cards" aria-live="polite">
-      <article class="card" data-scene="home">
-        <p class="k mono">answer · who</p>
-        <h1>Hi, I'm Dev. <span>I build backends that hold up.</span></h1>
-        <p>Java backend engineer at <b>C-DAC</b>, building <b>India's CGHS healthcare portal</b>, the system behind a health scheme for 45&nbsp;lakh+ people.</p>
-        <p class="nudge">This page is made of <b class="n-rows">thousands of</b> rows of data. Ask a question below and they assemble into the answer. Your cursor (or finger) pushes them around.</p>
-      </article>
-
-      <article class="card" data-scene="work">
-        <p class="k mono">answer · what he does</p>
-        <h2>Backend, mostly. <span>Java and SQL, all the way down.</span></h2>
-        <p>At C-DAC Noida since Nov 2024, now <b>Project Engineer</b> on the CGHS portal: Java, Servlets/JSP and Struts on top, PostgreSQL and PL/pgSQL underneath.</p>
-        <ul class="facts">
-          <li>Built the CGHS <b>Issue Tracker</b> end to end, now used by <b>10,000+</b> people</li>
-          <li>Moved inline SQL into an <b>8-procedure package</b></li>
-          <li>Added <b>23-language</b> support and a doctor availability calendar</li>
-          <li>Updated about <b>80%</b> of Punjab HMIS master screens</li>
-        </ul>
-      </article>
-
-      <article class="card" data-scene="scale">
-        <p class="k mono">answer · how big</p>
-        <h2>45 lakh+ <span>people rely on the scheme I build for.</span></h2>
-        <ul class="stats">
-          <li><b>45L+</b><span>CGHS beneficiaries</span></li>
-          <li><b>340+</b><span>Wellness Centres in the directory</span></li>
-          <li><b>10,000+</b><span>Issue Tracker users</span></li>
-          <li><b>2+ yrs</b><span>of production work</span></li>
-        </ul>
-      </article>
-
-      <article class="card" data-scene="bug">
-        <p class="k mono">case 01 · CGHS Issue Tracker</p>
-        <h2>The page showed 10 rows. <span>The database did all of them.</span></h2>
-        <p><span class="tag red">Before</span> List screens paged ten tickets at a time, but the procedures still filtered, joined and formatted <i>every</i> matching ticket, then threw all but ten away. Every desk got slower as tickets grew.</p>
-        <p><span class="tag teal">After</span> I re-architected <b>4 list procedures</b> to filter and page on indexed columns first, then join details for only the ten rows on screen. I also fixed a critical ticket-ID overflow with an atomic counter-table upsert.</p>
-        <p class="note">Watch the rows: first every row is worked on (red), then only the page's ten (teal). It's an internal government system, so there's no public link.</p>
-      </article>
-
-      <article class="card" data-scene="arena">
-        <p class="k mono">case 02 · Orbit Arena, 3D stadium ticketing · live</p>
-        <h2>16,656 seats. <span>Never the same one sold twice.</span></h2>
-        <p>Pick your seat in a realistic 3D stadium, see the view from it, and book it.</p>
-        <div class="shots">
-          <a class="shot main" href="./img/orbit-arena-overview.webp" target="_blank" rel="noopener noreferrer"><img src="./img/orbit-arena-overview.webp" width="1280" height="760" loading="lazy" decoding="async" alt="Orbit Arena at night from above: a floodlit 3D football stadium with a green pitch and two tiers of seats" /></a>
-          <a class="shot" href="./img/orbit-arena-section.webp" target="_blank" rel="noopener noreferrer"><img src="./img/orbit-arena-section.webp" width="1280" height="760" loading="lazy" decoding="async" alt="Section 107 up close, with free seats glowing teal and fans sitting in the taken ones" /></a>
-          <a class="shot" href="./img/orbit-arena-view-from-seat.webp" target="_blank" rel="noopener noreferrer"><img src="./img/orbit-arena-view-from-seat.webp" width="1280" height="760" loading="lazy" decoding="async" alt="The view of the pitch from a chosen seat in section 107, with two tickets ready to buy" /></a>
+  <main id="main">
+    <section class="scene hero left" data-at="0" data-label="This is me" id="top" style="--sky:#10142c">
+      <div class="in">
+        <div class="col">
+          <h1 class="big">I’m Dev Agarwal.</h1>
+          <p class="lead">I’m a Java backend engineer in Noida. <span class="lit-only">Right now I’m also <span data-dots>90,000</span> dots of light. Scroll, and they’ll turn into everything I’ve built.</span></p>
+          <p><a class="btn" href="#arena">See my best project</a></p>
         </div>
-        <p><span class="tag red">Risk</span> Two buyers click the same seat at the same moment.</p>
-        <p><span class="tag teal">Fix</span> The database locks the seat row, so they are handled one after the other. The first gets an <b>8-minute hold</b>; the second is told the seat was just taken.</p>
-        <p>A Three.js stadium on a Spring Boot and PostgreSQL booking API, self-hosted on Oracle Cloud with Docker Compose and Caddy.</p>
-        <p class="links"><a href="https://orbitarena-dev.duckdns.org" target="_blank" rel="noopener noreferrer">Live demo ↗</a><a href="https://github.com/dev270303/orbit-arena-tickets" target="_blank" rel="noopener noreferrer">Code ↗</a></p>
-        <details class="more">
-          <summary>How double-booking is prevented</summary>
-          <ol>
-            <li><b>Hold.</b> One transaction locks the chosen seat rows with <code>SELECT … FOR UPDATE</code>, checks they are free, and marks them HELD with a secret token and an 8-minute expiry. If any seat is gone, none are held.</li>
-            <li><b>Race.</b> Rows are always locked in the same order, so two buyers can't deadlock each other.</li>
-            <li><b>Book.</b> A second transaction locks the held seats, checks the hold is still valid, creates the booking and marks the seats SOLD, all or nothing.</li>
-          </ol>
-        </details>
-        <details class="more">
-          <summary>Highlights</summary>
-          <ul>
-            <li><b>3D stadium.</b> 16,656 instanced seats, an animated crowd in the sold ones, a floodlit roof, LED boards and a view-from-your-seat camera</li>
-            <li><b>Security.</b> Strict Content-Security-Policy, self-hosted libraries, per-IP rate limits, hold caps, Cloudflare Turnstile, strict input validation, and an API container that runs non-root and read-only</li>
-            <li><b>Deployment.</b> Caddy, Spring Boot and PostgreSQL on a free-tier VM with automatic HTTPS and nightly backups, at zero hosting cost</li>
-          </ul>
-        </details>
-        <ul class="tech mono" aria-label="Built with">
-          <li>Java 21</li><li>Spring Boot 3</li><li>PostgreSQL</li><li>Spring JDBC</li><li>Three.js</li><li>WebGL</li><li>JavaScript</li><li>Docker Compose</li><li>Caddy</li><li>Oracle Cloud</li><li>Cloudflare Turnstile</li><li>Linux</li>
-        </ul>
-        <p class="note">A demo: the match is made up and payment runs in test mode.</p>
-      </article>
-
-      <article class="card" data-scene="duo">
-        <p class="k mono">case 03 · Sweet Duo · live</p>
-        <h2>A Wi-Fi blip <span>kicked players out of games.</span></h2>
-        <p>Sweet Duo is a peer-to-peer game room: six classics played live, each on your own phone, with no server.</p>
-        <p><span class="tag red">Before</span> After a short network drop, PeerJS fired <code>open</code> a second time; the game joined again, the host answered "room full", and the guest was dropped.</p>
-        <p><span class="tag teal">After</span> Join exactly once. A returning player redials with a token and gets the same seat back; moves are numbered, acknowledged and replayed; a heartbeat catches silent channels. All five multiplayer games survived killed connections in testing.</p>
-        <p class="links"><a href="https://dev270303.github.io/sweet-duo/" target="_blank" rel="noopener">Play ↗</a><a href="https://github.com/dev270303/sweet-duo" target="_blank" rel="noopener">Code ↗</a></p>
-      </article>
-
-      <article class="card" data-scene="life">
-        <p class="k mono">real-life apps · 4 new · 3 Android APKs</p>
-        <h2>Small daily problems, <span>solved properly.</span></h2>
-        <ul class="facts lab">
-          <li><b><a href="https://dev270303.github.io/proof/" target="_blank" rel="noopener">Proof ↗</a></b> Stop going back to check the lock. Snap the door, gas and iron as you leave; check your phone, not the door. <a class="apk" href="https://dev270303.github.io/proof/proof.apk">APK</a> <a class="apk" href="https://github.com/dev270303/proof" target="_blank" rel="noopener">Code</a></li>
-          <li><b><a href="https://dev270303.github.io/renewly/" target="_blank" rel="noopener">Renewly ↗</a></b> Passport, insurance, PUC, free trials: reminds you early enough to actually renew, with what to bring. <a class="apk" href="https://dev270303.github.io/renewly/renewly.apk">APK</a> <a class="apk" href="https://github.com/dev270303/renewly" target="_blank" rel="noopener">Code</a></li>
-          <li><b><a href="https://dev270303.github.io/bol/" target="_blank" rel="noopener">Bol ↗</a></b> A voice for people who can't speak after a stroke or surgery. Tap a picture, the phone says it in English or Hindi. <a class="apk" href="https://dev270303.github.io/bol/bol.apk">APK</a> <a class="apk" href="https://github.com/dev270303/bol" target="_blank" rel="noopener">Code</a></li>
-          <li><b><a href="https://dev270303.github.io/scam-shield/" target="_blank" rel="noopener">Scam Shield ↗</a></b> Paste a suspicious SMS. It marks every trick, explains it in plain words and says what to do. <a class="apk" href="https://github.com/dev270303/scam-shield" target="_blank" rel="noopener">Code</a></li>
-        </ul>
-        <p class="note">The Android apps are built without Android Studio or Gradle: a 300-line WebView shell and a Python script that drives the SDK tools directly.</p>
-      </article>
-
-      <article class="card" data-scene="lab">
-        <p class="k mono">side projects · 4 new · all live</p>
-        <h2>Four things I wanted <span>and built in a night.</span></h2>
-        <ul class="facts lab">
-          <li><b><a href="https://dev270303.github.io/drive-sweep/" target="_blank" rel="noopener">Drive Sweep ↗</a></b> Clears a full Google Drive: duplicates, giant videos, old downloads.</li>
-          <li><b><a href="https://dev270303.github.io/beam/" target="_blank" rel="noopener">Beam ↗</a></b> Phone to laptop in one scan. Files go device to device over WebRTC.</li>
-          <li><b><a href="https://dev270303.github.io/query-theatre/" target="_blank" rel="noopener">Query Theatre ↗</a></b> Watch your SQL run clause by clause, in the order a database runs it.</li>
-          <li><b><a href="https://dev270303.github.io/pocket-universe/" target="_blank" rel="noopener">Pocket Universe ↗</a></b> 262,144 stars on the GPU with WebGPU. Hold to bend gravity.</li>
-        </ul>
-        <p class="links"><a href="https://github.com/dev270303/dev270303.github.io" target="_blank" rel="noopener">Code ↗</a></p>
-      </article>
-
-      <article class="card" data-scene="sql">
-        <p class="k mono">case 04 · Analytics Platform · live</p>
-        <h2>Every chart <span>shows its SQL.</span></h2>
-        <p>A sales, customer and support analytics platform in Spring Boot. A dashboard number is only as good as its query, so every chart has a <b>Show SQL</b> view with the exact versioned query behind it: moving averages, trailing-12-month revenue, backlog trends.</p>
-        <p>JWT login with Admin, Manager and Analyst roles, Flyway migrations, cached analytics with an admin cache-clear. Built solo, deployed on Render.</p>
-        <p class="links"><a href="https://enterprise-analytics.onrender.com/" target="_blank" rel="noopener">Live demo ↗</a><a href="https://github.com/dev270303/enterprise-analytics-platform" target="_blank" rel="noopener">Code ↗</a></p>
-      </article>
-
-      <article class="card" data-scene="product">
-        <p class="k mono">case 05 · AI Trip Assistant · IIT Roorkee iHUB</p>
-        <h2>Hotels kept ignoring <span>the family's budget.</span></h2>
-        <p><span class="tag red">Before</span> Search kept putting the same expensive chains on top, whatever the budget.</p>
-        <p><span class="tag teal">After</span> I scored 4 ideas with RICE and shipped a <b>budget-fit re-ranking</b> toggle in a live AI prototype. An LLM explains each pick and a human reviews it, which caught a wrong budget figure. Evaluated on 8 test cases × 5 criteria × 5 assertions.</p>
-        <p class="note">Capstone of Product Management with Applied AI, completed with a Certificate of Excellence.</p>
-        <p class="links"><a href="https://mmt-assistant.ai.studio/" target="_blank" rel="noopener">Live app ↗</a><a href="https://docs.google.com/document/d/1jA9KQ7TkdPhs0LYkck_fygWniCLwgJQUE6cWt0tHV_s/edit?usp=sharing" target="_blank" rel="noopener">Case study ↗</a><a href="https://drive.google.com/file/d/1wmG7puOSCis3WYYdMoatu_PB_ZMCSQkz/view?usp=sharing" target="_blank" rel="noopener">Certificate ↗</a></p>
-      </article>
-
-      <article class="card" data-scene="path">
-        <p class="k mono">answer · journey</p>
-        <h2>From a B.Tech <span>to a national health system.</span></h2>
-        <ol class="tl">
-          <li><b>2020–24</b> B.Tech CSE, Uttarakhand Technical University, 75%</li>
-          <li><b>Nov 2024</b> Software Developer, C-DAC Noida: the CGHS portal and its Issue Tracker</li>
-          <li><b>Apr 2026</b> Project Engineer, C-DAC: faster list procedures, 23 languages, the overflow fix</li>
-          <li><b>2026</b> Product Management with Applied AI, IIT Roorkee iHUB, with Excellence</li>
-          <li class="now"><b>Now</b> Looking for the next team: backend, full-stack or product, anywhere in India</li>
-        </ol>
-      </article>
-
-      <article class="card" data-scene="hire">
-        <p class="k mono">answer · next step</p>
-        <h2>Let's talk.</h2>
-        <p>Open to Java backend, full-stack and product roles. Anywhere in India: on-site, hybrid or remote.</p>
-        <div class="ct">
-          <button class="btn hi" data-copy>Copy email</button>
-          <a class="btn" href="https://www.linkedin.com/in/dev-agarwal-901755199/" target="_blank" rel="noopener">LinkedIn ↗</a>
-          <a class="btn" href="https://drive.google.com/file/d/1lDykza72EnBIAbg-X-nSPPETzi4gqIjA/view?usp=sharing" target="_blank" rel="noopener">Resume ↗</a>
-        </div>
-        <p class="mono mail">devagarwal270303@gmail.com</p>
-      </article>
-
-      <article class="card" data-scene="unknown" hidden>
-        <p class="k mono">answer · 0 rows</p>
-        <h2>No rows matched <span id="asked">that</span>.</h2>
-        <p>There's no AI behind this box, just a small index of what I've done. Try a question below, or ask about SQL, bugs, scale, games, AI, journey or hiring.</p>
-      </article>
+        <div class="still"><img src="./img/me-2.webp" width="842" height="620" alt="Dev Agarwal, smiling, with folded arms" /></div>
+      </div>
     </section>
 
-    <div class="ask">
-      <nav class="chips" id="chips" aria-label="Questions"></nav>
-      <form class="q" id="q" autocomplete="off">
-        <label class="mono" for="qi">ask ›</label>
-        <input id="qi" maxlength="16" placeholder="type anything, watch the rows" enterkeyhint="search" />
-        <span class="enter mono" aria-hidden="true">enter ↵</span>
-      </form>
-    </div>
+    <section class="scene left" data-at="1" data-label="Where it started" id="studies" style="--sky:#2c1f09">
+      <div class="in">
+        <div class="col">
+          <h2 class="big">It started with computer science.</h2>
+          <p class="lead">I did my B.Tech at Uttarakhand Technical University, from 2020 to 2024.</p>
+          <p>This year I also finished Product Management with Applied AI at IIT Roorkee iHUB, with a <a href="https://drive.google.com/file/d/1wmG7puOSCis3WYYdMoatu_PB_ZMCSQkz/view?usp=sharing" target="_blank" rel="noopener noreferrer">Certificate of Excellence</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="scene left" data-at="2" data-label="C-DAC, Noida" id="work" style="--sky:#0b2a22">
+      <div class="in">
+        <div class="col">
+          <h2 class="big">Now I build for 45 lakh people.</h2>
+          <p class="lead">That’s how many the CGHS health scheme covers. <span class="lit-only">Each dot here stands for <span data-per>50</span> of them.</span></p>
+          <p>I’m a Project Engineer at C-DAC, and I’ve worked on the scheme’s healthcare portal since November 2024, in Java, Struts and PostgreSQL. It’s an internal government system, so I can’t link to it.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="scene left" data-at="3" data-label="The issue tracker" id="tracker" style="--sky:#35150f">
+      <div class="in">
+        <div class="col">
+          <h2 class="big">10,000 people use the issue tracker I built there.</h2>
+          <ul class="did">
+            <li><span>Its lists used to process every matching ticket to show ten. I made them find the ten first.</span></li>
+            <li><span>I fixed a critical bug where ticket numbers could overflow.</span></li>
+            <li><span>I added 23 languages and a doctor availability calendar.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="scene left" data-at="4" data-label="Orbit Arena" id="arena" style="--sky:#0d2340">
+      <div class="in">
+        <div class="col">
+          <h2 class="big">Orbit Arena is my best project.</h2>
+          <p class="lead">You book a football ticket by walking into a 3D stadium. It has 16,656 seats<span class="lit-only">, and each one here is a dot</span>.</p>
+          <p>I built all of it, from the stadium and the booking API to the security and the server it runs on.</p>
+          <p class="tech">Java 21, Spring Boot, PostgreSQL, Three.js, Docker, Caddy, Oracle Cloud</p>
+          <p class="links"><a class="btn" href="https://orbitarena-dev.duckdns.org" target="_blank" rel="noopener noreferrer">Open Orbit Arena</a> <a href="https://github.com/dev270303/orbit-arena-tickets" target="_blank" rel="noopener noreferrer">Code<span class="vh"> Orbit Arena</span></a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="scene seat" data-at="5" data-label="Your seat" id="seat" style="--sky:#081526">
+      <div class="in">
+        <div class="col">
+          <h2 class="big">This seat can’t be sold twice.</h2>
+          <p>When two people want it, the database locks its row. The first holds it for 8&nbsp;minutes, and the second is told it was just taken.</p>
+          <button type="button" class="btn" id="wave">Start a crowd wave</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="scene left" data-at="6" data-label="Twelve more" id="more" style="--sky:#2a1c07">
+      <div class="in">
+        <div class="col">
+          <h2 class="big">Twelve points, twelve more projects.</h2>
+          <p class="lead"><span class="lit-only">The pattern is from the wall in my photo. </span>The strongest comes first.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="scene project right" data-at="7" data-label="Enterprise Analytics" id="analytics" style="--sky:#0d2445">
+      <div class="in">
+        <div class="col">
+          <h3 class="big">Enterprise Analytics</h3>
+          <a class="pic" href="https://enterprise-analytics.onrender.com/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="./img/p-analytics.webp" width="1280" height="800" loading="lazy" decoding="async" alt="" /></a>
+          <div class="about">
+            <p>A sales and support dashboard over 60,000 sample orders. Every chart can show the exact SQL behind it. The free server takes about a minute to wake up.</p>
+            <p class="tech">Java 21, Spring Boot, PostgreSQL, JWT, Flyway, Docker</p>
+            <p class="links"><a href="https://enterprise-analytics.onrender.com/" target="_blank" rel="noopener noreferrer">Live demo<span class="vh"> Enterprise Analytics</span></a> <a href="https://github.com/dev270303/enterprise-analytics-platform" target="_blank" rel="noopener noreferrer">Code<span class="vh"> Enterprise Analytics</span></a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="scene project left" data-at="8" data-label="IssueFlow" id="issueflow" style="--sky:#0a2f25">
+      <div class="in">
+        <div class="col">
+          <h3 class="big">IssueFlow</h3>
+          <a class="pic" href="https://github.com/dev270303/issueflow" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="./img/p-issueflow.webp" width="1280" height="800" loading="lazy" decoding="async" alt="" /></a>
+          <div class="about">
+            <p>Follows a ticket from report to release across five roles. One rules class decides who can do what, and two people can never overwrite each other’s changes.</p>
+            <p class="tech">Java 21, Spring Boot, Spring Security, JPA, JUnit 5</p>
+            <p class="links"><a href="https://github.com/dev270303/issueflow" target="_blank" rel="noopener noreferrer">Code<span class="vh"> IssueFlow</span></a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="scene project right" data-at="9" data-label="Sweet Duo" id="sweet-duo" style="--sky:#38131a">
+      <div class="in">
+        <div class="col">
+          <h3 class="big">Sweet Duo Game Room</h3>
+          <a class="pic" href="https://dev270303.github.io/sweet-duo/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="./img/p-sweet-duo.webp" width="1280" height="800" loading="lazy" decoding="async" alt="" /></a>
+          <div class="about">
+            <p>Six games for two to four people on their own phones, connected directly with no game server. If the Wi-Fi drops, you come back to the same seat.</p>
+            <p class="tech">JavaScript, WebRTC, PeerJS</p>
+            <p class="links"><a href="https://dev270303.github.io/sweet-duo/" target="_blank" rel="noopener noreferrer">Play<span class="vh"> Sweet Duo Game Room</span></a> <a href="https://github.com/dev270303/sweet-duo" target="_blank" rel="noopener noreferrer">Code<span class="vh"> Sweet Duo Game Room</span></a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="scene project left" data-at="10" data-label="AI Trip Assistant" id="trip" style="--sky:#38210a">
+      <div class="in">
+        <div class="col">
+          <h3 class="big">AI Trip Assistant</h3>
+          <a class="pic" href="https://mmt-assistant.ai.studio/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="./img/p-trip.webp" width="1280" height="800" loading="lazy" decoding="async" alt="" /></a>
+          <div class="about">
+            <p>Hotel search kept putting expensive chains first, whatever the family’s budget. I designed a toggle that ranks by budget fit, then tested it on 8 trip cases.</p>
+            <p class="tech">Product research, prompt design, LLM evaluation</p>
+            <p class="links"><a href="https://mmt-assistant.ai.studio/" target="_blank" rel="noopener noreferrer">Live app<span class="vh"> AI Trip Assistant</span></a> <a href="https://docs.google.com/document/d/1jA9KQ7TkdPhs0LYkck_fygWniCLwgJQUE6cWt0tHV_s/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Case study<span class="vh"> AI Trip Assistant</span></a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="scene shelf" data-at="11" data-label="Phone apps" id="phones" style="--sky:#0a2c33">
+      <div class="in">
+        <h3 class="big">Phone apps for everyday problems</h3>
+        <ul class="row">
+            <li class="phone">
+              <a class="pic" href="https://dev270303.github.io/bol/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="./img/p-bol.webp" width="640" height="1050" loading="lazy" decoding="async" alt="" /></a>
+              <h4>Bol</h4>
+              <p>A voice for people who can’t speak after a stroke or surgery. Tap a picture and the phone says it, in English or Hindi.</p>
+              <p class="links"><a href="https://dev270303.github.io/bol/" target="_blank" rel="noopener noreferrer">Open<span class="vh"> Bol</span></a> <a href="https://dev270303.github.io/bol/bol.apk" download>Android<span class="vh"> Bol</span></a> <a href="https://github.com/dev270303/bol" target="_blank" rel="noopener noreferrer">Code<span class="vh"> Bol</span></a></p>
+            </li>
+            <li class="phone">
+              <a class="pic" href="https://dev270303.github.io/scam-shield/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="./img/p-scam-shield.webp" width="640" height="1050" loading="lazy" decoding="async" alt="" /></a>
+              <h4>Scam Shield</h4>
+              <p>Paste a suspicious message. It marks every trick and says what to do next.</p>
+              <p class="links"><a href="https://dev270303.github.io/scam-shield/" target="_blank" rel="noopener noreferrer">Open<span class="vh"> Scam Shield</span></a> <a href="https://github.com/dev270303/scam-shield" target="_blank" rel="noopener noreferrer">Code<span class="vh"> Scam Shield</span></a></p>
+            </li>
+            <li class="phone">
+              <a class="pic" href="https://dev270303.github.io/proof/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="./img/p-proof.webp" width="640" height="1050" loading="lazy" decoding="async" alt="" /></a>
+              <h4>Proof</h4>
+              <p>Did I lock the door? Take a time-stamped photo as you leave and check that instead.</p>
+              <p class="links"><a href="https://dev270303.github.io/proof/" target="_blank" rel="noopener noreferrer">Open<span class="vh"> Proof</span></a> <a href="https://dev270303.github.io/proof/proof.apk" download>Android<span class="vh"> Proof</span></a> <a href="https://github.com/dev270303/proof" target="_blank" rel="noopener noreferrer">Code<span class="vh"> Proof</span></a></p>
+            </li>
+            <li class="phone">
+              <a class="pic" href="https://dev270303.github.io/renewly/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="./img/p-renewly.webp" width="640" height="1050" loading="lazy" decoding="async" alt="" /></a>
+              <h4>Renewly</h4>
+              <p>Reminds you about passports, insurance and free trials early enough to renew them.</p>
+              <p class="links"><a href="https://dev270303.github.io/renewly/" target="_blank" rel="noopener noreferrer">Open<span class="vh"> Renewly</span></a> <a href="https://dev270303.github.io/renewly/renewly.apk" download>Android<span class="vh"> Renewly</span></a> <a href="https://github.com/dev270303/renewly" target="_blank" rel="noopener noreferrer">Code<span class="vh"> Renewly</span></a></p>
+            </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="scene shelf" data-at="12" data-label="Small tools" id="tools" style="--sky:#1a1c27">
+      <div class="in">
+        <h3 class="big">Small tools and experiments</h3>
+        <ul class="row">
+            <li class="tool">
+              <a class="pic" href="https://dev270303.github.io/query-theatre/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="./img/p-query-theatre.webp" width="1280" height="800" loading="lazy" decoding="async" alt="" /></a>
+              <h4>Query Theatre</h4>
+              <p>Watch your SQL run one clause at a time, in the order a database really runs it.</p>
+              <p class="links"><a href="https://dev270303.github.io/query-theatre/" target="_blank" rel="noopener noreferrer">Open<span class="vh"> Query Theatre</span></a> <a href="https://github.com/dev270303/dev270303.github.io/tree/main/query-theatre" target="_blank" rel="noopener noreferrer">Code<span class="vh"> Query Theatre</span></a></p>
+            </li>
+            <li class="tool">
+              <a class="pic" href="https://dev270303.github.io/drive-sweep/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="./img/p-drive-sweep.webp" width="1280" height="800" loading="lazy" decoding="async" alt="" /></a>
+              <h4>Drive Sweep</h4>
+              <p>Finds the duplicates, huge videos and old downloads filling up your Google Drive.</p>
+              <p class="links"><a href="https://dev270303.github.io/drive-sweep/" target="_blank" rel="noopener noreferrer">Open<span class="vh"> Drive Sweep</span></a> <a href="https://github.com/dev270303/dev270303.github.io/tree/main/drive-sweep" target="_blank" rel="noopener noreferrer">Code<span class="vh"> Drive Sweep</span></a></p>
+            </li>
+            <li class="tool">
+              <a class="pic" href="https://dev270303.github.io/beam/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="./img/p-beam.webp" width="1280" height="800" loading="lazy" decoding="async" alt="" /></a>
+              <h4>Beam</h4>
+              <p>Scan a QR code to send files straight from phone to laptop. Nothing is uploaded.</p>
+              <p class="links"><a href="https://dev270303.github.io/beam/" target="_blank" rel="noopener noreferrer">Open<span class="vh"> Beam</span></a> <a href="https://github.com/dev270303/dev270303.github.io/tree/main/beam" target="_blank" rel="noopener noreferrer">Code<span class="vh"> Beam</span></a></p>
+            </li>
+            <li class="tool">
+              <a class="pic" href="https://dev270303.github.io/pocket-universe/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="./img/p-pocket-universe.webp" width="1280" height="800" loading="lazy" decoding="async" alt="" /></a>
+              <h4>Pocket Universe</h4>
+              <p>A galaxy of 262,144 stars you can push, pull and swirl.</p>
+              <p class="links"><a href="https://dev270303.github.io/pocket-universe/" target="_blank" rel="noopener noreferrer">Open<span class="vh"> Pocket Universe</span></a> <a href="https://github.com/dev270303/dev270303.github.io/tree/main/pocket-universe" target="_blank" rel="noopener noreferrer">Code<span class="vh"> Pocket Universe</span></a></p>
+            </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="scene contact left" data-at="13" data-label="Say hello" id="contact" style="--sky:#20160c">
+      <div class="in">
+        <div class="col">
+          <h2 class="big">That’s my story so far.</h2>
+          <p class="lead">I’m looking for my next role in backend, full-stack or product, anywhere in India. If that’s yours, say hello.</p>
+          <p class="mail"><a href="mailto:devagarwal270303@gmail.com">devagarwal270303@gmail.com</a> <button type="button" id="copy" hidden>Copy</button></p>
+          <p class="links"><a href="https://www.linkedin.com/in/dev-agarwal-901755199/" target="_blank" rel="noopener noreferrer">LinkedIn</a> <a href="https://github.com/dev270303" target="_blank" rel="noopener noreferrer">GitHub</a> <a href="https://www.instagram.com/dev.agarwal.03/" target="_blank" rel="noopener noreferrer">Instagram</a> <a href="https://drive.google.com/file/d/1lDykza72EnBIAbg-X-nSPPETzi4gqIjA/view?usp=sharing" target="_blank" rel="noopener noreferrer">Resume</a></p>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <div class="toast mono" id="toast" role="status" aria-live="polite"></div>
+  <div class="dial" id="dial" hidden>
+    <span class="now" id="now" aria-hidden="true">This is me</span>
+    <input type="range" id="story-range" min="0" max="1300" value="0" aria-label="Move through the story" />
+  </div>
+  <p class="vh" id="said" role="status"></p>
 </body>
 </html>
