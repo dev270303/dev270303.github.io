@@ -2,7 +2,7 @@
 
 My portfolio: https://dev270303.github.io
 
-I'm drawn in 90,000 dots of light. As you scroll, the same dots turn into everything I've built, then back into me. My projects are along the way, best first.
+I'm drawn in 90,000 dots of light. As you scroll, the same dots turn into everything I've built, then back into me. The words are written by dots too. My projects are along the way, best first.
 
 ## Files
 
@@ -33,4 +33,4 @@ To see it locally, serve the repository folder, for example with `npx serve`, an
 
 ## When the dots can't run
 
-Without WebGL2 or JavaScript, every section keeps its own colour and all the content. Add `?flat` to the address to see that version. With "reduce motion" turned on, the dots change shape without flying. Phones get 45,000 dots, and slower devices get a lower resolution automatically.
+Without WebGL2 or JavaScript, every section keeps its own colour and all the content. Add `?flat` to the address to see that version. With "reduce motion" turned on, the dots still gather as you scroll but don't spin or drift, and a button brings the full motion back. Phones get 45,000 dots, and slower devices get a lower resolution automatically.

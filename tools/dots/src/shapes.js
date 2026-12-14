@@ -1,6 +1,6 @@
 // Every picture on the page is the same N dots, arranged differently.
 // A shape is { p: x y z tag, c: r g b size } for each dot. x and y are in half-screen-heights, y up.
-// tag: below 0 = loose dust, 0 = still, 0..1 = bobs, 1..2 = a stadium seat (for the wave), 2..3 = a pulse of light runs along it, 4 = still, and always round
+// tag: below 0 = loose dust, 0 = still, 0..1 = bobs, 1..2 = a stadium seat (for the wave), 2..3 = a pulse of light runs along it, 4 = still and always round, 5 = part of a word, fixed to the page
 
 const GRID = 0.00415; // the usual dot size, as the engine has it
 const TAU = Math.PI * 2, { sin, cos, random, sqrt, abs, hypot, floor, min, max, PI } = Math;
@@ -207,6 +207,32 @@ export function voyage(N) { // a paper plane and the looping route it flew from 
 }
 
 // pictures standing exactly where the page shows them. rects are in shape units: [x, y, w, h] from the centre
+// the words on the page, as dots. list = [{ x, y, w, h, text, font, color }] in css pixels; an entry without text is a button's background
+export function words(N, list, W, H) {
+  const ink = [[], []], out = [], cv = document.createElement('canvas'); cv.width = W; cv.height = H; const g = cv.getContext('2d', { willReadFrequently: true });
+  [0, 1].forEach((big) => {
+    g.clearRect(0, 0, W, H); g.textBaseline = 'alphabetic';
+    for (const t of list) {
+      if (+(t.size >= 28) !== big) continue; g.fillStyle = t.color;
+      if (!t.text) { g.beginPath(); g.roundRect(t.x, t.y, t.w, t.h, t.h / 2); g.fill(); continue; }
+      g.font = t.font; const m = g.measureText(t.text), up = m.fontBoundingBoxAscent, down = m.fontBoundingBoxDescent;
+      g.save(); g.translate(t.x, t.y + (t.h - up - down) / 2 + up); g.scale(t.w / (m.width || 1), 1); g.fillText(t.text, 0, 0); g.restore();
+    }
+    const D = g.getImageData(0, 0, W, H).data; for (let i = 0; i < W * H; i++) if (D[i * 4 + 3] > 110) ink[big].push(i, D[i * 4], D[i * 4 + 1], D[i * 4 + 2]);
+  });
+  const a = ink[0].length / 4, b = ink[1].length / 4; if (!a && !b) return null;
+  const nb = b ? (a ? floor(N * min(0.6, max(0.35, b / (a * 2.2 + b)))) : N) : 0;
+  [[ink[1], nb, 0.86], [ink[0], N - nb, 0.56]].forEach(([q, n, size]) => { const m = q.length / 4, step = m / n, spread = max(1, sqrt(step)); for (let j = 0; j < n; j++) { const k = floor((j + random()) * step) % m * 4, i = q[k]; out.push([((i % W) + 0.5 + jit(spread * 0.5) - W / 2) / (H / 2), (H / 2 - floor(i / W) - 0.5 + jit(spread * 0.5)) / (H / 2), 0, 5, q[k + 1], q[k + 2], q[k + 3], size * min(1.5, 900 / H)]); } });
+  return finish(N, out);
+}
+// a shape and the words beside it, in one layer. With no words, those dots join the shape
+export function join(shape, text, total) {
+  const n = shape.p.length / 4, p = new Float32Array(total * 4), c = new Uint8Array(total * 4), k = shape.grid ? GRID / shape.grid : 1; p.set(shape.p); c.set(shape.c);
+  if (text) { p.set(text.p, n * 4); c.set(text.c, n * 4); if (k !== 1) for (let i = n; i < total; i++) c[i * 4 + 3] = min(255, c[i * 4 + 3] * k); }
+  else for (let i = n; i < total; i++) { const j = floor((i - n) * n / (total - n)) * 4; p.set(shape.p.subarray(j, j + 4), i * 4); c.set(shape.c.subarray(j, j + 4), i * 4); }
+  return { p, c, grid: shape.grid };
+}
+
 // beside = { shape, x, y, s, rx, ry }: two dots in five stay in the shape they came from, which moves over to stand next to the picture
 export function pictures(N, list, beside, loosePart = 0.022) {
   const total = N, kept = (i) => beside && i % 5 < 2; if (beside) N -= Math.ceil(N / 5) + Math.ceil((N - 1) / 5);

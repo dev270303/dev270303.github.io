@@ -4,6 +4,7 @@
   font-family: Archivo; src: url("../fonts/archivo.woff2") format("woff2");
   font-weight: 100 900; font-stretch: 62% 125%; font-display: swap;
 }
+@property --hole { syntax: "<length>"; inherits: false; initial-value: 0px; }
 :root { --ink: #fff4de; --sun: #f0b63a; --night: #140d04; --edge: clamp(20px, 5.4vw, 96px); --dial: 84px; }
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; color-scheme: dark; scrollbar-color: #6b5a34 transparent; -webkit-text-size-adjust: 100%; background: #080a16; overflow-x: clip; }
@@ -23,6 +24,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
 #dots { position: fixed; inset: 0; width: 100%; height: 100lvh; z-index: 0; opacity: 0; transition: opacity .8s; }
 .lit #dots { opacity: 1; }
 html:not(.lit) .lit-only { display: none; }
+/* words and pictures are dots first; the sharp ones take over once they have formed */
+.lit .in { opacity: var(--crisp, 0); }
+.wait:not(.lit) .in { opacity: 0; animation: anyway 0s 5s forwards; }
+@keyframes anyway { to { opacity: 1; } }
 
 .top { position: fixed; inset: 0 0 auto; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px var(--edge); pointer-events: none; }
 .top a { pointer-events: auto; text-decoration: none; font-weight: 600; padding-block: 10px; }
@@ -31,14 +36,14 @@ html:not(.lit) .lit-only { display: none; }
 
 /* a section stands still for a screen while the dots hold their shape, then lets go */
 .scene { position: relative; z-index: 1; min-height: 190svh; }
+.lit .scene { scroll-margin-top: -36svh; }
+.lit .contact { scroll-margin-top: -50svh; }
 .scene.project, .scene.shelf { margin-top: 45svh; }
 html:not(.lit) .scene { background: var(--sky); min-height: 0; margin-top: 0; }
 .in { position: sticky; top: var(--stick, 0px); min-height: 100svh; display: grid; align-items: center; padding: 92px var(--edge) calc(var(--dial) + 20px); }
-.col { display: grid; gap: 22px; width: min(44vw, 39rem); min-width: 0; }
+.col { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; width: min(44vw, 39rem); min-width: 0; }
 .col > p, .did { max-width: 32rem; }
 .big { font-size: clamp(2.5rem, 4.9vw, 5rem); line-height: .97; letter-spacing: -.03em; font-weight: 800; font-stretch: 118%; text-wrap: balance; }
-.big .line { white-space: nowrap; }
-.big .line > * { font-variation-settings: "wdth" var(--w, 118), "wght" var(--g, 800); will-change: transform; }
 .lead { font-size: clamp(1.1875rem, 1.5vw, 1.4375rem); line-height: 1.42; font-weight: 480; }
 .tech { font-size: 1rem; color: color-mix(in srgb, var(--ink) 78%, transparent); }
 .links { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 26px; font-weight: 650; }
@@ -63,7 +68,7 @@ html:not(.lit) .still { display: block; width: min(38vw, 420px); height: auto; a
 .seat .col > p { max-width: 38rem; }
 html:not(.lit) #wave { display: none; }
 .centre .in { align-items: center; padding-top: 92px; }
-.centre .col::before, .seat .col::before { content: ""; position: absolute; z-index: -1; inset: -30px -60px; opacity: var(--pool, 1); background: radial-gradient(closest-side, rgba(3, 6, 12, .9), rgba(3, 6, 12, .7) 60%, transparent); }
+.centre .col::before, .seat .col::before { content: ""; position: absolute; z-index: -1; inset: -30px -60px; background: radial-gradient(closest-side, rgba(3, 6, 12, .9), rgba(3, 6, 12, .7) 60%, transparent); }
 .seat .col, .centre .col { position: relative; }
 
 /* projects: the picture is dots first, then the real thing */
@@ -73,7 +78,7 @@ html:not(.lit) #wave { display: none; }
 .project .pic { aspect-ratio: 1280 / 800; max-height: 50svh; width: 100%; }
 .project .big { font-size: clamp(2.25rem, 3.7vw, 3.75rem); }
 .pic img { object-fit: cover; object-position: top; }
-.lit .pic img { opacity: var(--crisp, 0); --edge-of: max(0px, calc(var(--hole, 0px) - 46px)); -webkit-mask-image: radial-gradient(circle at var(--hx, 50%) var(--hy, 50%), transparent var(--edge-of), #000 var(--hole, 0px)); mask-image: radial-gradient(circle at var(--hx, 50%) var(--hy, 50%), transparent var(--edge-of), #000 var(--hole, 0px)); }
+.lit .pic img { transition: --hole .45s cubic-bezier(.2, .8, .2, 1); --edge-of: max(0px, calc(var(--hole, 0px) - 46px)); -webkit-mask-image: radial-gradient(circle at var(--hx, 50%) var(--hy, 50%), transparent var(--edge-of), #000 var(--hole, 0px)); mask-image: radial-gradient(circle at var(--hx, 50%) var(--hy, 50%), transparent var(--edge-of), #000 var(--hole, 0px)); }
 .project .about { display: grid; gap: 10px; max-width: 38rem; }
 
 .shelf .in { align-content: center; gap: clamp(22px, 4svh, 44px); }
@@ -90,6 +95,10 @@ html:not(.lit) #wave { display: none; }
 .mail a { padding-block: 8px; overflow-wrap: anywhere; }
 .mail button { font-size: 1rem; padding: 10px 20px; border-radius: 99px; border: 1.5px solid color-mix(in srgb, var(--ink) 50%, transparent); background: none; transition: background-color .2s, color .2s; }
 .mail button:hover { background: var(--ink); color: var(--night); }
+
+#motion { position: fixed; right: var(--edge); bottom: max(20px, env(safe-area-inset-bottom)); z-index: 21; padding: 9px 18px; border: 1.5px solid color-mix(in srgb, var(--ink) 50%, transparent); border-radius: 99px; background: rgba(6, 5, 8, .62); font-size: 1rem; font-weight: 650; transition: background-color .2s, color .2s; }
+#motion:hover { background: var(--ink); color: var(--night); }
+#motion[hidden] { display: none; }
 
 /* the story line: drag to move through it */
 .dial { position: fixed; left: 50%; bottom: max(14px, env(safe-area-inset-bottom)); z-index: 20; translate: -50% 0; width: min(420px, 100vw - 40px); display: grid; justify-items: center; }
@@ -134,3 +143,4 @@ html:not(.lit) #wave { display: none; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before { transition: none !important; } }
 @media (min-width: 800px) and (max-width: 1150px) and (min-aspect-ratio: 95/100) { .left .col { width: 40vw; } }
 @media (pointer: coarse) { .links a:not(.btn), .mail a { padding-block: 11px; } }
+@media (max-width: 799px) { #motion { bottom: auto; top: 54px; right: var(--edge); } }

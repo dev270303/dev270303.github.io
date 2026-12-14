@@ -54,44 +54,58 @@ const BEATS = [
   { t: 12, layer: 'p5', m: flat, fly: [0.34, -2, -1.57, 1.2], glow: '#fff0d2', bloom: 0.1, bg: ['#34384c', '#090a10'] },
   { t: 13, layer: 'me1', m: stand({ side: 1, x: 0.425, y: -0.02, s: 0.98, ny: 0.4, ns: 0.6, spin: 0.14 }), fly: [0.36, 3.4, 0, 1.2], glow: '#ffd9a0', bloom: 0.13, cover: 0.97, bg: ['#6a4319', '#0c0a14'] },
 ];
-const LAYERS = ['loose', 'me2', 'cap', 'crowd', 'tickets', 'arena', 'mandala', 'chart', 'relay', 'dice', 'voyage', 'p0', 'p1', 'p2', 'p3', 'p4', 'p5', 'me1'];
-BEATS.forEach((b) => { b.i = LAYERS.indexOf(b.layer); b.pic = /^p\d/.test(b.layer) ? 1 : 0; b.cover ??= b.pic ? 1 : 0.72; b.hold ??= b.t % 1 ? 0.05 : 0.12; b.bg = b.bg.map(rgb); b.glow = rgb(b.glow).map((v) => v); });
+BEATS.forEach((b, i) => { b.i = i + 1; b.pic = /^p\d/.test(b.layer) ? 1 : 0; b.cover ??= b.pic ? 1 : 0.72; b.hold ??= b.t % 1 ? 0.05 : 0.12; b.bg = b.bg.map(rgb); b.glow = rgb(b.glow); });
 
 const image = (src) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
 const rest = () => new Promise((r) => (window.requestIdleCallback ? requestIdleCallback(r, { timeout: 120 }) : setTimeout(r, 16)));
+const MAKE = { cap: S.cap, crowd: S.crowd, tickets: S.tickets, arena: S.stadium, mandala: S.mandala, chart: S.chart, relay: S.relay, dice: S.dice, voyage: S.voyage };
+const BESIDE = [['chart', 0.2, -0.5], ['relay', 0.1, 0.25], ['dice', 0, 0.2], ['voyage', 0.15, -0.2]];
+const FACES = { me2: [{ face: [0.585, 0.19, 0.17, 0.13], height: 1.84 }, './img/me-2.webp'], me1: [{ face: [0.5, 0.26, 0.15, 0.17], height: 1.95 }, './img/me-1.webp'] };
 
-// pics(n) tells the story where the page shows each picture: [{ src, rect }]
-export function createStory(canvas, { side, reduced, pics, onFrame }) {
-  const N = side * side, engine = createEngine(canvas, side, LAYERS.length), put = (name, shape) => engine.load(LAYERS.indexOf(name), shape);
-  let dpr = 1, W = 1, H = 1, t = 0, goal = 0, boom = reduced ? 0 : 1, opened = false, mx = 0, my = 0, px = 0, py = 0, ptr = [9, 9], push = 0, pushTo = 0, hit = [0, 0, 99], waveT = 99, time = 20, busy = 0, lastMix = 0, lastSeg = 0, raf = 0, dead = false;
+// Some dots draw the shapes (count) and the rest draw the words. pics(n) and words(section) say where the page shows each of them.
+// calm = the visitor asked their device for less motion: dots still gather as the page scrolls, without spinning, flying at you or drifting
+export function createStory(canvas, { side, count, calm, pics, words, onFrame }) {
+  const N = count, total = side * side, engine = createEngine(canvas, side, BEATS.length + 1), shapes = {};
+  let dpr = 1, W = 1, H = 1, t = 0, goal = 0, boom = calm ? 0.45 : 1, opened = false, mx = 0, my = 0, px = 0, py = 0, ptr = [9, 9], push = 0, pushTo = 0, hit = [0, 0, 99], waveT = 99, time = 20, busy = 0, lastMix = 0, lastSeg = 0, raf = 0, dead = false, round = 0;
   const aspect = () => W / H, wide = () => W >= 800 && W / H > 0.95, cap = () => min(devicePixelRatio || 1, W < 800 ? 2 : 1.5);
 
   function resize() { W = canvas.clientWidth; H = canvas.clientHeight; engine.resize(Math.round(W * dpr), Math.round(H * dpr)); }
-  const made = {}, BESIDE = [['chart', 0.2, -0.5], ['relay', 0.1, 0.25], ['dice', 0, 0.2], ['voyage', 0.15, -0.2]];
-  // on wide screens the shape a picture came from stays next to it
-  function beside(n, [x, , w], above) { // on narrow ones, above its name if there is room
-    const b = BESIDE[n]; if (!b) return null; if (!wide()) return above > 0.3 ? { shape: made[b[0]], x: 0, y: 1 - 120 / H - above / 2, s: min(0.3, above * 0.42), rx: b[1], ry: b[2] } : null; const room = 2 * aspect() - w - 0.2, side = x > 0 ? -1 : 1; return { shape: made[b[0]], x: side * (aspect() - room / 2 - 0.04), y: 0.04, s: min(0.74, room * 0.4), rx: b[1], ry: b[2] }; }
-  async function layPictures() { for (let n = 0; n < 6; n++) { const list = pics(n); put('p' + n, S.pictures(N, await Promise.all(list.map(async (l) => ({ img: await image(l.src), rect: l.rect, round: l.round }))), beside(n, list[0].rect, list[0].above))); await rest(); } }
+  // on wide screens the shape a picture came from stays next to it; on narrow ones, above its name if there is room
+  function beside(n, [x, , w], above) {
+    const b = BESIDE[n]; if (!b) return null; const shape = shapes[b[0]] ??= MAKE[b[0]](N);
+    if (!wide()) return above > 0.3 ? { shape, x: 0, y: 1 - 120 / H - above / 2, s: min(0.3, above * 0.42), rx: b[1], ry: b[2] } : null;
+    const room = 2 * aspect() - w - 0.2; return { shape, x: (x > 0 ? -1 : 1) * (aspect() - room / 2 - 0.04), y: 0.04, s: min(0.74, room * 0.4), rx: b[1], ry: b[2] };
+  }
+  async function build(b) {
+    const n = b.layer; let shape = shapes[n];
+    if (b.pic) { const i = +n[1], list = pics(i); shape = S.pictures(N, await Promise.all(list.map(async (l) => ({ img: await image(l.src), rect: l.rect, round: l.round }))), beside(i, list[0].rect, list[0].above)); }
+    else if (!shape) shape = shapes[n] = FACES[n] ? S.portrait(N, await image(FACES[n][1]), FACES[n][0]) : MAKE[n](N);
+    engine.load(b.i, S.join(shape, b.t % 1 ? null : S.words(total - N, words(b.t), Math.round(W), Math.round(H)), total));
+  }
+  async function layOut(from) { const mine = ++round; for (const b of [...BEATS].sort((p, q) => abs(p.t - from) - abs(q.t - from))) { if (dead || mine !== round) return; await build(b); await rest(); } }
 
   let last = 0, slow = 16, frames = 0, before = null, settled = false;
   function frame(now) {
     raf = requestAnimationFrame(frame); if (document.hidden) return;
-    const real = now - last, dt = min(0.05, real / 1000); last = now; if (!reduced) time += dt;
-    const k = 1 - exp(-dt * 5); t = reduced ? Math.round(goal) : abs(goal - t) < 0.0003 ? goal : mix(t, goal, k);
-    mx = mix(mx, px, k * 0.6); my = mix(my, py, k * 0.6); push = mix(push, pushTo, 1 - exp(-dt * 7)); hit[2] += dt; waveT += dt;
+    const real = now - last, dt = min(0.05, real / 1000); last = now; if (!calm) time += dt;
+    if (calm && abs(goal - t) > 1.1) t = goal - Math.sign(goal - t); // long jumps skip what lies between
+    const k = 1 - exp(-dt * 5); t = abs(goal - t) < 0.0003 ? goal : mix(t, goal, k);
+    mx = mix(mx, calm ? 0 : px, k * 0.6); my = mix(my, calm ? 0 : py, k * 0.6); push = mix(push, pushTo, 1 - exp(-dt * 7)); hit[2] += dt; waveT += dt;
     if (opened && boom > 0) boom = max(0, boom - dt / 2.8);
     let i = BEATS.findIndex((b, j) => j === BEATS.length - 1 || t < BEATS[j + 1].t); i = min(i, BEATS.length - 2);
-    const a = BEATS[i], b = BEATS[i + 1], m = clamp((t - a.t - a.hold) / (b.t - b.hold - a.t - a.hold)), g = m * m * (3 - 2 * m), c = { time, aspect: aspect(), wide: wide(), depth: engine.depth, mx, my, t };
-    const speed = i === lastSeg ? abs(m - lastMix) / max(dt, 0.001) : busy; lastMix = m; lastSeg = i; busy = mix(busy, a.i === b.i ? 0 : clamp(speed * 1.6), 1 - exp(-dt * 8));
-    const on = (x) => (engine.ready[x.i] ? x.i : 0), pic = mix(a.pic, b.pic, g), at = (x) => (x.pic ? [0, 0] : [x.m({ ...c, at: x.t, t: x.t })[12], x.m({ ...c, at: x.t, t: x.t })[13]]), [pa, pb] = [at(a), at(b)];
-    const crispAt = (x) => (x.pic && engine.ready[x.i] ? smooth(x.hold + 0.015, x.hold * 0.45, abs(t - x.t)) : 0), crisp = max(crispAt(a), crispAt(b));
+    const a = BEATS[i], b = BEATS[i + 1], m = clamp((t - a.t - a.hold) / (b.t - b.hold - a.t - a.hold)), g = m * m * (3 - 2 * m), same = a.layer === b.layer;
+    const c = { time, aspect: aspect(), wide: wide(), depth: engine.depth, mx, my, t }, place = (x) => x.m({ ...c, at: x.t, t: calm ? x.t : t });
+    const speed = i === lastSeg ? abs(m - lastMix) / max(dt, 0.001) : busy; lastMix = m; lastSeg = i; busy = mix(busy, same ? 0 : clamp(speed * 1.6), 1 - exp(-dt * 8));
+    const on = (x) => (engine.ready[x.i] ? x.i : 0), pic = mix(a.pic, b.pic, g), at = (x) => { if (x.pic) return [0, 0]; const p = x.m({ ...c, at: x.t, t: x.t }); return [p[12], p[13]]; }, [pa, pb] = [at(a), at(b)];
+    // once the dots have formed the words and pictures, the sharp ones take over in the same place
+    const crispAt = (x) => (x.t % 1 ? 0 : smooth(0.1, 0.05, abs(t - x.t)) * smooth(0.16, 0.02, boom)), crisp = max(crispAt(a), crispAt(b));
     engine.draw({
-      a: on(a), b: on(b), mix: m, time, wave: 0.5 + waveT * 0.17, waveA: smooth(0, 0.4, waveT) * (1 - smooth(6, 7, waveT)), boom: opened ? boom : reduced ? 0 : 1,
-      ma: a.m({ ...c, at: a.t }), mb: b.m({ ...c, at: b.t }), fly: b.fly, glow: b.glow.map((v, j) => v), ptr: [ptr[0], ptr[1], push * (wide() ? 1 : 0.8), 0.24], hit,
-      size: Math.sqrt(90000 / N), solid: pic, cover: mix(a.cover, b.cover, g), gain: 1, show: wide() || t < 10.5 ? 1 : 1 - crisp, trail: reduced ? 0 : busy > 0.03 ? exp(-dt * mix(40, 10, busy)) : 0,
+      a: on(a), b: on(b), mix: m, time, wave: 0.5 + waveT * 0.17, waveA: smooth(0, 0.4, waveT) * (1 - smooth(6, 7, waveT)), boom,
+      ma: place(a), mb: place(b), fly: calm ? [b.fly[0] * 0.3, 0, b.fly[2], 0] : b.fly, glow: b.glow, ptr: [ptr[0], ptr[1], push * (wide() ? 1 : 0.8), 0.24], hit,
+      size: Math.sqrt(90000 / N), solid: pic, cover: mix(a.cover, b.cover, g), gain: 1, show: wide() || t < 10.5 || t > 12.5 ? 1 : 1 - crisp, words: 1 - crisp, trail: !calm && busy > 0.03 ? exp(-dt * mix(40, 10, busy)) : 0,
       bloom: mix(a.bloom, b.bloom, g) * (1 + busy * 0.5), inner: a.bg[0].map((v, j) => mix(v, b.bg[0][j], g)), outer: a.bg[1].map((v, j) => mix(v, b.bg[1][j], g)), at: [mix(pa[0], pb[0], g), mix(pa[1], pb[1], g), wide() ? 2 : 1.7, 0],
     });
-    onFrame(t, crisp, crispAt(b) > crispAt(a) ? b.t : a.t);
+    onFrame(crisp, crispAt(b) > crispAt(a) ? b.t : a.t);
     frames++; if (real < 200) slow = mix(slow, real, 0.05);
     if (!settled && frames > 100 && slow > 23) { // fewer pixels on slower devices, unless that doesn't help
       if (before && slow > before.slow * 0.9) { dpr = before.dpr; settled = true; } else if (dpr > 0.7) { before = { slow, dpr }; dpr = max(0.7, dpr * 0.78); } else settled = true;
@@ -103,19 +117,15 @@ export function createStory(canvas, { side, reduced, pics, onFrame }) {
   canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); cancelAnimationFrame(raf); dead = true; });
   return {
     async start(from) {
-      dpr = cap(); resize(); t = goal = from; put('loose', S.loose(N));
-      const faces = { me2: [{ face: [0.585, 0.19, 0.17, 0.13], height: 1.84 }, './img/me-2.webp'], me1: [{ face: [0.5, 0.26, 0.15, 0.17], height: 1.95 }, './img/me-1.webp'] };
-      const face = async (n) => put(n, S.portrait(N, await image(faces[n][1]), faces[n][0])), first = from > 12 ? 'me1' : 'me2';
-      await face(first); raf = requestAnimationFrame((n) => { last = n; frame(n); });
-      setTimeout(() => { opened = true; }, 150);
-      const make = { cap: S.cap, crowd: S.crowd, tickets: S.tickets, arena: S.stadium, mandala: S.mandala, chart: S.chart, relay: S.relay, dice: S.dice, voyage: S.voyage };
-      for (const n in make) { await rest(); const shape = make[n](N); if (BESIDE.some((b) => b[0] === n)) made[n] = shape; put(n, shape); }
-      await layPictures(); await face(first === 'me2' ? 'me1' : 'me2');
+      dpr = cap(); resize(); t = goal = from; engine.load(0, S.join(S.loose(N), null, total));
+      const first = BEATS.reduce((p, q) => (q.t % 1 === 0 && abs(q.t - from) < abs(p.t - from) ? q : p));
+      await build(first); raf = requestAnimationFrame((n) => { last = n; frame(n); }); setTimeout(() => { opened = true; }, 150);
+      await rest(); await layOut(from);
     },
-    count: N, go(x) { goal = x; }, jump(x) { goal = t = x; },
+    count: N, go(x) { goal = x; }, get calm() { return calm; }, set calm(v) { calm = v; },
     point(x, y) { ptr = unit(x, y); px = clamp(ptr[0] / aspect(), -1, 1); py = clamp(-ptr[1], -1, 1); pushTo = 1; }, unpoint() { pushTo = 0; },
     burst(x, y) { const u = unit(x, y); hit = [u[0], u[1], 0]; }, wave() { waveT = 0; },
-    async relayout() { if (dead) return; dpr = min(dpr, cap()); resize(); await layPictures(); }, resize,
-    get stats() { return { t, slow, dpr, N, ready: [...engine.ready].join('') }; },
+    async relayout() { if (dead) return; dpr = min(dpr, cap()); resize(); await layOut(t); }, resize,
+    get stats() { return { t, slow, dpr, N, total, ready: [...engine.ready].join('') }; },
   };
 }

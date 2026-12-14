@@ -6,7 +6,7 @@ const DEPTH = 3.2; // distance from the eye to the page. At z = 0, y = 1 is the 
 const VERT = `#version 300 es
 precision highp float; precision highp sampler2DArray;
 uniform sampler2DArray uP, uC;
-uniform int uA, uB, uSide; uniform float uMix, uTime, uAspect, uPx, uGridA, uGridB, uWave, uWaveA, uSolid, uBoom, uShow;
+uniform int uA, uB, uSide; uniform float uMix, uTime, uAspect, uPx, uGridA, uGridB, uWave, uWaveA, uSolid, uBoom, uShow, uWords;
 uniform mat4 uMA, uMB; uniform vec4 uFly; uniform vec4 uPtr; uniform vec3 uHit; uniform vec3 uGlow;
 out vec4 vC; out float vHot, vSolid;
 float h1(float n){ return fract(sin(n * 12.9898) * 43758.5453); }
@@ -25,7 +25,7 @@ void main(){
   vec4 s = vec4(h1(id), h1(id + 7.1), h1(id + 13.7), h1(id + 29.3));
   vec4 a = texelFetch(uP, ivec3(at, uA), 0), b = texelFetch(uP, ivec3(at, uB), 0), ca = texelFetch(uC, ivec3(at, uA), 0), cb = texelFetch(uC, ivec3(at, uB), 0);
   vec4 la = live(a, s), lb = live(b, s);
-  vec3 pa = a.w < 0. ? la.xyz * vec3(max(uAspect, .6) * .62, 1., 1.) : (uMA * vec4(la.xyz, 1.)).xyz, pb = b.w < 0. ? lb.xyz * vec3(max(uAspect, .6) * .62, 1., 1.) : (uMB * vec4(lb.xyz, 1.)).xyz;
+  vec3 pa = a.w > 4.5 ? a.xyz : a.w < 0. ? la.xyz * vec3(max(uAspect, .6) * .62, 1., 1.) : (uMA * vec4(la.xyz, 1.)).xyz, pb = b.w > 4.5 ? b.xyz : b.w < 0. ? lb.xyz * vec3(max(uAspect, .6) * .62, 1., 1.) : (uMB * vec4(lb.xyz, 1.)).xyz;
   // each dot leaves at its own moment: a wave sweeps through the shape, with stragglers
   float dir = cos(uFly.z) * pa.x + sin(uFly.z) * pa.y, wait = clamp(.5 + dir * .42, 0., 1.) * .42 + s.x * s.x * .2;
   float e = clamp((uMix * 1.02 - wait) / .38, 0., 1.); e = e * e * e * (e * (e * 6. - 15.) + 10.);
@@ -46,7 +46,7 @@ void main(){
   vHot = mix(la.w, lb.w, e) + bell * .35 + ring * 1.1 + push * .35;
   c.rgb = mix(c.rgb, uGlow * (.55 + .6 * s.y), bell * .45);
   float near = DEPTH() / w; size *= mix(near, 1., .25) * (1. - .3 * bell) * (1. + ring * .8);
-  float px = size * uPx; float show = (a.w < 0. ? 1. - e : 0.) + (b.w < 0. ? e : 0.); show = mix(uShow, 1., show);
+  float px = size * uPx; float show = (a.w < 0. ? 1. - e : 0.) + (b.w < 0. ? e : 0.); show = mix(uShow, 1., show); show *= mix(1., uWords, mix(step(4.5, a.w), step(4.5, b.w), e));
   vC = vec4(c.rgb * (1. + max(vHot, -.5)), smoothstep(.04, .5, w) * min(1., px * .9) * show);
   gl_PointSize = clamp(px, 1., 26.) + .6; gl_Position = vec4(q.x / uAspect, q.y, 0., 1.);
   if (vC.a < .004) gl_Position = vec4(3., 3., 0., 1.);
@@ -116,7 +116,7 @@ export function createEngine(canvas, side, layers) {
       else { gl.useProgram(fade.p); gl.blendColor(0, 0, 0, s.trail); gl.blendFunc(gl.ZERO, gl.CONSTANT_ALPHA); gl.drawArrays(gl.TRIANGLES, 0, 3); }
       gl.useProgram(dots.p); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
       gl.uniform1i(u.uP, 0); gl.uniform1i(u.uC, 1); gl.uniform1i(u.uSide, side); gl.uniform1i(u.uA, s.a); gl.uniform1i(u.uB, s.b);
-      const f = { uMix: s.mix, uTime: s.time, uAspect: aspect, uPx: H * 0.00465 * 0.62 * s.size, uGridA: 4 * grids[s.a], uGridB: 4 * grids[s.b], uWave: s.wave, uWaveA: s.waveA, uSolid: s.solid, uBoom: s.boom, uShow: s.show, uCover: s.cover, uGain: s.gain };
+      const f = { uMix: s.mix, uTime: s.time, uAspect: aspect, uPx: H * 0.00465 * 0.62 * s.size, uGridA: 4 * grids[s.a], uGridB: 4 * grids[s.b], uWave: s.wave, uWaveA: s.waveA, uSolid: s.solid, uBoom: s.boom, uShow: s.show, uWords: s.words, uCover: s.cover, uGain: s.gain };
       for (const k in f) gl.uniform1f(u[k], f[k]);
       gl.uniformMatrix4fv(u.uMA, false, s.ma); gl.uniformMatrix4fv(u.uMB, false, s.mb);
       gl.uniform4fv(u.uFly, s.fly); gl.uniform4fv(u.uPtr, s.ptr); gl.uniform3fv(u.uHit, s.hit); gl.uniform3fv(u.uGlow, s.glow);
