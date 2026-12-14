@@ -2,7 +2,7 @@
 
 My portfolio: https://dev270303.github.io
 
-I'm drawn in 90,000 dots of light. As you scroll, the same dots turn into everything I've built, then back into me. The words are written by dots too. My projects are along the way, best first.
+I'm drawn in 90,000 dots of light. As you scroll, the same dots turn into everything I've built, then back into me. The words are written by dots too. There are five sections: About, Education, Work, Projects and Contact.
 
 ## Files
 
@@ -30,6 +30,19 @@ npm run build
 ```
 
 To see it locally, serve the repository folder, for example with `npx serve`, and open the address it prints. Opening `index.html` as a file won't load the dots.
+
+## Add or move a section
+
+Each `<section class="scene">` in `index.html` has a `data-group` (its tab at the top) and a `data-label` (its name on the "Next" button). Its place in the list matches `t` in `BEATS` in `story.js`. The project links at the bottom are in `.shelfbar`.
+
+## Tune the motion
+
+| To change | Edit |
+| --- | --- |
+| How softly the dots follow your scroll | `w = 6.5` in `story.js`; lower is slower |
+| How long a jump from the menu takes | `1.6` seconds (`1.1` in calm motion) in `story.js` |
+| How far the pointer pushes dots, and how long its trail lasts | `.11` in `engine.js` and `2.6` in `story.js`; a lower `2.6` lasts longer |
+| How much scrolling each section takes | `min-height` of `.lit .scene` in `css/site.css` |
 
 ## When the dots can't run
 

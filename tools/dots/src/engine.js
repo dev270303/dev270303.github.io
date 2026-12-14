@@ -7,7 +7,7 @@ const VERT = `#version 300 es
 precision highp float; precision highp sampler2DArray;
 uniform sampler2DArray uP, uC;
 uniform int uA, uB, uSide; uniform float uMix, uTime, uAspect, uPx, uGridA, uGridB, uWave, uWaveA, uSolid, uBoom, uShow, uWords;
-uniform mat4 uMA, uMB; uniform vec4 uFly; uniform vec4 uPtr; uniform vec3 uHit; uniform vec3 uGlow;
+uniform mat4 uMA, uMB; uniform vec4 uFly; uniform vec4 uPtr; uniform vec3 uWake[6]; uniform vec3 uHit; uniform vec3 uGlow;
 out vec4 vC; out float vHot, vSolid;
 float h1(float n){ return fract(sin(n * 12.9898) * 43758.5453); }
 vec3 flow(vec3 p){ return sin(p.yzx * 2.3 + vec3(0., 2., 4.) + uTime * .35) + .55 * sin(p.zxy * 4.9 + vec3(1., 5., 3.) - uTime * .5); }
@@ -39,6 +39,7 @@ void main(){
   float w = max(DEPTH() - p.z, .04); vec2 q = p.xy * DEPTH() / w;
   // the pointer pushes dots aside; a click sends out a ring
   vec2 to = q - uPtr.xy; float l = length(to) + 1e-4, push = exp(-l * l / (uPtr.w * uPtr.w)) * uPtr.z; q += to / l * push * .13 * (.5 + s.x);
+  for (int i = 0; i < 6; i++) { if (uWake[i].z < .01) continue; vec2 k = q - uWake[i].xy; float d = length(k) + 1e-4, f = exp(-d * d / .022) * uWake[i].z; q += (k / d + (s.yz - .5) * 1.6) * f * .11 * (.3 + s.w); push += f * .6; }
   vec2 th = q - uHit.xy; float lh = length(th) + 1e-4, ringR = uHit.z * 1.9, ring = exp(-pow((lh - ringR) * 7., 2.)) * exp(-uHit.z * 1.7); q += th / lh * ring * .11;
   float lift = push + ring;
   vSolid = uSolid * mix(a.w == 0. ? 1. : 0., b.w == 0. ? 1. : 0., e);
@@ -119,7 +120,7 @@ export function createEngine(canvas, side, layers) {
       const f = { uMix: s.mix, uTime: s.time, uAspect: aspect, uPx: H * 0.00465 * 0.62 * s.size, uGridA: 4 * grids[s.a], uGridB: 4 * grids[s.b], uWave: s.wave, uWaveA: s.waveA, uSolid: s.solid, uBoom: s.boom, uShow: s.show, uWords: s.words, uCover: s.cover, uGain: s.gain };
       for (const k in f) gl.uniform1f(u[k], f[k]);
       gl.uniformMatrix4fv(u.uMA, false, s.ma); gl.uniformMatrix4fv(u.uMB, false, s.mb);
-      gl.uniform4fv(u.uFly, s.fly); gl.uniform4fv(u.uPtr, s.ptr); gl.uniform3fv(u.uHit, s.hit); gl.uniform3fv(u.uGlow, s.glow);
+      gl.uniform4fv(u.uFly, s.fly); gl.uniform4fv(u.uPtr, s.ptr); gl.uniform3fv(u['uWake[0]'] ?? u.uWake, s.wake.flat()); gl.uniform3fv(u.uHit, s.hit); gl.uniform3fv(u.uGlow, s.glow);
       gl.drawArrays(gl.POINTS, 0, side * side);
       gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.disable(gl.BLEND); gl.activeTexture(gl.TEXTURE2); gl.generateMipmap(gl.TEXTURE_2D);
       gl.useProgram(show.p); gl.uniform1i(show.u.uT, 2); gl.uniform3fv(show.u.uIn, s.inner); gl.uniform3fv(show.u.uOut, s.outer); gl.uniform4fv(show.u.uAt, s.at); gl.uniform1f(show.u.uBloom, s.bloom); gl.uniform1f(show.u.uTime, s.time % 1000); gl.uniform1f(show.u.uAspect, aspect);

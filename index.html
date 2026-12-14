@@ -32,50 +32,63 @@
 
   <header class="top">
     <a class="name" href="#top">Dev Agarwal</a>
-    <nav aria-label="Main">
-      <a href="#work">Work</a>
-      <a href="#arena">Projects</a>
-      <a href="#contact">Contact</a>
-      <a href="https://drive.google.com/file/d/1lDykza72EnBIAbg-X-nSPPETzi4gqIjA/view?usp=sharing" target="_blank" rel="noopener noreferrer">Resume</a>
+    <nav class="tabs" aria-label="Sections">
+      <a href="#top" data-group="about">About</a>
+      <a href="#education" data-group="education">Education</a>
+      <a href="#work" data-group="work">Work</a>
+      <a href="#projects" data-group="projects">Projects</a>
+      <a href="#contact" data-group="contact">Contact</a>
+      <span class="mark" aria-hidden="true"></span>
     </nav>
+    <div class="side">
+      <button type="button" id="motion" hidden>Full motion</button>
+      <a class="cv" href="https://drive.google.com/file/d/1lDykza72EnBIAbg-X-nSPPETzi4gqIjA/view?usp=sharing" target="_blank" rel="noopener noreferrer">Resume</a>
+    </div>
   </header>
 
   <main id="main">
-    <section class="scene hero left" data-at="0" data-label="This is me" id="top" style="--sky:#10142c">
+    <section class="scene hero left" data-at="0" data-group="about" data-label="About" id="top" style="--sky:#10142c" tabindex="-1">
       <div class="in">
         <div class="col">
           <h1 class="big">I’m Dev Agarwal.</h1>
-          <p class="lead">I’m a Java backend engineer in Noida. <span class="lit-only">Right now I’m also <span data-dots>90,000</span> dots of light. Scroll, and they’ll turn into everything I’ve built.</span></p>
-          <p><a class="btn" href="#arena">See my best project</a></p>
+          <p class="lead">I’m a Java backend engineer at <span class="nb">C-DAC</span> in Noida. <span class="lit-only">I’m also these <span data-dots>90,000</span> dots of light. Scroll, and they become my education, work and projects.</span></p>
+          <p class="links"><a class="btn" href="#projects">See my projects</a> <a href="https://drive.google.com/file/d/1lDykza72EnBIAbg-X-nSPPETzi4gqIjA/view?usp=sharing" target="_blank" rel="noopener noreferrer">Read my resume</a></p>
         </div>
         <div class="still"><img src="./img/me-2.webp" width="842" height="620" alt="Dev Agarwal, smiling, with folded arms" /></div>
       </div>
     </section>
 
-    <section class="scene left" data-at="1" data-label="Where it started" id="studies" style="--sky:#2c1f09">
+    <section class="scene left" data-at="1" data-group="education" data-label="Education" id="education" style="--sky:#2c1f09" tabindex="-1">
       <div class="in">
         <div class="col">
-          <h2 class="big">It started with computer science.</h2>
-          <p class="lead">I did my B.Tech at Uttarakhand Technical University, from 2020 to 2024.</p>
-          <p>This year I also finished Product Management with Applied AI at IIT Roorkee iHUB, with a <a href="https://drive.google.com/file/d/1wmG7puOSCis3WYYdMoatu_PB_ZMCSQkz/view?usp=sharing" target="_blank" rel="noopener noreferrer">Certificate of Excellence</a>.</p>
+          <h2 class="big sect">Education</h2>
+          <ul class="facts">
+            <li><strong>B.Tech in Computer Science</strong><span>Uttarakhand Technical University</span><span>2020 to 2024</span></li>
+            <li><strong>Product Management with Applied AI</strong><span>IIT Roorkee iHUB</span><span>2026, with a <a href="https://drive.google.com/file/d/1wmG7puOSCis3WYYdMoatu_PB_ZMCSQkz/view?usp=sharing" target="_blank" rel="noopener noreferrer">Certificate of Excellence</a></span></li>
+          </ul>
         </div>
       </div>
     </section>
 
-    <section class="scene left" data-at="2" data-label="C-DAC, Noida" id="work" style="--sky:#0b2a22">
+    <section class="scene left" data-at="2" data-group="work" data-label="C-DAC" id="work" style="--sky:#0b2a22" tabindex="-1">
       <div class="in">
         <div class="col">
-          <h2 class="big">Now I build for 45 lakh people.</h2>
-          <p class="lead">That’s how many the CGHS health scheme covers. <span class="lit-only">Each dot here stands for <span data-per>50</span> of them.</span></p>
-          <p>I’m a Project Engineer at C-DAC, and I’ve worked on the scheme’s healthcare portal since November 2024, in Java, Struts and PostgreSQL. It’s an internal government system, so I can’t link to it.</p>
+          <h2 class="big sect">Work</h2>
+          <ul class="facts">
+            <li><strong>Project Engineer at <span class="nb">C-DAC</span>, Noida</strong><span>Since April 2026</span></li>
+            <li><strong>Software Developer at <span class="nb">C-DAC</span>, Noida</strong><span>November 2024 to April 2026</span></li>
+          </ul>
+          <p>I work on the healthcare portal for CGHS, the government health scheme that covers 45 lakh people. <span class="lit-only">Each dot here stands for <span data-per>50</span> of them.</span> It’s an internal system, so I can’t link to it.</p>
+          <p class="tech">Java, Struts, PostgreSQL</p>
         </div>
       </div>
     </section>
 
-    <section class="scene left" data-at="3" data-label="The issue tracker" id="tracker" style="--sky:#35150f">
+    <section class="scene left" data-at="3" data-group="work" data-label="Issue tracker" id="tracker" style="--sky:#35150f" tabindex="-1">
       <div class="in">
         <div class="col">
-          <h2 class="big">10,000 people use the issue tracker I built there.</h2>
+          <h3 class="big">I built an issue tracker that 10,000 people use.</h3>
+          <p class="lead">Also at <span class="nb">C-DAC</span>. The parts I’m proudest of:</p>
           <ul class="did">
             <li><span>Its lists used to process every matching ticket to show ten. I made them find the ten first.</span></li>
             <li><span>I fixed a critical bug where ticket numbers could overflow.</span></li>
@@ -85,11 +98,29 @@
       </div>
     </section>
 
-    <section class="scene left" data-at="4" data-label="Orbit Arena" id="arena" style="--sky:#0d2340">
+    <section class="scene left" data-at="4" data-group="projects" data-label="All projects" id="projects" style="--sky:#2a1c07" tabindex="-1">
       <div class="in">
         <div class="col">
-          <h2 class="big">Orbit Arena is my best project.</h2>
-          <p class="lead">You book a football ticket by walking into a 3D stadium. It has 16,656 seats<span class="lit-only">, and each one here is a dot</span>.</p>
+          <h2 class="big sect">Projects</h2>
+          <p class="lead">Thirteen, with the best first. Pick one or keep scrolling.</p>
+          <ul class="index">
+            <li><a href="#arena"><strong>Orbit Arena</strong><span>Football tickets in a 3D stadium</span></a></li>
+            <li><a href="#analytics"><strong>Enterprise Analytics</strong><span>Sales and support dashboard</span></a></li>
+            <li><a href="#issueflow"><strong>IssueFlow</strong><span>Tickets from report to release</span></a></li>
+            <li><a href="#sweet-duo"><strong>Sweet Duo</strong><span>Six multiplayer games</span></a></li>
+            <li><a href="#trip"><strong>AI Trip Assistant</strong><span>Hotels that fit the budget</span></a></li>
+            <li><a href="#phones"><strong>4 phone apps</strong><span>For everyday problems</span></a></li>
+            <li><a href="#tools"><strong>4 small tools</strong><span>And experiments</span></a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="scene left" data-at="5" data-group="projects" data-label="Orbit Arena" id="arena" style="--sky:#0d2340" tabindex="-1">
+      <div class="in">
+        <div class="col">
+          <h3 class="big">Orbit Arena</h3>
+          <p class="lead">My best project. You book a football ticket by walking into a 3D stadium. It has 16,656 seats<span class="lit-only">, and each one here is a dot</span>.</p>
           <p>I built all of it, from the stadium and the booking API to the security and the server it runs on.</p>
           <p class="tech">Java 21, Spring Boot, PostgreSQL, Three.js, Docker, Caddy, Oracle Cloud</p>
           <p class="links"><a class="btn" href="https://orbitarena-dev.duckdns.org" target="_blank" rel="noopener noreferrer">Open Orbit Arena</a> <a href="https://github.com/dev270303/orbit-arena-tickets" target="_blank" rel="noopener noreferrer">Code<span class="vh"> Orbit Arena</span></a></p>
@@ -97,26 +128,17 @@
       </div>
     </section>
 
-    <section class="scene seat" data-at="5" data-label="Your seat" id="seat" style="--sky:#081526">
+    <section class="scene seat" data-at="6" data-group="projects" data-label="Orbit Arena" id="seat" style="--sky:#081526" tabindex="-1">
       <div class="in">
         <div class="col">
-          <h2 class="big">This seat can’t be sold twice.</h2>
-          <p>When two people want it, the database locks its row. The first holds it for 8&nbsp;minutes, and the second is told it was just taken.</p>
+          <h3 class="big">In Orbit Arena, no seat is sold twice.</h3>
+          <p>When two people want this one, the database locks its row. The first holds it for 8&nbsp;minutes, and the second is told it was just taken.</p>
           <button type="button" class="btn" id="wave">Start a crowd wave</button>
         </div>
       </div>
     </section>
 
-    <section class="scene left" data-at="6" data-label="Twelve more" id="more" style="--sky:#2a1c07">
-      <div class="in">
-        <div class="col">
-          <h2 class="big">Twelve points, twelve more projects.</h2>
-          <p class="lead"><span class="lit-only">The pattern is from the wall in my photo. </span>The strongest comes first.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="scene project right" data-at="7" data-label="Enterprise Analytics" id="analytics" style="--sky:#0d2445">
+    <section class="scene project right" data-at="7" data-group="projects" data-label="Enterprise Analytics" id="analytics" style="--sky:#0d2445" tabindex="-1">
       <div class="in">
         <div class="col">
           <h3 class="big">Enterprise Analytics</h3>
@@ -130,7 +152,7 @@
       </div>
     </section>
 
-    <section class="scene project left" data-at="8" data-label="IssueFlow" id="issueflow" style="--sky:#0a2f25">
+    <section class="scene project left" data-at="8" data-group="projects" data-label="IssueFlow" id="issueflow" style="--sky:#0a2f25" tabindex="-1">
       <div class="in">
         <div class="col">
           <h3 class="big">IssueFlow</h3>
@@ -144,7 +166,7 @@
       </div>
     </section>
 
-    <section class="scene project right" data-at="9" data-label="Sweet Duo" id="sweet-duo" style="--sky:#38131a">
+    <section class="scene project right" data-at="9" data-group="projects" data-label="Sweet Duo" id="sweet-duo" style="--sky:#38131a" tabindex="-1">
       <div class="in">
         <div class="col">
           <h3 class="big">Sweet Duo Game Room</h3>
@@ -158,7 +180,7 @@
       </div>
     </section>
 
-    <section class="scene project left" data-at="10" data-label="AI Trip Assistant" id="trip" style="--sky:#38210a">
+    <section class="scene project left" data-at="10" data-group="projects" data-label="AI Trip Assistant" id="trip" style="--sky:#38210a" tabindex="-1">
       <div class="in">
         <div class="col">
           <h3 class="big">AI Trip Assistant</h3>
@@ -172,7 +194,7 @@
       </div>
     </section>
 
-    <section class="scene shelf" data-at="11" data-label="Phone apps" id="phones" style="--sky:#0a2c33">
+    <section class="scene shelf" data-at="11" data-group="projects" data-label="Phone apps" id="phones" style="--sky:#0a2c33" tabindex="-1">
       <div class="in">
         <h3 class="big">Phone apps for everyday problems</h3>
         <ul class="row">
@@ -204,7 +226,7 @@
       </div>
     </section>
 
-    <section class="scene shelf" data-at="12" data-label="Small tools" id="tools" style="--sky:#1a1c27">
+    <section class="scene shelf" data-at="12" data-group="projects" data-label="Small tools" id="tools" style="--sky:#1a1c27" tabindex="-1">
       <div class="in">
         <h3 class="big">Small tools and experiments</h3>
         <ul class="row">
@@ -236,11 +258,11 @@
       </div>
     </section>
 
-    <section class="scene contact left" data-at="13" data-label="Say hello" id="contact" style="--sky:#20160c">
+    <section class="scene contact left" data-at="13" data-group="contact" data-label="Contact" id="contact" style="--sky:#20160c" tabindex="-1">
       <div class="in">
         <div class="col">
-          <h2 class="big">That’s my story so far.</h2>
-          <p class="lead">I’m looking for my next role in backend, full-stack or product, anywhere in India. If that’s yours, say hello.</p>
+          <h2 class="big sect">Contact</h2>
+          <p class="lead">I’m looking for my next role in backend, full-stack or product, anywhere in India. Email is the quickest way to reach me.</p>
           <p class="mail"><a href="mailto:devagarwal270303@gmail.com">devagarwal270303@gmail.com</a> <button type="button" id="copy" hidden>Copy</button></p>
           <p class="links"><a href="https://www.linkedin.com/in/dev-agarwal-901755199/" target="_blank" rel="noopener noreferrer">LinkedIn</a> <a href="https://github.com/dev270303" target="_blank" rel="noopener noreferrer">GitHub</a> <a href="https://www.instagram.com/dev.agarwal.03/" target="_blank" rel="noopener noreferrer">Instagram</a> <a href="https://drive.google.com/file/d/1lDykza72EnBIAbg-X-nSPPETzi4gqIjA/view?usp=sharing" target="_blank" rel="noopener noreferrer">Resume</a></p>
         </div>
@@ -248,12 +270,16 @@
     </section>
   </main>
 
-  <button type="button" id="motion" hidden>Full motion</button>
-
-  <div class="dial" id="dial" hidden>
-    <span class="now" id="now" aria-hidden="true">This is me</span>
-    <input type="range" id="story-range" min="0" max="1300" value="0" aria-label="Move through the story" />
-  </div>
+  <nav class="shelfbar" aria-label="Projects">
+    <a href="#arena">Orbit Arena</a>
+    <a href="#analytics">Enterprise Analytics</a>
+    <a href="#issueflow">IssueFlow</a>
+    <a href="#sweet-duo">Sweet Duo</a>
+    <a href="#trip">AI Trip Assistant</a>
+    <a href="#phones">Phone apps</a>
+    <a href="#tools">Small tools</a>
+  </nav>
+  <a class="next" href="#education">Next: Education</a>
   <p class="vh" id="said" role="status"></p>
 </body>
 </html>

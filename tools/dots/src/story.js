@@ -23,7 +23,7 @@ const along = (pts, k) => { const n = pts.length - 1, i = min(n - 1, floor(k * n
 /* ---------- the arena flight: from outside, over the roof, down into a seat ---------- */
 const EYES = [[-9, 8.6, 17], [-5, 9.4, 12.5], [0, 6.4, 7.6], [0.9, 2.1, 5.3], [0.9, 0.86, 5.05]], LOOKS = [[0, 0.8, 0], [0, 0.4, 0], [0, 0.2, -0.6], [0, 0.5, -2], [-0.5, 0.8, -3]];
 const arena = (c) => { LOOKS[4][1] = c.wide ? 1.5 : 1.75;
-  const k = smooth(4.12, 4.9, c.t), e = along(EYES, k), l = along(LOOKS, k), a = c.time * 0.05 * (1 - k) + c.mx * mix(0.25, 0.05, k), out = (1 - k) * (c.wide ? 1 : 1.35) + k;
+  const k = smooth(5.12, 5.9, c.t), e = along(EYES, k), l = along(LOOKS, k), a = c.time * 0.05 * (1 - k) + c.mx * mix(0.25, 0.05, k), out = (1 - k) * (c.wide ? 1 : 1.35) + k;
   const eye = [(e[0] * cos(a) - e[2] * sin(a)) * out, e[1] * out - c.my * 0.4 * (1 - k), (e[0] * sin(a) + e[2] * cos(a)) * out];
   return look(eye, [l[0] + c.mx * 1.4 * k, l[1] + max(0, -c.my) * 0.4 * k, l[2]], mix(c.wide ? 0.119 * min(1, c.aspect / 1.5) ** 1.8 : 0.15, 0.17, k), c.depth, (c.wide ? c.aspect * 0.5 : 0) * (1 - k), mix(c.wide ? -0.02 : 0.42, c.wide ? -0.12 : -0.1, k));
 };
@@ -39,9 +39,9 @@ const BEATS = [
   { t: 1, layer: 'cap', m: stand({ rx: 0.42, s: 1, spin: 0.5, ry: 0.5, speed: 0.5 }), fly: [0.34, 2.4, 1.57, 0.9], glow: '#f0b63a', bloom: 0.55, bg: ['#4a3410', '#0f0a03'] },
   { t: 2, layer: 'crowd', m: (c) => pose(c.wide ? c.aspect * 0.53 : 0, c.wide ? -0.06 : 0.4, c.wide ? -0.1 : -0.4, c.wide ? 0.6 * min(1, c.aspect / 1.5) : 0.56, 0.62 + c.my * 0.1, c.time * 0.06 + c.mx * 0.3), fly: [0.22, -1.6, -1.57, 1], glow: '#fff0d2', bloom: 0.45, bg: ['#12473a', '#03100c'] },
   { t: 3, layer: 'tickets', m: stand({ ry: -0.5, rx: 0.1, s: 0.84, ny: 0.47, ns: 0.44, spin: 0.08 }), fly: [0.26, 0.9, 0, 1.2], glow: '#4fb888', bloom: 0.4, bg: ['#57231b', '#130605'] },
-  { t: 4, layer: 'arena', m: arena, hold: 0.1, fly: [0.4, -2.8, 0.8, 0.9], glow: '#4fe0c4', bloom: 0.6, bg: ['#173a63', '#040914'] },
-  { t: 5, layer: 'arena', m: arena, fly: [0, 0, 0, 0], glow: '#4fe0c4', bloom: 0.5, bg: ['#0d2340', '#02050b'] },
-  { t: 6, layer: 'mandala', m: (c) => pose(c.wide ? c.aspect * 0.46 : 0, c.wide ? 0.02 : 0.4, 0, c.wide ? 0.86 * min(1, c.aspect / 1.5) : 0.45 * min(1.5, c.aspect / 0.46), c.my * 0.2, c.mx * 0.3, c.time * 0.05), fly: [0.3, 5, 0, 1.4], glow: '#f0b63a', bloom: 0.5, bg: ['#3f2a0b', '#0d0802'] },
+  { t: 4, layer: 'mandala', m: (c) => pose(c.wide ? c.aspect * 0.46 : 0, c.wide ? 0.02 : 0.4, 0, c.wide ? 0.86 * min(1, c.aspect / 1.5) : 0.45 * min(1.5, c.aspect / 0.46), c.my * 0.2, c.mx * 0.3, c.time * 0.05), fly: [0.3, 5, 0, 1.4], glow: '#f0b63a', bloom: 0.5, bg: ['#3f2a0b', '#0d0802'] },
+  { t: 5, layer: 'arena', m: arena, hold: 0.1, fly: [0.4, -2.8, 0.8, 0.9], glow: '#4fe0c4', bloom: 0.6, bg: ['#173a63', '#040914'] },
+  { t: 6, layer: 'arena', m: arena, fly: [0, 0, 0, 0], glow: '#4fe0c4', bloom: 0.5, bg: ['#0d2340', '#02050b'] },
   { t: 6.5, layer: 'chart', m: stand({ x: 0.1, ny: 0.1, ry: -0.5, rx: 0.22, turn: 1.2 }), fly: [0.22, 1.6, -1.57, 0.8], glow: '#9fd0f5', bloom: 0.45, bg: ['#173a6b', '#050c1a'] },
   { t: 7, layer: 'p0', m: flat, fly: [0.16, 0.5, 0, 0.7], glow: '#9fd0f5', bloom: 0.1, bg: ['#163c74', '#040a18'] },
   { t: 7.5, layer: 'relay', m: stand({ x: 0, ny: 0.1, turn: -1, rx: 0.1 }), fly: [0.26, -1.8, 3.14, 0.9], glow: '#4fb888', bloom: 0.5, bg: ['#114a3a', '#03100c'] },
@@ -66,7 +66,7 @@ const FACES = { me2: [{ face: [0.585, 0.19, 0.17, 0.13], height: 1.84 }, './img/
 // calm = the visitor asked their device for less motion: dots still gather as the page scrolls, without spinning, flying at you or drifting
 export function createStory(canvas, { side, count, calm, pics, words, onFrame }) {
   const N = count, total = side * side, engine = createEngine(canvas, side, BEATS.length + 1), shapes = {};
-  let dpr = 1, W = 1, H = 1, t = 0, goal = 0, boom = calm ? 0.45 : 1, opened = false, mx = 0, my = 0, px = 0, py = 0, ptr = [9, 9], push = 0, pushTo = 0, hit = [0, 0, 99], waveT = 99, time = 20, busy = 0, lastMix = 0, lastSeg = 0, raf = 0, dead = false, round = 0;
+  let dpr = 1, W = 1, H = 1, t = 0, goal = 0, vel = 0, leap = null, wake = Array.from({ length: 6 }, () => [9, 9, 0]), boom = calm ? 0.45 : 1, opened = false, mx = 0, my = 0, px = 0, py = 0, ptr = [9, 9], push = 0, pushTo = 0, hit = [0, 0, 99], waveT = 99, time = 20, busy = 0, lastMix = 0, lastSeg = 0, raf = 0, dead = false, round = 0;
   const aspect = () => W / H, wide = () => W >= 800 && W / H > 0.95, cap = () => min(devicePixelRatio || 1, W < 800 ? 2 : 1.5);
 
   function resize() { W = canvas.clientWidth; H = canvas.clientHeight; engine.resize(Math.round(W * dpr), Math.round(H * dpr)); }
@@ -88,20 +88,23 @@ export function createStory(canvas, { side, count, calm, pics, words, onFrame })
   function frame(now) {
     raf = requestAnimationFrame(frame); if (document.hidden) return;
     const real = now - last, dt = min(0.05, real / 1000); last = now; if (!calm) time += dt;
-    if (calm && abs(goal - t) > 1.1) t = goal - Math.sign(goal - t); // long jumps skip what lies between
-    const k = 1 - exp(-dt * 5); t = abs(goal - t) < 0.0003 ? goal : mix(t, goal, k);
+    // a soft spring, so the story never starts or stops with a jerk
+    if (leap) { leap.m = min(1, leap.m + dt / (calm ? 1.1 : 1.6)); t = leap.m < 0.5 ? leap.a.t : leap.b.t; vel = 0; if (leap.m === 1) leap = null; }
+    else { const w = 6.5; vel += ((goal - t) * w * w - 2 * w * vel) * dt; t = clamp(t + vel * dt, 0, 13); if (abs(goal - t) < 0.0004 && abs(vel) < 0.002) { t = goal; vel = 0; } }
+    const k = 1 - exp(-dt * 5);
+    wake.forEach((p, j) => { const to = j ? wake[j - 1] : ptr, f = 1 - exp(-dt * (j ? 9 : 16)), x = mix(p[0], to[0], f), y = mix(p[1], to[1], f), far = Math.hypot(x - p[0], y - p[1]); p[2] = calm || far > 1 ? 0 : max(p[2] * exp(-dt * 2.6), min(1, far / max(dt, 0.001) * 0.45) * pushTo); p[0] = x; p[1] = y; });
     mx = mix(mx, calm ? 0 : px, k * 0.6); my = mix(my, calm ? 0 : py, k * 0.6); push = mix(push, pushTo, 1 - exp(-dt * 7)); hit[2] += dt; waveT += dt;
     if (opened && boom > 0) boom = max(0, boom - dt / 2.8);
     let i = BEATS.findIndex((b, j) => j === BEATS.length - 1 || t < BEATS[j + 1].t); i = min(i, BEATS.length - 2);
-    const a = BEATS[i], b = BEATS[i + 1], m = clamp((t - a.t - a.hold) / (b.t - b.hold - a.t - a.hold)), g = m * m * (3 - 2 * m), same = a.layer === b.layer;
-    const c = { time, aspect: aspect(), wide: wide(), depth: engine.depth, mx, my, t }, place = (x) => x.m({ ...c, at: x.t, t: calm ? x.t : t });
+    const a = leap?.a ?? BEATS[i], b = leap?.b ?? BEATS[i + 1], m = leap ? leap.m : clamp((t - a.t - a.hold) / (b.t - b.hold - a.t - a.hold)), g = m * m * (3 - 2 * m), same = !leap && a.layer === b.layer;
+    const c = { time, aspect: aspect(), wide: wide(), depth: engine.depth, mx, my, t }, place = (x) => x.m({ ...c, at: x.t, t: calm || leap ? x.t : t });
     const speed = i === lastSeg ? abs(m - lastMix) / max(dt, 0.001) : busy; lastMix = m; lastSeg = i; busy = mix(busy, same ? 0 : clamp(speed * 1.6), 1 - exp(-dt * 8));
     const on = (x) => (engine.ready[x.i] ? x.i : 0), pic = mix(a.pic, b.pic, g), at = (x) => { if (x.pic) return [0, 0]; const p = x.m({ ...c, at: x.t, t: x.t }); return [p[12], p[13]]; }, [pa, pb] = [at(a), at(b)];
     // once the dots have formed the words and pictures, the sharp ones take over in the same place
-    const crispAt = (x) => (x.t % 1 ? 0 : smooth(0.1, 0.05, abs(t - x.t)) * smooth(0.16, 0.02, boom)), crisp = max(crispAt(a), crispAt(b));
+    const crispAt = (x) => (leap ? (x === a ? smooth(0.05, 0, m) : smooth(0.95, 1, m)) : x.t % 1 ? 0 : smooth(0.1, 0.05, abs(t - x.t)) * smooth(0.16, 0.02, boom)), crisp = max(crispAt(a), crispAt(b));
     engine.draw({
       a: on(a), b: on(b), mix: m, time, wave: 0.5 + waveT * 0.17, waveA: smooth(0, 0.4, waveT) * (1 - smooth(6, 7, waveT)), boom,
-      ma: place(a), mb: place(b), fly: calm ? [b.fly[0] * 0.3, 0, b.fly[2], 0] : b.fly, glow: b.glow, ptr: [ptr[0], ptr[1], push * (wide() ? 1 : 0.8), 0.24], hit,
+      ma: place(a), mb: place(b), fly: calm ? [b.fly[0] * 0.3, 0, b.fly[2], 0] : leap ? [0.34, b.t > a.t ? 2.6 : -2.6, b.t > a.t ? 0 : 3.14, 1] : b.fly, wake, glow: b.glow, ptr: [ptr[0], ptr[1], push * (wide() ? 1 : 0.8), 0.24], hit,
       size: Math.sqrt(90000 / N), solid: pic, cover: mix(a.cover, b.cover, g), gain: 1, show: wide() || t < 10.5 || t > 12.5 ? 1 : 1 - crisp, words: 1 - crisp, trail: !calm && busy > 0.03 ? exp(-dt * mix(40, 10, busy)) : 0,
       bloom: mix(a.bloom, b.bloom, g) * (1 + busy * 0.5), inner: a.bg[0].map((v, j) => mix(v, b.bg[0][j], g)), outer: a.bg[1].map((v, j) => mix(v, b.bg[1][j], g)), at: [mix(pa[0], pb[0], g), mix(pa[1], pb[1], g), wide() ? 2 : 1.7, 0],
     });
@@ -122,9 +125,14 @@ export function createStory(canvas, { side, count, calm, pics, words, onFrame })
       await build(first); raf = requestAnimationFrame((n) => { last = n; frame(n); }); setTimeout(() => { opened = true; }, 150);
       await rest(); await layOut(from);
     },
-    count: N, go(x) { goal = x; }, get calm() { return calm; }, set calm(v) { calm = v; },
+    count: N, go(x) { goal = x; },
+    leap(x) { // straight from here to a section, without passing through the ones between
+      const near = (v, whole) => BEATS.reduce((p, q) => ((!whole || q.t % 1 === 0) && abs(q.t - v) < abs(p.t - v) ? q : p)), a = leap ? (leap.m > 0.5 ? leap.b : leap.a) : near(t), b = near(x, true); goal = x;
+      if (a !== b && abs(x - t) > 1.2) leap = { a, b, m: 0 }; else leap = null;
+    }, get calm() { return calm; }, set calm(v) { calm = v; },
     point(x, y) { ptr = unit(x, y); px = clamp(ptr[0] / aspect(), -1, 1); py = clamp(-ptr[1], -1, 1); pushTo = 1; }, unpoint() { pushTo = 0; },
     burst(x, y) { const u = unit(x, y); hit = [u[0], u[1], 0]; }, wave() { waveT = 0; },
+    stop() { dead = true; cancelAnimationFrame(raf); },
     async relayout() { if (dead) return; dpr = min(dpr, cap()); resize(); await layOut(t); }, resize,
     get stats() { return { t, slow, dpr, N, total, ready: [...engine.ready].join('') }; },
   };
